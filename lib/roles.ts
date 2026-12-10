@@ -5,14 +5,16 @@ export type Role = {
   name: string;
   person: string;
   description: string;
+  loginId: string;
+  password: string;
 };
 
 export const ROLES: Role[] = [
-  { id: "analyst", name: "Tender Analyst", person: "Alex Morgan", description: "Validate AI extraction, correct fields, prepare reports and bids." },
-  { id: "committee", name: "Tender Committee", person: "Sam Rivera", description: "Make and record go / no-go / hold decisions." },
-  { id: "owner", name: "Business Owner", person: "Jordan Lee", description: "Own screening policy, weights, thresholds and source priorities." },
-  { id: "it", name: "IT / Security", person: "Taylor Kim", description: "Administer access, gateway, audit and access requests." },
-  { id: "staff", name: "General Staff", person: "Casey Patel", description: "Browse the Readiness Library and request access." },
+  { id: "analyst", name: "Tender Analyst", person: "Alex Morgan", description: "Validate AI extraction, correct fields, prepare reports and bids.", loginId: "analyst@demo.local", password: "Analyst@123" },
+  { id: "committee", name: "Tender Committee", person: "Sam Rivera", description: "Make and record go / no-go / hold decisions.", loginId: "committee@demo.local", password: "Committee@123" },
+  { id: "owner", name: "Business Owner", person: "Jordan Lee", description: "Own screening policy, weights, thresholds and source priorities.", loginId: "owner@demo.local", password: "Owner@123" },
+  { id: "it", name: "IT / Security", person: "Taylor Kim", description: "Administer access, gateway, audit and access requests.", loginId: "itsecurity@demo.local", password: "Security@123" },
+  { id: "staff", name: "General Staff", person: "Casey Patel", description: "Browse the Readiness Library and request access.", loginId: "staff@demo.local", password: "Staff@123" },
 ];
 
 export type NavItem = { label: string; href: string; icon: string; roles: RoleId[] };
@@ -53,6 +55,7 @@ export const NAV: NavGroup[] = [
       { label: "Dashboard", href: "/dashboard", icon: "chart", roles: ["committee", "owner", "it"] },
       { label: "Configuration", href: "/config", icon: "settings", roles: ["owner", "it"] },
       { label: "Audit trail", href: "/audit", icon: "history", roles: ["owner", "it"] },
+      { label: "Requirement coverage", href: "/coverage", icon: "checklist", roles: ALL },
     ],
   },
 ];

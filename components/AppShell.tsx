@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { NAV } from "@/lib/roles";
 import { useRole } from "./RoleProvider";
 import { Icon } from "./Icon";
+import { SectionGuide } from "./SectionGuide";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { role, setRole, ready } = useRole();
@@ -74,7 +75,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         {open && <div className="fixed inset-0 top-12 z-10 bg-black/20 lg:hidden" onClick={() => setOpen(false)} />}
 
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <SectionGuide />
+          {children}
+        </main>
       </div>
 
       <footer className="border-t border-line bg-white px-6 py-3 text-xs text-ink-soft">

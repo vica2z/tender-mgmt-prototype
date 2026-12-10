@@ -1,0 +1,289 @@
+// All in-app help text lives here. Edit freely: plain, short English; every step starts with a verb.
+import type { RoleId } from "./roles";
+
+/* ---------- Guided demo order (login page) ---------- */
+
+export type DemoStage = {
+  n: number;
+  role: RoleId;
+  title: string;
+  todo: string;
+  screens: string[]; // hrefs visited in this stage, in order
+};
+
+export const DEMO: DemoStage[] = [
+  { n: 1, role: "owner", title: "Business Owner", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
+  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/screening", "/tenders"] },
+  { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
+  { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
+  { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/access", "/systems"] },
+  { n: 6, role: "it", title: "IT / Security", todo: "Approve the access request and check the audit trail.", screens: ["/home", "/access", "/audit"] },
+  { n: 7, role: "owner", title: "Business Owner", todo: "View the dashboard to see the whole pipeline.", screens: ["/home", "/dashboard"] },
+];
+
+export const DEMO_INTRO = [
+  "Sign in as each role in the order below. Together the steps tell one story: a tender is found, scored, approved, bid for and reported on.",
+  "Click “i” at the top right of any screen for step-by-step help.",
+  "Click “Switch role” at the top right when a help panel tells you to change role.",
+];
+
+/* ---------- Per-screen help ("i" button) ---------- */
+
+export type ScreenHelp = {
+  title: string;
+  purpose: string;
+  buildStep: number; // prototype build step that delivers this screen
+  proves: string;
+  steps: Partial<Record<RoleId, string[]>> & { default: string[] };
+};
+
+export const SCREENS: Record<string, ScreenHelp> = {
+  "/home": {
+    title: "Home",
+    purpose: "Your front door: search, quick links, your tasks and the tender pipeline.",
+    buildStep: 3,
+    proves: "One front page with search and role-based navigation.",
+    steps: {
+      default: ["Check the menu on the left: it shows only what your role may use.", "Type in the search box to find tenders or documents.", "Click a task in “My tasks” to open it."],
+      analyst: ["Check “My tasks” for tenders waiting for your review.", "Click “Source catalogue” in the menu to start a scan.", "Use the search box to find any tender by title or buyer."],
+      committee: ["Check “My tasks” for tenders waiting for a decision.", "Click “Committee queue” in the menu to open them."],
+      owner: ["Check the pipeline tiles for tenders at each stage.", "Click “Configuration” to review scoring rules.", "Click “Dashboard” for the full picture."],
+      it: ["Check “My tasks” for access requests to action.", "Click “Access requests” to open them.", "Click “Audit trail” to review activity."],
+      staff: ["Click “Library” to browse approved documents.", "Use the search box to find a document by name."],
+    },
+  },
+  "/sources": {
+    title: "Source catalogue",
+    purpose: "The approved list of external tender portals the AI bot scans.",
+    buildStep: 4,
+    proves: "Only approved sources are scanned; each has an owner, priority, scan frequency and health status.",
+    steps: {
+      default: ["Check the list of 25 portals and their groups.", "Check the priority and scan frequency of each.", "Check the health status: Active, Degraded, Suspended or Retired."],
+      owner: ["Check each portal’s priority (High, Standard or Hold).", "Check that unconfirmed portals (SEIAPI, DECEM) show “Hold”.", "Check the scan frequency: High every 4 hours, Standard daily, Low weekly."],
+      analyst: ["Check the four MVP portals: World Bank, ADB, SPC and UN.", "Click “Run scan now”.", "Click “Discovery feed” in the menu to see what the scan found."],
+      it: ["Check the health status of each connector.", "Check that failing connectors show “Degraded” or “Suspended”."],
+    },
+  },
+  "/discovery": {
+    title: "Discovery feed",
+    purpose: "Tenders found by the latest scan, marked new, changed, unchanged or withdrawn.",
+    buildStep: 5,
+    proves: "Every tender keeps its source link and retrieval time (source traceability).",
+    steps: {
+      default: ["Check the tenders found by the last scan.", "Filter by New, Changed or Withdrawn.", "Click a tender to open its AI-extracted details."],
+      analyst: [
+        "Filter by “New”.",
+        "Click a tender to open the opportunity detail.",
+        "Check each extracted field and its evidence link.",
+        "Check fields marked “Not stated”: the AI never invents values.",
+        "Click “Screening & scoring” to see its score.",
+      ],
+    },
+  },
+  "/screening": {
+    title: "Screening & scoring",
+    purpose: "Mandatory gates first, then a 0–100 weighted fit score with routing.",
+    buildStep: 7,
+    proves: "Gates run before scoring; every criterion keeps its weight, rationale and evidence; overrides need a reason.",
+    steps: {
+      default: ["Check the mandatory gates: Pass or Fail.", "Check the weighted score breakdown.", "Check the routing: Priority Review 75–100, Standard 50–74, Archive below 50."],
+      analyst: [
+        "Check that all mandatory gates show Pass.",
+        "Check the score breakdown and the rationale for each criterion.",
+        "Click “Open draft report”.",
+        "Edit the report text where needed.",
+        "Click “Submit to committee”.",
+      ],
+      committee: ["Check the gates and score of each tender in review.", "Check the reason on any override."],
+      owner: ["Check that the score uses the approved weights.", "Try an override and see that it needs a reason."],
+    },
+  },
+  "/tenders": {
+    title: "Tender register",
+    purpose: "Every tender and its status, from Discovered to Pursuit or Closed.",
+    buildStep: 9,
+    proves: "One governed record per tender; every status change logs actor, time and reason.",
+    steps: {
+      default: ["Check the status of each tender.", "Filter by status, owner or deadline.", "Click a tender to open its record and history."],
+      analyst: ["Find the tender you just submitted.", "Check its status is now “Committee Review”.", "Click it to see the history of every change."],
+    },
+  },
+  "/committee": {
+    title: "Committee queue",
+    purpose: "Tenders waiting for a human go / no-go decision.",
+    buildStep: 11,
+    proves: "The go / no-go decision is made by people; AI output is advisory only.",
+    steps: {
+      default: ["Click a tender in the queue.", "Check the draft report, score and evidence.", "Select Go, No-Go or Hold.", "Add conditions and a reason.", "Click “Record decision”."],
+      committee: [
+        "Click the tender the analyst submitted.",
+        "Check the draft report, score and evidence.",
+        "Select “Go”.",
+        "Type a condition, e.g. “Confirm partner before bid”.",
+        "Click “Record decision”.",
+      ],
+    },
+  },
+  "/workspaces": {
+    title: "Bid workspaces",
+    purpose: "Prepare and submit the bid: tracker, RACI, budget, compliance and documents.",
+    buildStep: 12,
+    proves: "A governed path from approval to submission, with human submission approval.",
+    steps: {
+      default: ["Open the workspace for an approved tender.", "Work through the 7 steps: Qualify to Close-out.", "Click “Request submission approval”."],
+      analyst: [
+        "Open the workspace for the tender the committee approved.",
+        "Tick off the compliance checklist.",
+        "Check the budget and RACI.",
+        "Click “Request submission approval”.",
+        "Click “Submit bid”.",
+      ],
+    },
+  },
+  "/library": {
+    title: "Readiness Library",
+    purpose: "One front page for approved company documents, kept in their own source libraries.",
+    buildStep: 14,
+    proves: "Links don’t grant access; search only shows what you may see (security trimming).",
+    steps: {
+      default: ["Select a category: Corporate, Policies & Systems, Technical, Commercial & Contract or HR.", "Filter by business unit, type, owner or status.", "Click a document to open it."],
+      staff: [
+        "Select “Commercial & Contract”.",
+        "Click a document marked “Confidential”.",
+        "Check that you get “Access denied”.",
+        "Click “Request access”.",
+      ],
+    },
+  },
+  "/access": {
+    title: "Access requests",
+    purpose: "Request, approve and track access to confidential documents.",
+    buildStep: 16,
+    proves: "The document owner approves; IT grants and records it; temporary access expires.",
+    steps: {
+      default: ["Check your access requests and their status."],
+      staff: ["Type your business reason.", "Select the access level you need.", "Click “Submit request”.", "Check its status is “Waiting for owner”."],
+      it: [
+        "Open the request from General Staff.",
+        "Check the owner has approved it.",
+        "Click “Grant access” and set an expiry date.",
+        "Check the approval reference is recorded.",
+      ],
+    },
+  },
+  "/systems": {
+    title: "Related systems",
+    purpose: "Links to Power BI, SENSEI, Petrox, CARL and SCADA.",
+    buildStep: 17,
+    proves: "Each system keeps its own sign-in; a link never grants access.",
+    steps: { default: ["Check the list of related systems.", "Click a tile to see that it opens with its own sign-in."] },
+  },
+  "/dashboard": {
+    title: "Dashboard",
+    purpose: "Pipeline, win rate, deadlines and connector health at a glance.",
+    buildStep: 19,
+    proves: "Monitoring and reporting from governed records.",
+    steps: {
+      default: ["Check the pipeline by stage.", "Check upcoming deadlines.", "Check connector health and quality metrics."],
+      owner: ["Find the tender from this demo in the pipeline.", "Check the win rate and bid costs.", "Check connector health."],
+    },
+  },
+  "/config": {
+    title: "Configuration",
+    purpose: "Business-approved settings: scoring weights, thresholds, scan frequency, notifications.",
+    buildStep: 18,
+    proves: "Settings are versioned and approved, not hard-coded.",
+    steps: {
+      default: ["Check the scoring weights total 100.", "Check the routing thresholds.", "Check the version history."],
+      owner: [
+        "Check the weights: strategic 25, technical 25, commercial 20, delivery 15, partner 10, schedule 5.",
+        "Change a weight and see the total must stay 100.",
+        "Check the thresholds: 75 Priority, 50 Standard.",
+        "Click “Version history” to see past approvals.",
+      ],
+    },
+  },
+  "/audit": {
+    title: "Audit trail",
+    purpose: "Who did what and when, across the whole system.",
+    buildStep: 20,
+    proves: "Immutable logs for retrieval, extraction, scoring, edits, approvals and access changes.",
+    steps: {
+      default: ["Check the latest activity.", "Filter by user, action or date."],
+      it: ["Filter by “Access”.", "Check the access you just granted is logged with the approval reference.", "Filter by “Decision” to see the committee’s Go decision."],
+    },
+  },
+};
+
+SCREENS["/coverage"] = {
+  title: "Requirement coverage",
+  purpose: "Every client requirement, where the prototype covers it and its status.",
+  buildStep: 1,
+  proves: "Each client requirement is traced to a screen and build step, or marked as part of the live build.",
+  steps: {
+    default: [
+      "Check the summary: total, built, planned and not in prototype.",
+      "Filter by area or status.",
+      "Click a screen name to open that screen.",
+      "Click “Export to CSV” to download the table.",
+    ],
+  },
+};
+
+export function helpFor(path: string): { href: string; help: ScreenHelp } | null {
+  const href = Object.keys(SCREENS)
+    .filter((h) => path === h || path.startsWith(h + "/"))
+    .sort((a, b) => b.length - a.length)[0];
+  return href ? { href, help: SCREENS[href] } : null;
+}
+
+/* ---------- Section guides (top of each menu section) ---------- */
+
+export const SECTIONS: Record<string, { hrefs: string[]; steps: string[] }> = {
+  "AI tender bot": {
+    hrefs: ["/sources", "/discovery", "/screening"],
+    steps: [
+      "Open “Source catalogue” and check the approved portals.",
+      "Click “Run scan now”.",
+      "Open “Discovery feed” and click a new tender.",
+      "Check the AI-extracted fields and their evidence links.",
+      "Open “Screening & scoring” and check the gates and score.",
+      "Open the draft report, edit it and submit it to the committee.",
+    ],
+  },
+  "Tender management": {
+    hrefs: ["/tenders", "/committee", "/workspaces"],
+    steps: [
+      "Open “Tender register” and find a tender.",
+      "Check its status and history.",
+      "Open “Committee queue” (Committee role) and record Go, No-Go or Hold.",
+      "Open “Bid workspaces” and prepare the bid.",
+      "Request submission approval, then submit.",
+      "Record the outcome and hand over won tenders to SENSEI / P3MO.",
+    ],
+  },
+  "Readiness Library": {
+    hrefs: ["/library", "/access", "/systems"],
+    steps: [
+      "Open “Library” and select a category.",
+      "Filter and open a document.",
+      "Click a confidential document to see “Access denied”.",
+      "Open “Access requests” and submit a request.",
+      "Open “Related systems” to see linked systems.",
+    ],
+  },
+  "Admin & governance": {
+    hrefs: ["/dashboard", "/config", "/audit", "/coverage"],
+    steps: [
+      "Open “Dashboard” for the pipeline and health metrics.",
+      "Open “Configuration” to review weights and thresholds.",
+      "Open “Audit trail” to check who did what and when.",
+      "Open “Requirement coverage” to see which screen meets each client requirement.",
+    ],
+  },
+};
+
+export function sectionFor(path: string): string | null {
+  for (const [name, s] of Object.entries(SECTIONS)) if (s.hrefs.some((h) => path === h || path.startsWith(h + "/"))) return name;
+  return null;
+}
