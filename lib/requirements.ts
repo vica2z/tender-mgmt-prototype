@@ -1,7 +1,7 @@
 // Master list of client requirements, taken only from the three client documents.
 // Edit freely. "screens" are app routes; "step" is the prototype build step that delivers it.
 
-export const BUILT_UP_TO = 12; // highest prototype build step delivered so far — bump this with each step
+export const BUILT_UP_TO = 13; // highest prototype build step delivered so far — bump this with each step
 
 export type Area = "AI" | "TM" | "RL" | "GV";
 export const AREAS: Record<Area, string> = {
@@ -63,7 +63,7 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "TM-10", area: "TM", name: "Submission approval", text: "Human submission approval before submit; retain the receipt; allow withdraw with a recorded reason.", source: `${DOCS.D} (Prepare & Submit; Tender Database Architecture)`, screens: ["/workspaces"], step: 12 },
   { id: "TM-11", area: "TM", name: "Outcome and close-out", text: "Record won, lost or cancelled; produce a closing report and retain the archive.", source: `${DOCS.D} (Outcome & Handover)`, screens: ["/workspaces"], step: 13 },
   { id: "TM-12", area: "TM", name: "Handover to projects", text: "Hand over won tenders to SENSEI / P3MO with handover instructions.", source: `${DOCS.D} (Outcome & Handover); ${DOCS.G} §1`, screens: ["/workspaces"], step: 13 },
-  { id: "TM-13", area: "TM", name: "SENSEI integration", text: "Integrate with SENSEI by API, file import or link once its capabilities are confirmed.", source: `${DOCS.G} §12`, screens: [], step: 13, notInPrototype: "SENSEI’s API is not yet confirmed; the prototype shows a handover button only." },
+  { id: "TM-13", area: "TM", name: "SENSEI integration", text: "Two-way exchange with SENSEI (tenders out, project updates back). SENSEI is vendor-hosted with no API, so a scheduled file exchange is used.", source: `${DOCS.G} §12`, screens: [], step: 13, notInPrototype: "SENSEI has no API: the live build uses a scheduled file exchange; the prototype shows the export and import." },
 
   // ---------- Readiness Library ----------
   { id: "RL-01", area: "RL", name: "One front page", text: "A central front page with global search, category navigation, quick links, recently updated, frequently used, access guidance and owner contacts.", source: `${DOCS.R} §3.1`, screens: ["/home", "/library"], step: 3 },

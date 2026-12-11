@@ -38,6 +38,11 @@ type WS = {
   approvedBy?: string;
   submitted?: { at: string; receipt: string };
   withdrawn?: { reason: string };
+  outcome?: { result: "Won" | "Lost" | "Cancelled"; date: string; notes: string; by: string };
+  lessons?: { text: string; pushed: boolean }[];
+  handover?: { at: string; by: string; file: string };
+  closed?: { at: string };
+  senseiUpdate?: { at: string };
 };
 
 const fresh = (): WS => ({
@@ -269,7 +274,7 @@ export default function WorkspacesPage() {
                       <button onClick={() => update({ ...ws, submitted: { at: new Date().toISOString(), receipt: `RCPT-${o.sourceId}-${Math.floor(10000 + Math.random() * 89999)}` }, stage: 5 })} className="btn-primary">Submit bid</button>
                     )}
                     {canEdit && !showWithdraw && <button onClick={() => setShowWithdraw(true)} className="btn-secondary">Withdraw</button>}
-                    {ws.submitted && <span className="text-sm text-ink-soft">Record the outcome and hand over in step 13.</span>}
+
                   </div>
 
                   {canEdit && showWithdraw && (
@@ -284,10 +289,158 @@ export default function WorkspacesPage() {
                   )}
                 </div>
               </section>
+
+              {ws.submitted && !ws.withdrawn && (
+                <OutcomePanel o={o} ws={ws} update={update} canEdit={role?.id === "analyst"} person={role?.person ?? ""} />
+              )}
             </>
           )}
         </>
       )}
     </div>
+  );
+}
+
+
+/* ---------- Outcome, close-out and handover (step 13) ---------- */
+const HANDOVER_CHECKS = ["Signed contract or award letter attached", "Final priced BOQ and scope attached", "Key client contacts confirmed", "Risks and commitments from the bid listed", "Project manager nominated"];
+const SENSEI_UPDATE = [
+  { field: "Project status", value: "Mobilising" },
+  { field: "Project manager", value: "Assigned (P3MO)" },
+  { field: "Next milestone", value: "Kick-off meeting – 15 Jan 2027" },
+  { field: "Budget spent", value: "0%" },
+];
+
+function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNITIES)[number]; ws: WS; update: (w: WS) => void; canEdit: boolean; person: string }) {
+  const [result, setResult] = useState<"" | "Won" | "Lost" | "Cancelled">("");
+  const [notes, setNotes] = useState("");
+  const [lesson, setLesson] = useState("");
+  const [checks, setChecks] = useState<boolean[]>(HANDOVER_CHECKS.map(() => false));
+
+  const exportHandover = () => {
+    const rows = [
+      ["Field", "Value"],
+      ["Tender ID", o.id], ["Title", o.title], ["Client", o.buyer], ["Country", o.country],
+      ["Contract value", o.estimatedValue == null ? "Not stated" : `${o.currency} ${o.estimatedValue}`],
+      ["Award date", ws.outcome?.date ?? ""], ["Receipt", ws.submitted?.receipt ?? ""],
+      ["Deviations", String(ws.deviations.length)], ["Handed over by", person],
+    ];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
+    const file = `SENSEI-handover-${o.id}.csv`;
+    a.download = file; a.click(); URL.revokeObjectURL(a.href);
+    update({ ...ws, handover: { at: new Date().toISOString(), by: person, file } });
+  };
+
+  return (
+    <>
+      <section className="card" aria-labelledby="out-h">
+        <h2 id="out-h" className="text-base font-semibold">Outcome</h2>
+        {ws.outcome ? (
+          <p role="status" className={`mt-2 rounded-md px-3 py-2 text-sm font-semibold ${ws.outcome.result === "Won" ? "bg-green-50 text-green-900" : "bg-gray-100"}`}>
+            {ws.outcome.result} · recorded {formatDate(ws.outcome.date)} by {ws.outcome.by}{ws.outcome.notes ? ` · ${ws.outcome.notes}` : ""}
+          </p>
+        ) : canEdit ? (
+          <div className="mt-3 flex flex-col gap-3">
+            <fieldset>
+              <legend className="text-sm font-semibold">Result</legend>
+              <div className="mt-2 flex flex-wrap gap-4 text-sm">
+                {(["Won", "Lost", "Cancelled"] as const).map((r) => (
+                  <label key={r} className="flex items-center gap-2"><input type="radio" name="result" checked={result === r} onChange={() => setResult(r)} className="h-4 w-4" />{r}</label>
+                ))}
+              </div>
+            </fieldset>
+            <label htmlFor="o-notes" className="text-sm font-semibold">Debrief notes</label>
+            <textarea id="o-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Won on technical score; price ranked second" className="rounded-md border border-line px-3 py-2 text-sm" />
+            <div><button disabled={!result} onClick={() => update({ ...ws, outcome: { result: result as "Won", date: new Date().toISOString(), notes: notes.trim(), by: person }, stage: 6 })} className="btn-primary disabled:opacity-50">Record outcome</button></div>
+          </div>
+        ) : <p className="mt-2 text-sm text-ink-soft">Waiting for the Tender Analyst to record the outcome.</p>}
+      </section>
+
+      {ws.outcome && (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <section className="card" aria-labelledby="les-h">
+            <h2 id="les-h" className="text-base font-semibold">Lessons learned</h2>
+            <ul className="mt-2 divide-y divide-line text-sm">
+              {(ws.lessons ?? []).map((l, i) => (
+                <li key={i} className="flex items-center justify-between gap-2 py-2">
+                  <span>{l.text}</span>
+                  {l.pushed ? <span className="text-xs text-green-800">Sent to KM library</span>
+                    : canEdit && <button onClick={() => update({ ...ws, lessons: (ws.lessons ?? []).map((x, j) => (j === i ? { ...x, pushed: true } : x)) })} className="btn-secondary px-3 py-1">Send to KM library</button>}
+                </li>
+              ))}
+              {!(ws.lessons ?? []).length && <li className="py-2 text-ink-soft">No lessons captured yet.</li>}
+            </ul>
+            {canEdit && (
+              <div className="mt-3 flex gap-2">
+                <label htmlFor="les" className="sr-only">Lesson</label>
+                <input id="les" value={lesson} onChange={(e) => setLesson(e.target.value)} placeholder="e.g. Start partner agreements earlier" className="flex-1 rounded-md border border-line px-3 py-2 text-sm" />
+                <button disabled={!lesson.trim()} onClick={() => { update({ ...ws, lessons: [...(ws.lessons ?? []), { text: lesson.trim(), pushed: false }] }); setLesson(""); }} className="btn-secondary disabled:opacity-50">Add</button>
+              </div>
+            )}
+            <p className="mt-2 text-xs text-ink-soft">Curated lessons go to the KM “Lessons learned register” in the Readiness Library after owner review.</p>
+          </section>
+
+          <section className="card" aria-labelledby="close-h">
+            <h2 id="close-h" className="text-base font-semibold">Closing report</h2>
+            <dl className="mt-2 grid grid-cols-[150px_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt className="text-ink-soft">Tender</dt><dd>{o.id} – {o.title}</dd>
+              <dt className="text-ink-soft">Result</dt><dd>{ws.outcome.result}</dd>
+              <dt className="text-ink-soft">Submitted</dt><dd>{formatDate(ws.submitted!.at)} · {ws.submitted!.receipt}</dd>
+              <dt className="text-ink-soft">Bid cost</dt><dd>USD {ws.budget.estimate.toLocaleString("en-US")} of {ws.budget.approved.toLocaleString("en-US")}</dd>
+              <dt className="text-ink-soft">Deviations</dt><dd>{ws.deviations.length}</dd>
+              <dt className="text-ink-soft">Lessons</dt><dd>{(ws.lessons ?? []).length}</dd>
+            </dl>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button onClick={() => window.print()} className="btn-secondary">Export closing report (PDF)</button>
+              {canEdit && !ws.closed && (ws.outcome.result !== "Won" || ws.handover) && (
+                <button onClick={() => update({ ...ws, closed: { at: new Date().toISOString() }, stage: 7 })} className="btn-primary">Close out and archive</button>
+              )}
+            </div>
+            {ws.closed && <p role="status" className="mt-2 text-sm font-semibold text-green-800">Closed out {formatDate(ws.closed.at)}. Archive retained.</p>}
+          </section>
+        </div>
+      )}
+
+      {ws.outcome?.result === "Won" && (
+        <section className="card" aria-labelledby="ho-h">
+          <h2 id="ho-h" className="text-base font-semibold">Handover to SENSEI / P3MO</h2>
+          <p className="mt-1 rounded-md bg-amber-50 px-3 py-2 text-sm">
+            SENSEI has no API. Handover uses a scheduled file exchange: we export a handover file for SENSEI, and SENSEI’s project updates come back as an import file through a SharePoint folder (Power Automate, daily).
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {HANDOVER_CHECKS.map((c, i) => (
+              <li key={c}><label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" className="mt-0.5 h-4 w-4" disabled={!canEdit || !!ws.handover} checked={!!ws.handover || checks[i]} onChange={(e) => setChecks(checks.map((v, j) => (j === i ? e.target.checked : v)))} />{c}
+              </label></li>
+            ))}
+          </ul>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {ws.handover ? (
+              <p role="status" className="text-sm font-semibold text-green-800">Handover file {ws.handover.file} exported by {ws.handover.by} · {formatDate(ws.handover.at)}. P3MO notified.</p>
+            ) : canEdit ? (
+              <button disabled={!checks.every(Boolean)} onClick={exportHandover} className="btn-primary disabled:opacity-50">Export handover file for SENSEI</button>
+            ) : <span className="text-sm text-ink-soft">The Tender Analyst completes the handover.</span>}
+          </div>
+
+          {ws.handover && (
+            <div className="mt-5 border-t border-line pt-4">
+              <h3 className="text-sm font-semibold">Project updates coming back from SENSEI</h3>
+              {ws.senseiUpdate ? (
+                <table className="mt-2 w-full max-w-lg text-left text-sm">
+                  <tbody className="divide-y divide-line">
+                    {SENSEI_UPDATE.map((u) => <tr key={u.field}><th scope="row" className="py-1.5 pr-4 font-normal text-ink-soft">{u.field}</th><td className="py-1.5">{u.value}</td></tr>)}
+                  </tbody>
+                  <caption className="caption-bottom pt-2 text-left text-xs text-ink-soft">Imported {formatDate(ws.senseiUpdate.at)} from the SENSEI export file (sample).</caption>
+                </table>
+              ) : (
+                <button onClick={() => update({ ...ws, senseiUpdate: { at: new Date().toISOString() } })} className="btn-secondary mt-2">Demo: import latest SENSEI update file</button>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+    </>
   );
 }
