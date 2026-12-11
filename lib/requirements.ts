@@ -1,7 +1,7 @@
 // Master list of client requirements, taken only from the three client documents.
 // Edit freely. "screens" are app routes; "step" is the prototype build step that delivers it.
 
-export const BUILT_UP_TO = 13; // highest prototype build step delivered so far — bump this with each step
+export const BUILT_UP_TO = 14; // highest prototype build step delivered so far — bump this with each step
 
 export type Area = "AI" | "TM" | "RL" | "GV";
 export const AREAS: Record<Area, string> = {
@@ -69,12 +69,12 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "RL-01", area: "RL", name: "One front page", text: "A central front page with global search, category navigation, quick links, recently updated, frequently used, access guidance and owner contacts.", source: `${DOCS.R} §3.1`, screens: ["/home", "/library"], step: 3 },
   { id: "RL-02", area: "RL", name: "Navigation categories", text: "Corporate, Policies & Systems, Technical, Commercial & Contract and HR as navigation views, not duplicate storage.", source: `${DOCS.R} §3.2`, screens: ["/library"], step: 14 },
   { id: "RL-03", area: "RL", name: "Linked source libraries", text: "Link to Governance & Admin, P3MO, ETP, Procurement, KM, HSSE, AMMO, HR and Energy Solutions; documents stay in their owning library.", source: `${DOCS.R} §3.4, §4.1`, screens: ["/library"], step: 14 },
-  { id: "RL-04", area: "RL", name: "Required metadata", text: "Title, type, business unit, owner, classification, project, effective date, review date, status, version, retention, related system, keywords.", source: `${DOCS.R} §4.2`, screens: ["/library"], step: 15 },
-  { id: "RL-05", area: "RL", name: "Information classification", text: "General, Internal, Confidential and Highly Restricted, each with its minimum control.", source: `${DOCS.R} §5.1`, screens: ["/library"], step: 15 },
-  { id: "RL-06", area: "RL", name: "Security-trimmed search", text: "Users only see results they may access; restricted titles are not exposed in navigation.", source: `${DOCS.R} §8`, screens: ["/library"], step: 15 },
-  { id: "RL-07", area: "RL", name: "Filters", text: "Filter by business unit, document type, owner, project, status and review date.", source: `${DOCS.R} §8`, screens: ["/library"], step: 15 },
-  { id: "RL-08", area: "RL", name: "Document status and review", text: "Draft, Under Review, Approved, Superseded and Archived statuses, with owner and review-date reminders.", source: `${DOCS.R} §7`, screens: ["/library"], step: 15 },
-  { id: "RL-09", area: "RL", name: "Confidential access request", text: "Access denied → request with reason → owner approves or declines → IT adds to the security group → recorded.", source: `${DOCS.R} §6, §11`, screens: ["/library", "/access"], step: 16 },
+  { id: "RL-04", area: "RL", name: "Required metadata", text: "Title, type, business unit, owner, classification, project, effective date, review date, status, version, retention, related system, keywords.", source: `${DOCS.R} §4.2`, screens: ["/library/browse"], step: 15 },
+  { id: "RL-05", area: "RL", name: "Information classification", text: "General, Internal, Confidential and Highly Restricted, each with its minimum control.", source: `${DOCS.R} §5.1`, screens: ["/library/browse"], step: 15 },
+  { id: "RL-06", area: "RL", name: "Security-trimmed search", text: "Users only see results they may access; restricted titles are not exposed in navigation.", source: `${DOCS.R} §8`, screens: ["/library/browse"], step: 15 },
+  { id: "RL-07", area: "RL", name: "Filters", text: "Filter by business unit, document type, owner, project, status and review date.", source: `${DOCS.R} §8`, screens: ["/library/browse"], step: 15 },
+  { id: "RL-08", area: "RL", name: "Document status and review", text: "Draft, Under Review, Approved, Superseded and Archived statuses, with owner and review-date reminders.", source: `${DOCS.R} §7`, screens: ["/library/browse"], step: 15 },
+  { id: "RL-09", area: "RL", name: "Confidential access request", text: "Access denied → request with reason → owner approves or declines → IT adds to the security group → recorded.", source: `${DOCS.R} §6, §11`, screens: ["/library/browse", "/access"], step: 16 },
   { id: "RL-10", area: "RL", name: "Temporary access expiry", text: "Temporary access has an expiry date and is reviewed or removed automatically.", source: `${DOCS.R} §6`, screens: ["/access"], step: 16 },
   { id: "RL-11", area: "RL", name: "Related systems", text: "Controlled links to Power BI, Sensei, Petrox, CARL and SCADA; destination sign-in stays authoritative.", source: `${DOCS.R} §3.5, §9`, screens: ["/systems"], step: 17 },
   { id: "RL-12", area: "RL", name: "Reusable knowledge feeds bids", text: "Approved templates and evidence flow into bids; curated lessons and validated evidence flow back.", source: `${DOCS.D} (Readiness Library)`, screens: ["/workspaces", "/library"], step: 12 },

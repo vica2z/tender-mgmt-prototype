@@ -16,7 +16,7 @@ export const DEMO: DemoStage[] = [
   { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
   { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
-  { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/access", "/systems"] },
+  { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/library/browse", "/access", "/systems"] },
   { n: 6, role: "it", title: "IT / Security", todo: "Approve the access request and check the audit trail.", screens: ["/home", "/access", "/audit"] },
   { n: 7, role: "owner", title: "Business Owner", todo: "View the dashboard to see the whole pipeline.", screens: ["/home", "/dashboard"] },
 ];
@@ -144,13 +144,8 @@ export const SCREENS: Record<string, ScreenHelp> = {
     buildStep: 14,
     proves: "Links don’t grant access; search only shows what you may see (security trimming).",
     steps: {
-      default: ["Select a category: Corporate, Policies & Systems, Technical, Commercial & Contract or HR.", "Filter by business unit, type, owner or status.", "Click a document to open it."],
-      staff: [
-        "Select “Commercial & Contract”.",
-        "Click a document marked “Confidential”.",
-        "Check that you get “Access denied”.",
-        "Click “Request access”.",
-      ],
+      default: ["Type in the search box, or select a category.", "Select a source library to see its documents.", "Check “Recently updated” and “Frequently used”."],
+      staff: ["Select the “Commercial & Contract Content” category.", "Follow the steps on the next screen to request access."],
     },
   },
   "/access": {
@@ -272,6 +267,17 @@ SCREENS["/tenders/review"] = {
       "Write your assessment and choose the tender owner.",
       "Click “Submit to committee”.",
     ],
+  },
+};
+
+SCREENS["/library/browse"] = {
+  title: "Library browse",
+  purpose: "Find documents by category, library and metadata. You only see what your role may open.",
+  buildStep: 15,
+  proves: "Required metadata, classification and security-trimmed search; links never grant access.",
+  steps: {
+    default: ["Select a category or source library.", "Filter by business unit, type, status or classification.", "Click a document to open its details."],
+    staff: ["Select “Commercial & Contract”.", "Click a document marked “Confidential”.", "Check that you get “Access denied”.", "Click “Request access”."],
   },
 };
 
