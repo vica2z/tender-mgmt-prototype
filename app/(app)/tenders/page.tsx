@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
+import { getDecisions, getSubmitted, liveStatus, type Decision } from "@/lib/demoState";
 import { AUDIT, OPPORTUNITIES, formatDate, formatMoney, scoreFor, sourceById, type Opportunity, type TenderStatus } from "@/lib/data";
 
 const STATUS_STYLE: Record<TenderStatus, string> = {
@@ -21,11 +22,10 @@ const STATUS_STYLE: Record<TenderStatus, string> = {
 };
 
 const MAIN_FLOW: TenderStatus[] = ["Discovered", "Extracted", "Screened", "Analyst Review", "Committee Review"];
-const SUBMIT_KEY = "tmp-submitted-to-committee";
 
 type Step = { from: TenderStatus | "—"; to: TenderStatus; actor: string; at: string; reason: string };
 
-function historyOf(o: Opportunity, status: TenderStatus): Step[] {
+function historyOf(o: Opportunity, status: TenderStatus, live?: Decision): Step[] {
   const auditFor = (word: string) => AUDIT.find((a) => a.target === o.id && a.detail.includes(word));
   // Anchor the timeline so recorded decisions always come after the earlier steps.
   const decision = auditFor("Go") ?? auditFor("Hold") ?? auditFor("No-Go") ?? auditFor("withdrawn");
@@ -41,12 +41,16 @@ function historyOf(o: Opportunity, status: TenderStatus): Step[] {
   if (reach("Screened")) steps.push({ from: "Extracted", to: "Screened", actor: "System", at: at(0.2), reason: `Scored ${scoreFor(o.id)?.total ?? "–"} / 100 with rules v1.0` });
   if (reach("Analyst Review")) steps.push({ from: "Screened", to: "Analyst Review", actor: "Alex Morgan", at: at(20), reason: "Picked up for review" });
   if (reach("Committee Review")) steps.push({ from: "Analyst Review", to: "Committee Review", actor: "Alex Morgan", at: at(26), reason: "Draft report submitted to committee" });
-  if (["Go", "No-Go", "Hold", "Pursuit"].includes(status)) {
+  if (!live && ["Go", "No-Go", "Hold", "Pursuit"].includes(status)) {
     const d = status === "Pursuit" ? "Go" : status;
     const a = auditFor(d);
     steps.push({ from: "Committee Review", to: d as TenderStatus, actor: a?.actor ?? "Sam Rivera", at: a?.at ?? at(48), reason: a?.detail.replace(`${o.id} `, "") ?? "Committee decision recorded" });
   }
   if (status === "Pursuit") steps.push({ from: "Go", to: "Pursuit", actor: "Alex Morgan", at: at(72), reason: auditFor("submitted")?.detail.replace(`${o.id} `, "") ?? "Bid submitted – receipt retained" });
+  if (live) {
+    if (!steps.some((x) => x.to === "Committee Review")) steps.push({ from: "Analyst Review", to: "Committee Review", actor: "Alex Morgan", at: live.at, reason: "Submitted to committee" });
+    steps.push({ from: "Committee Review", to: live.decision, actor: live.by, at: live.at, reason: [live.reason, live.conditions && `Conditions: ${live.conditions}`, live.holdOwner && `Owner ${live.holdOwner}, review ${live.reviewDate}`].filter(Boolean).join(" · ") });
+  }
   if (status === "Closed") steps.push({ from: "Discovered", to: "Closed", actor: "System", at: auditFor("withdrawn")?.at ?? at(30), reason: "Withdrawn by buyer – kept as non-progression record" });
   return steps;
 }
@@ -59,16 +63,15 @@ export default function TendersPage() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<string[]>([]);
+  const [decisions, setDecisions] = useState<Record<string, Decision>>({});
 
-  useEffect(() => {
-    try { setSubmitted(JSON.parse(sessionStorage.getItem(SUBMIT_KEY) || "[]")); } catch {}
-  }, []);
+  useEffect(() => { setSubmitted(getSubmitted()); setDecisions(getDecisions()); }, []);
 
   const rows = useMemo(() => {
     const now = new Date("2026-12-11T00:00:00Z").getTime();
     return OPPORTUNITIES.map((o) => ({
       ...o,
-      status: (submitted.includes(o.id) && ["Screened", "Analyst Review"].includes(o.status) ? "Committee Review" : o.status) as TenderStatus,
+      status: liveStatus(o.id, o.status, submitted, decisions),
       owner: submitted.includes(o.id) ? o.owner ?? "Alex Morgan" : o.owner,
     }))
       .filter((o) => !status || o.status === status)
@@ -80,7 +83,7 @@ export default function TendersPage() {
       })
       .filter((o) => !q.trim() || [o.id, o.title, o.buyer, o.country].join(" ").toLowerCase().includes(q.trim().toLowerCase()))
       .sort((a, b) => a.closingDateTime.localeCompare(b.closingDateTime));
-  }, [status, owner, due, q, submitted]);
+  }, [status, owner, due, q, submitted, decisions]);
 
   if (role && !canSee(role.id, "/tenders")) {
     return (
@@ -91,7 +94,7 @@ export default function TendersPage() {
     );
   }
 
-  const all = OPPORTUNITIES.map((o) => (submitted.includes(o.id) && ["Screened", "Analyst Review"].includes(o.status) ? "Committee Review" : o.status));
+  const all = OPPORTUNITIES.map((o) => liveStatus(o.id, o.status, submitted, decisions));
   const flowCounts: TenderStatus[] = ["Discovered", "Extracted", "Screened", "Analyst Review", "Committee Review", "Go", "Pursuit", "Hold", "No-Go", "Closed"];
   const owners = Array.from(new Set(OPPORTUNITIES.map((o) => o.owner).filter(Boolean))) as string[];
 
@@ -182,7 +185,7 @@ export default function TendersPage() {
                           <div className="lg:col-span-2">
                             <h3 className="font-semibold">Status history</h3>
                             <ol className="mt-2 space-y-3 border-l-2 border-brand/40 pl-4">
-                              {historyOf(o, o.status).map((h, i) => (
+                              {historyOf(o, decisions[o.id] ? "Committee Review" : o.status, decisions[o.id]).map((h, i) => (
                                 <li key={i}>
                                   <div className="text-sm"><b>{h.from} → {h.to}</b></div>
                                   <div className="text-xs text-ink-soft">{h.actor} · {new Date(h.at).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</div>
