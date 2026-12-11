@@ -13,7 +13,7 @@ export type DemoStage = {
 
 export const DEMO: DemoStage[] = [
   { n: 1, role: "owner", title: "Business Owner", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders"] },
+  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
   { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
   { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/access", "/systems"] },
@@ -254,6 +254,24 @@ SCREENS["/screening/report"] = {
     default: ["Read the summary, requirements, score and risks.", "Check the evidence links."],
     analyst: ["Read each section of the draft.", "Click “Edit” to change the text; edits are logged.", "Click “Submit to committee”."],
     committee: ["Read the draft and its evidence.", "Open the Committee queue to record a decision."],
+  },
+};
+
+SCREENS["/tenders/review"] = {
+  title: "Analyst review",
+  purpose: "Validate the AI output, assess the evidence and submit the tender to the committee.",
+  buildStep: 10,
+  proves: "A Tender Analyst checks and signs off every tender before the committee sees it.",
+  steps: {
+    default: ["Select a tender in the review queue.", "Check the flags, extraction, score and report."],
+    analyst: [
+      "Select a tender in the review queue.",
+      "Resolve the flags shown in yellow.",
+      "Open the extraction, score and draft report to check them.",
+      "Tick every item in the review checklist.",
+      "Write your assessment and choose the tender owner.",
+      "Click “Submit to committee”.",
+    ],
   },
 };
 

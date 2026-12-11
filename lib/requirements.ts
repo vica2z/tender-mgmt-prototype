@@ -1,7 +1,7 @@
 // Master list of client requirements, taken only from the three client documents.
 // Edit freely. "screens" are app routes; "step" is the prototype build step that delivers it.
 
-export const BUILT_UP_TO = 9; // highest prototype build step delivered so far — bump this with each step
+export const BUILT_UP_TO = 10; // highest prototype build step delivered so far — bump this with each step
 
 export type Area = "AI" | "TM" | "RL" | "GV";
 export const AREAS: Record<Area, string> = {
@@ -54,7 +54,7 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "TM-01", area: "TM", name: "Master tender database", text: "One governed system of record per tender: ID, owner, deadline, stage, scores, risks and decisions.", source: `${DOCS.D} (Register & Decide); ${DOCS.G} §5.1`, screens: ["/tenders"], step: 9 },
   { id: "TM-02", area: "TM", name: "Status model with history", text: "Discovered → Extracted → Screened → Analyst Review → Committee Review → Go/No-Go/Hold → Pursuit or Closed; every change logs actor, time, prior and new status, and reason.", source: `${DOCS.G} §7.1`, screens: ["/tenders"], step: 9 },
   { id: "TM-03", area: "TM", name: "Non-progression recorded", text: "Tenders that fail screening or qualification are recorded as non-progression, not deleted.", source: `${DOCS.D} (Tender Database Architecture)`, screens: ["/tenders"], step: 9 },
-  { id: "TM-04", area: "TM", name: "Analyst review", text: "Tender Analysts validate extraction, correct fields, assess evidence and submit for review.", source: `${DOCS.G} §7`, screens: ["/tenders"], step: 10 },
+  { id: "TM-04", area: "TM", name: "Analyst review", text: "Tender Analysts validate extraction, correct fields, assess evidence and submit for review.", source: `${DOCS.G} §7`, screens: ["/tenders/review"], step: 10 },
   { id: "TM-05", area: "TM", name: "Human go / no-go decision", text: "The Tender Committee owns the go/no-go decision; AI output is advisory and labelled draft.", source: `${DOCS.G} §2, §7; ${DOCS.D}`, screens: ["/committee"], step: 11 },
   { id: "TM-06", area: "TM", name: "Decision conditions and Hold", text: "Decisions record conditions and reason; a Hold needs an owner and a review date; No-Go retains its rationale.", source: `${DOCS.G} §7.1; ${DOCS.D}`, screens: ["/committee"], step: 11 },
   { id: "TM-07", area: "TM", name: "Tender workspace", text: "A workspace per approved tender with SharePoint documents and linked registers.", source: `${DOCS.D} (Prepare & Submit)`, screens: ["/workspaces"], step: 12 },

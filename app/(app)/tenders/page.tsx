@@ -204,6 +204,7 @@ export default function TendersPage() {
                               <Link href={`/discovery/detail?id=${o.id}`} className="btn-secondary px-3 py-1.5">Extraction</Link>
                               {sc && <Link href={`/screening?id=${o.id}`} className="btn-secondary px-3 py-1.5">Score</Link>}
                               {sc && <Link href={`/screening/report?id=${o.id}`} className="btn-secondary px-3 py-1.5">Report</Link>}
+                              {["Screened", "Analyst Review"].includes(o.status) && role?.id === "analyst" && <Link href={`/tenders/review?id=${o.id}`} className="btn-primary px-3 py-1.5">Review</Link>}
                               {o.status === "Committee Review" && canSee(role?.id ?? "staff", "/committee") && <Link href="/committee" className="btn-primary px-3 py-1.5">Decide</Link>}
                               {["Go", "Pursuit"].includes(o.status) && <Link href="/workspaces" className="btn-primary px-3 py-1.5">Workspace</Link>}
                             </div>
