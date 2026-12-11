@@ -145,7 +145,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     proves: "Links don’t grant access; search only shows what you may see (security trimming).",
     steps: {
       default: ["Type in the search box, or select a category.", "Select a source library to see its documents.", "Check “Recently updated” and “Frequently used”."],
-      staff: ["Select the “Commercial & Contract Content” category.", "Follow the steps on the next screen to request access."],
+      staff: ["Click any category to open Library browse.", "Follow the steps on the next screen to request access."],
     },
   },
   "/access": {
@@ -277,7 +277,12 @@ SCREENS["/library/browse"] = {
   proves: "Required metadata, classification and security-trimmed search; links never grant access.",
   steps: {
     default: ["Select a category or source library.", "Filter by business unit, type, status or classification.", "Click a document to open its details."],
-    staff: ["Select “Commercial & Contract”.", "Click a document marked “Confidential”.", "Check that you get “Access denied”.", "Click “Request access”."],
+    staff: [
+      "Check that you only see General documents.",
+      "Click the link in “Link shared with you”.",
+      "Check that you get “Access denied”.",
+      "Click “Request access”.",
+    ],
   },
 };
 
