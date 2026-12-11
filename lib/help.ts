@@ -155,12 +155,18 @@ export const SCREENS: Record<string, ScreenHelp> = {
     proves: "The document owner approves; IT grants and records it; temporary access expires.",
     steps: {
       default: ["Check your access requests and their status."],
-      staff: ["Type your business reason.", "Select the access level you need.", "Click “Submit request”.", "Check its status is “Waiting for owner”."],
+      staff: [
+        "Check the document is already selected (from Access denied).",
+        "Type your business reason and set the expiry date.",
+        "Click “Submit request”.",
+        "Check its status is “Waiting for owner”.",
+        "Click “Demo: simulate owner approval”.",
+      ],
       it: [
-        "Open the request from General Staff.",
+        "Find the request from General Staff.",
         "Check the owner has approved it.",
-        "Click “Grant access” and set an expiry date.",
-        "Check the approval reference is recorded.",
+        "Click “Grant access”.",
+        "Check the group, approval reference and expiry are recorded.",
       ],
     },
   },
