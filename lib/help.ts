@@ -13,7 +13,7 @@ export type DemoStage = {
 
 export const DEMO: DemoStage[] = [
   { n: 1, role: "owner", title: "Business Owner", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/tenders"] },
+  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders"] },
   { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
   { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/access", "/systems"] },
@@ -91,8 +91,6 @@ export const SCREENS: Record<string, ScreenHelp> = {
         "Check that all mandatory gates show Pass.",
         "Check the score breakdown and the rationale for each criterion.",
         "Click “Open draft report”.",
-        "Edit the report text where needed.",
-        "Click “Submit to committee”.",
       ],
       committee: ["Check the gates and score of each tender in review.", "Check the reason on any override."],
       owner: ["Check that the score uses the approved weights.", "Try an override and see that it needs a reason."],
@@ -244,6 +242,18 @@ SCREENS["/discovery/detail"] = {
       "Click “Confirm extraction”.",
       "Click “Screening & scoring” to see its score.",
     ],
+  },
+};
+
+SCREENS["/screening/report"] = {
+  title: "Draft prequalification report",
+  purpose: "An evidence-linked DRAFT report for the Tender Committee, generated from the extraction and score.",
+  buildStep: 8,
+  proves: "The report is labelled draft, editable with history, and sent to the committee by a person.",
+  steps: {
+    default: ["Read the summary, requirements, score and risks.", "Check the evidence links."],
+    analyst: ["Read each section of the draft.", "Click “Edit” to change the text; edits are logged.", "Click “Submit to committee”."],
+    committee: ["Read the draft and its evidence.", "Open the Committee queue to record a decision."],
   },
 };
 

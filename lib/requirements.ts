@@ -1,7 +1,7 @@
 // Master list of client requirements, taken only from the three client documents.
 // Edit freely. "screens" are app routes; "step" is the prototype build step that delivers it.
 
-export const BUILT_UP_TO = 6; // highest prototype build step delivered so far — bump this with each step
+export const BUILT_UP_TO = 7; // highest prototype build step delivered so far — bump this with each step
 
 export type Area = "AI" | "TM" | "RL" | "GV";
 export const AREAS: Record<Area, string> = {
@@ -47,7 +47,7 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "AI-15", area: "AI", name: "Routing thresholds", text: "Route 75–100 to Priority Review, 50–74 to Standard Review, below 50 to Archive/Monitor.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
   { id: "AI-16", area: "AI", name: "Score rationale and evidence", text: "Store each criterion’s result, weight, rationale and evidence, never only the total.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
   { id: "AI-17", area: "AI", name: "Controlled overrides", text: "A failed gate or uncertain high-impact value can only be overridden with a recorded reason by an authorised role.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
-  { id: "AI-18", area: "AI", name: "Draft prequalification report", text: "Generate an evidence-linked DRAFT report (summary, scope, deadlines, requirements, score, gaps, risks, recommendation) for the committee, editable with audit history.", source: `${DOCS.G} §4.5`, screens: ["/screening"], step: 8 },
+  { id: "AI-18", area: "AI", name: "Draft prequalification report", text: "Generate an evidence-linked DRAFT report (summary, scope, deadlines, requirements, score, gaps, risks, recommendation) for the committee, editable with audit history.", source: `${DOCS.G} §4.5`, screens: ["/screening/report"], step: 8 },
   { id: "AI-19", area: "AI", name: "Controlled gateway writes", text: "Write to the internal database only through an IT-controlled gateway with schema checks, idempotency and an approval token.", source: `${DOCS.G} §4.5, §5.2`, screens: [], step: 9, notInPrototype: "The API gateway and approval tokens are part of the live Azure build." },
 
   // ---------- Tender management ----------
