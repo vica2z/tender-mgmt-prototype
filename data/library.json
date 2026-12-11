@@ -1,0 +1,753 @@
+{
+  "categories": [
+    {
+      "id": "corporate",
+      "name": "Corporate"
+    },
+    {
+      "id": "policies",
+      "name": "Policies & Systems"
+    },
+    {
+      "id": "technical",
+      "name": "Technical Content"
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial & Contract Content"
+    },
+    {
+      "id": "hr",
+      "name": "HR Content"
+    }
+  ],
+  "libraries": [
+    {
+      "id": "governance",
+      "name": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "custodian": "Governance & Admin custodian"
+    },
+    {
+      "id": "p3mo",
+      "name": "P3MO",
+      "owner": "P3MO library owner",
+      "custodian": "P3MO custodian"
+    },
+    {
+      "id": "etp",
+      "name": "ETP",
+      "owner": "ETP library owner",
+      "custodian": "ETP custodian"
+    },
+    {
+      "id": "procurement",
+      "name": "Procurement",
+      "owner": "Procurement library owner",
+      "custodian": "Procurement custodian"
+    },
+    {
+      "id": "km",
+      "name": "KM",
+      "owner": "KM library owner",
+      "custodian": "KM custodian"
+    },
+    {
+      "id": "hsse",
+      "name": "HSSE",
+      "owner": "HSSE library owner",
+      "custodian": "HSSE custodian"
+    },
+    {
+      "id": "ammo",
+      "name": "AMMO",
+      "owner": "AMMO library owner",
+      "custodian": "AMMO custodian"
+    },
+    {
+      "id": "hr",
+      "name": "HR",
+      "owner": "HR library owner",
+      "custodian": "HR custodian"
+    },
+    {
+      "id": "energy",
+      "name": "Energy Solutions",
+      "owner": "Energy Solutions library owner",
+      "custodian": "Energy Solutions custodian"
+    }
+  ],
+  "classifications": [
+    {
+      "name": "General",
+      "visibleTo": [
+        "analyst",
+        "committee",
+        "owner",
+        "it",
+        "staff"
+      ]
+    },
+    {
+      "name": "Internal",
+      "visibleTo": [
+        "analyst",
+        "committee",
+        "owner",
+        "it"
+      ]
+    },
+    {
+      "name": "Confidential",
+      "visibleTo": [
+        "analyst",
+        "committee",
+        "owner"
+      ]
+    },
+    {
+      "name": "Highly Restricted",
+      "visibleTo": [
+        "owner"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-001",
+      "title": "Company profile 2026",
+      "type": "Profile",
+      "category": "corporate",
+      "library": "governance",
+      "businessUnit": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-02-01",
+      "reviewDate": "2027-02-01",
+      "status": "Approved",
+      "version": "2.1",
+      "retention": "5 years",
+      "relatedSystem": "Power BI",
+      "keywords": [
+        "company",
+        "profile",
+        "2026"
+      ]
+    },
+    {
+      "id": "DOC-002",
+      "title": "Board-approved delegation of authority",
+      "type": "Policy",
+      "category": "policies",
+      "library": "governance",
+      "businessUnit": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-03-01",
+      "reviewDate": "2027-03-01",
+      "status": "Approved",
+      "version": "3.2",
+      "retention": "5 years",
+      "relatedSystem": "Power BI",
+      "keywords": [
+        "board-approved",
+        "delegation",
+        "of"
+      ]
+    },
+    {
+      "id": "DOC-003",
+      "title": "Tender compilation guide and checklist",
+      "type": "Guide",
+      "category": "policies",
+      "library": "km",
+      "businessUnit": "KM",
+      "owner": "KM library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-04-01",
+      "reviewDate": "2027-04-01",
+      "status": "Approved",
+      "version": "1.3",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "tender",
+        "compilation",
+        "guide"
+      ]
+    },
+    {
+      "id": "DOC-004",
+      "title": "Project management framework",
+      "type": "Framework",
+      "category": "policies",
+      "library": "p3mo",
+      "businessUnit": "P3MO",
+      "owner": "P3MO library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-05-01",
+      "reviewDate": "2027-05-01",
+      "status": "Approved",
+      "version": "2.0",
+      "retention": "5 years",
+      "relatedSystem": "Sensei",
+      "keywords": [
+        "project",
+        "management",
+        "framework"
+      ]
+    },
+    {
+      "id": "DOC-005",
+      "title": "Stage-gate template",
+      "type": "Template",
+      "category": "technical",
+      "library": "p3mo",
+      "businessUnit": "P3MO",
+      "owner": "P3MO library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-06-01",
+      "reviewDate": "2027-06-01",
+      "status": "Approved",
+      "version": "3.1",
+      "retention": "5 years",
+      "relatedSystem": "Sensei",
+      "keywords": [
+        "stage-gate",
+        "template"
+      ]
+    },
+    {
+      "id": "DOC-006",
+      "title": "Energy transition programme overview",
+      "type": "Report",
+      "category": "technical",
+      "library": "etp",
+      "businessUnit": "ETP",
+      "owner": "ETP library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-07-01",
+      "reviewDate": "2027-07-01",
+      "status": "Approved",
+      "version": "1.2",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "energy",
+        "transition",
+        "programme"
+      ]
+    },
+    {
+      "id": "DOC-007",
+      "title": "Solar PV design standard",
+      "type": "Standard",
+      "category": "technical",
+      "library": "energy",
+      "businessUnit": "Energy Solutions",
+      "owner": "Energy Solutions library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-08-01",
+      "reviewDate": "2027-08-01",
+      "status": "Approved",
+      "version": "2.3",
+      "retention": "5 years",
+      "relatedSystem": "SCADA",
+      "keywords": [
+        "solar",
+        "pv",
+        "design"
+      ]
+    },
+    {
+      "id": "DOC-008",
+      "title": "Battery storage technical reference",
+      "type": "Reference",
+      "category": "technical",
+      "library": "energy",
+      "businessUnit": "Energy Solutions",
+      "owner": "Energy Solutions library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-09-01",
+      "reviewDate": "2027-09-01",
+      "status": "Under Review",
+      "version": "3.0",
+      "retention": "5 years",
+      "relatedSystem": "SCADA",
+      "keywords": [
+        "battery",
+        "storage",
+        "technical"
+      ]
+    },
+    {
+      "id": "DOC-009",
+      "title": "Capability statement – renewable energy",
+      "type": "Capability evidence",
+      "category": "corporate",
+      "library": "km",
+      "businessUnit": "KM",
+      "owner": "KM library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-10-01",
+      "reviewDate": "2027-10-01",
+      "status": "Approved",
+      "version": "1.1",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "capability",
+        "statement",
+        "renewable"
+      ]
+    },
+    {
+      "id": "DOC-010",
+      "title": "Cost estimate register / BOM",
+      "type": "Register",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-11-01",
+      "reviewDate": "2027-11-01",
+      "status": "Approved",
+      "version": "2.2",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "cost",
+        "estimate",
+        "register"
+      ]
+    },
+    {
+      "id": "DOC-011",
+      "title": "Partner, subcontractor and supplier register",
+      "type": "Register",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-01-01",
+      "reviewDate": "2027-01-01",
+      "status": "Approved",
+      "version": "3.3",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "partner,",
+        "subcontractor",
+        "and"
+      ]
+    },
+    {
+      "id": "DOC-012",
+      "title": "Security and guarantee commitment register",
+      "type": "Register",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-02-01",
+      "reviewDate": "2027-02-01",
+      "status": "Approved",
+      "version": "1.0",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "security",
+        "and",
+        "guarantee"
+      ]
+    },
+    {
+      "id": "DOC-013",
+      "title": "Standard subcontract template",
+      "type": "Template",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-03-01",
+      "reviewDate": "2027-03-01",
+      "status": "Approved",
+      "version": "2.1",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "standard",
+        "subcontract",
+        "template"
+      ]
+    },
+    {
+      "id": "DOC-014",
+      "title": "Active tender evaluation – TND-2026-002",
+      "type": "Evaluation",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Highly Restricted",
+      "project": "Tender support",
+      "effectiveDate": "2026-04-01",
+      "reviewDate": "2027-04-01",
+      "status": "Draft",
+      "version": "3.2",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "active",
+        "tender",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "DOC-015",
+      "title": "Lessons learned register",
+      "type": "Register",
+      "category": "technical",
+      "library": "km",
+      "businessUnit": "KM",
+      "owner": "KM library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-05-01",
+      "reviewDate": "2027-05-01",
+      "status": "Approved",
+      "version": "1.3",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "lessons",
+        "learned",
+        "register"
+      ]
+    },
+    {
+      "id": "DOC-016",
+      "title": "Client feedback registry",
+      "type": "Register",
+      "category": "corporate",
+      "library": "km",
+      "businessUnit": "KM",
+      "owner": "KM library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-06-01",
+      "reviewDate": "2027-06-01",
+      "status": "Approved",
+      "version": "2.0",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "client",
+        "feedback",
+        "registry"
+      ]
+    },
+    {
+      "id": "DOC-017",
+      "title": "HSSE management system manual",
+      "type": "Manual",
+      "category": "policies",
+      "library": "hsse",
+      "businessUnit": "HSSE",
+      "owner": "HSSE library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-07-01",
+      "reviewDate": "2027-07-01",
+      "status": "Approved",
+      "version": "3.1",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "hsse",
+        "management",
+        "system"
+      ]
+    },
+    {
+      "id": "DOC-018",
+      "title": "Incident investigation records",
+      "type": "Records",
+      "category": "policies",
+      "library": "hsse",
+      "businessUnit": "HSSE",
+      "owner": "HSSE library owner",
+      "classification": "Highly Restricted",
+      "project": null,
+      "effectiveDate": "2026-08-01",
+      "reviewDate": "2027-08-01",
+      "status": "Approved",
+      "version": "1.2",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "incident",
+        "investigation",
+        "records"
+      ]
+    },
+    {
+      "id": "DOC-019",
+      "title": "Asset and equipment register",
+      "type": "Register",
+      "category": "technical",
+      "library": "ammo",
+      "businessUnit": "AMMO",
+      "owner": "AMMO library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-09-01",
+      "reviewDate": "2027-09-01",
+      "status": "Approved",
+      "version": "2.3",
+      "retention": "5 years",
+      "relatedSystem": "CARL",
+      "keywords": [
+        "asset",
+        "and",
+        "equipment"
+      ]
+    },
+    {
+      "id": "DOC-020",
+      "title": "Maintenance procedures – generation assets",
+      "type": "Procedure",
+      "category": "technical",
+      "library": "ammo",
+      "businessUnit": "AMMO",
+      "owner": "AMMO library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-10-01",
+      "reviewDate": "2027-10-01",
+      "status": "Superseded",
+      "version": "3.0",
+      "retention": "5 years",
+      "relatedSystem": "CARL",
+      "keywords": [
+        "maintenance",
+        "procedures",
+        "generation"
+      ]
+    },
+    {
+      "id": "DOC-021",
+      "title": "Recruitment policy",
+      "type": "Policy",
+      "category": "hr",
+      "library": "hr",
+      "businessUnit": "HR",
+      "owner": "HR library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-11-01",
+      "reviewDate": "2027-11-01",
+      "status": "Approved",
+      "version": "1.1",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "recruitment",
+        "policy"
+      ]
+    },
+    {
+      "id": "DOC-022",
+      "title": "Staff CV library",
+      "type": "CVs",
+      "category": "hr",
+      "library": "hr",
+      "businessUnit": "HR",
+      "owner": "HR library owner",
+      "classification": "Highly Restricted",
+      "project": null,
+      "effectiveDate": "2026-01-01",
+      "reviewDate": "2027-01-01",
+      "status": "Approved",
+      "version": "2.2",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "staff",
+        "cv",
+        "library"
+      ]
+    },
+    {
+      "id": "DOC-023",
+      "title": "Leave and travel procedure",
+      "type": "Procedure",
+      "category": "hr",
+      "library": "hr",
+      "businessUnit": "HR",
+      "owner": "HR library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-02-01",
+      "reviewDate": "2027-02-01",
+      "status": "Approved",
+      "version": "3.3",
+      "retention": "5 years",
+      "relatedSystem": null,
+      "keywords": [
+        "leave",
+        "and",
+        "travel"
+      ]
+    },
+    {
+      "id": "DOC-024",
+      "title": "Corporate brand templates",
+      "type": "Template",
+      "category": "corporate",
+      "library": "governance",
+      "businessUnit": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-03-01",
+      "reviewDate": "2027-03-01",
+      "status": "Approved",
+      "version": "1.0",
+      "retention": "5 years",
+      "relatedSystem": "Power BI",
+      "keywords": [
+        "corporate",
+        "brand",
+        "templates"
+      ]
+    },
+    {
+      "id": "DOC-025",
+      "title": "Insurance certificates 2026",
+      "type": "Certificate",
+      "category": "commercial",
+      "library": "governance",
+      "businessUnit": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-04-01",
+      "reviewDate": "2027-04-01",
+      "status": "Approved",
+      "version": "2.1",
+      "retention": "7 years",
+      "relatedSystem": "Power BI",
+      "keywords": [
+        "insurance",
+        "certificates",
+        "2026"
+      ]
+    },
+    {
+      "id": "DOC-026",
+      "title": "Quality management manual",
+      "type": "Manual",
+      "category": "policies",
+      "library": "governance",
+      "businessUnit": "Governance & Admin",
+      "owner": "Governance & Admin library owner",
+      "classification": "General",
+      "project": null,
+      "effectiveDate": "2026-05-01",
+      "reviewDate": "2027-05-01",
+      "status": "Archived",
+      "version": "3.2",
+      "retention": "5 years",
+      "relatedSystem": "Power BI",
+      "keywords": [
+        "quality",
+        "management",
+        "manual"
+      ]
+    },
+    {
+      "id": "DOC-027",
+      "title": "Energy Solutions project references",
+      "type": "Capability evidence",
+      "category": "technical",
+      "library": "energy",
+      "businessUnit": "Energy Solutions",
+      "owner": "Energy Solutions library owner",
+      "classification": "Internal",
+      "project": null,
+      "effectiveDate": "2026-06-01",
+      "reviewDate": "2027-06-01",
+      "status": "Approved",
+      "version": "1.3",
+      "retention": "5 years",
+      "relatedSystem": "SCADA",
+      "keywords": [
+        "energy",
+        "solutions",
+        "project"
+      ]
+    },
+    {
+      "id": "DOC-028",
+      "title": "Pricing schedule template",
+      "type": "Template",
+      "category": "commercial",
+      "library": "procurement",
+      "businessUnit": "Procurement",
+      "owner": "Procurement library owner",
+      "classification": "Confidential",
+      "project": "Tender support",
+      "effectiveDate": "2026-07-01",
+      "reviewDate": "2027-07-01",
+      "status": "Under Review",
+      "version": "2.0",
+      "retention": "7 years",
+      "relatedSystem": null,
+      "keywords": [
+        "pricing",
+        "schedule",
+        "template"
+      ]
+    }
+  ],
+  "relatedSystems": [
+    {
+      "name": "Power BI",
+      "purpose": "Reports and dashboards"
+    },
+    {
+      "name": "Sensei",
+      "purpose": "Project management and opportunity tracking"
+    },
+    {
+      "name": "Petrox",
+      "purpose": "Operational system"
+    },
+    {
+      "name": "CARL",
+      "purpose": "Asset and maintenance management"
+    },
+    {
+      "name": "SCADA",
+      "purpose": "Operational technology – view links only"
+    }
+  ]
+}

@@ -1,0 +1,929 @@
+[
+  {
+    "opportunityId": "TND-2026-001",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 21.5,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "WB-2026-1037 – section 6"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 18.7,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "WB-2026-1037 – section 6"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 18.4,
+        "rationale": "Value within target range",
+        "evidence": "WB-2026-1037 – section 6"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 13.3,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "WB-2026-1037 – section 6"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 9.5,
+        "rationale": "Local partner identified",
+        "evidence": "WB-2026-1037 – section 3"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 4.6,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "WB-2026-1037 – section 6"
+      }
+    ],
+    "total": 86,
+    "routing": "Priority Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-002",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 18.6,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "ADB-2026-1074 – section 4"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 18.6,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "ADB-2026-1074 – section 5"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 13.6,
+        "rationale": "Value within target range",
+        "evidence": "ADB-2026-1074 – section 1"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 10.6,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "ADB-2026-1074 – section 3"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 6.8,
+        "rationale": "Local partner identified",
+        "evidence": "ADB-2026-1074 – section 2"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.8,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "ADB-2026-1074 – section 4"
+      }
+    ],
+    "total": 72,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-003",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 14.3,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "UN-2026-1111 – section 4"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 16.5,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "UN-2026-1111 – section 3"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 15.8,
+        "rationale": "Value within target range",
+        "evidence": "UN-2026-1111 – section 4"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 11.7,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "UN-2026-1111 – section 3"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 7.4,
+        "rationale": "Local partner identified",
+        "evidence": "UN-2026-1111 – section 3"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.7,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "UN-2026-1111 – section 4"
+      }
+    ],
+    "total": 69,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-004",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 18.2,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "SPC-2026-1148 – section 2"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 12.3,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "SPC-2026-1148 – section 2"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 10.7,
+        "rationale": "Value within target range",
+        "evidence": "SPC-2026-1148 – section 2"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 7.1,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "SPC-2026-1148 – section 5"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 5.2,
+        "rationale": "Local partner identified",
+        "evidence": "SPC-2026-1148 – section 3"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 2.4,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "SPC-2026-1148 – section 4"
+      }
+    ],
+    "total": 56,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-005",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 15.4,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "WB-2026-1185 – section 5"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 15.6,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "WB-2026-1185 – section 2"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 13.1,
+        "rationale": "Value within target range",
+        "evidence": "WB-2026-1185 – section 5"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 10.9,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "WB-2026-1185 – section 6"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 6.5,
+        "rationale": "Local partner identified",
+        "evidence": "WB-2026-1185 – section 1"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.0,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "WB-2026-1185 – section 6"
+      }
+    ],
+    "total": 64,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-008",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Fail",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": false,
+    "criteria": [],
+    "total": null,
+    "routing": "Blocked – failed gate",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-009",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 19.5,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "WB-2026-1333 – section 1"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 17.9,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "WB-2026-1333 – section 5"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 14.6,
+        "rationale": "Value within target range",
+        "evidence": "WB-2026-1333 – section 1"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 14.2,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "WB-2026-1333 – section 5"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 7.0,
+        "rationale": "Local partner identified",
+        "evidence": "WB-2026-1333 – section 2"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 4.3,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "WB-2026-1333 – section 2"
+      }
+    ],
+    "total": 78,
+    "routing": "Priority Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-010",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Fail",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": false,
+    "criteria": [],
+    "total": null,
+    "routing": "Blocked – failed gate",
+    "override": {
+      "by": "Jordan Lee",
+      "role": "Business Owner",
+      "reason": "Registration in progress; confirmed by legal",
+      "at": "2026-12-08T10:00:00Z"
+    }
+  },
+  {
+    "opportunityId": "TND-2026-011",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 17.8,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "UN-2026-1407 – section 6"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 14.5,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "UN-2026-1407 – section 6"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 11.1,
+        "rationale": "Value within target range",
+        "evidence": "UN-2026-1407 – section 1"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 8.5,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "UN-2026-1407 – section 5"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 6.1,
+        "rationale": "Local partner identified",
+        "evidence": "UN-2026-1407 – section 6"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.3,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "UN-2026-1407 – section 1"
+      }
+    ],
+    "total": 61,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-012",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 18.9,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "WB-2026-1444 – section 3"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 20.4,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "WB-2026-1444 – section 1"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 14.8,
+        "rationale": "Value within target range",
+        "evidence": "WB-2026-1444 – section 3"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 10.3,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "WB-2026-1444 – section 2"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 6.5,
+        "rationale": "Local partner identified",
+        "evidence": "WB-2026-1444 – section 2"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.5,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "WB-2026-1444 – section 5"
+      }
+    ],
+    "total": 74,
+    "routing": "Standard Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-014",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 18.5,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "ADB-2026-1518 – section 2"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 20.4,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "ADB-2026-1518 – section 2"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 17.4,
+        "rationale": "Value within target range",
+        "evidence": "ADB-2026-1518 – section 4"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 12.7,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "ADB-2026-1518 – section 2"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 7.0,
+        "rationale": "Local partner identified",
+        "evidence": "ADB-2026-1518 – section 4"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 3.7,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "ADB-2026-1518 – section 1"
+      }
+    ],
+    "total": 80,
+    "routing": "Priority Review",
+    "override": null
+  },
+  {
+    "opportunityId": "TND-2026-017",
+    "ruleSetVersion": "rules-v1.0 (approved 2026-11-30)",
+    "gates": [
+      {
+        "gate": "Eligible jurisdiction",
+        "result": "Pass",
+        "evidence": "Notice §1 – country of works"
+      },
+      {
+        "gate": "Submission still open",
+        "result": "Pass",
+        "evidence": "Closing date in notice"
+      },
+      {
+        "gate": "Permitted sector",
+        "result": "Pass",
+        "evidence": "Notice §2 – scope"
+      },
+      {
+        "gate": "Required registration held",
+        "result": "Pass",
+        "evidence": "Eligibility clause 3"
+      },
+      {
+        "gate": "No conflict / exclusion",
+        "result": "Pass",
+        "evidence": "Conflict register check"
+      }
+    ],
+    "allGatesPass": true,
+    "criteria": [
+      {
+        "criterion": "Strategic fit",
+        "key": "strategic",
+        "weight": 25,
+        "score": 18.4,
+        "rationale": "Matches renewable-energy focus in the Pacific",
+        "evidence": "SPC-2026-1629 – section 3"
+      },
+      {
+        "criterion": "Technical capability",
+        "key": "technical",
+        "weight": 25,
+        "score": 14.9,
+        "rationale": "Similar projects delivered in the last 5 years",
+        "evidence": "SPC-2026-1629 – section 2"
+      },
+      {
+        "criterion": "Commercial attractiveness",
+        "key": "commercial",
+        "weight": 20,
+        "score": 13.1,
+        "rationale": "Value within target range",
+        "evidence": "SPC-2026-1629 – section 3"
+      },
+      {
+        "criterion": "Delivery capacity",
+        "key": "delivery",
+        "weight": 15,
+        "score": 8.9,
+        "rationale": "Team availability in the delivery window",
+        "evidence": "SPC-2026-1629 – section 6"
+      },
+      {
+        "criterion": "Partner readiness",
+        "key": "partner",
+        "weight": 10,
+        "score": 7.4,
+        "rationale": "Local partner identified",
+        "evidence": "SPC-2026-1629 – section 3"
+      },
+      {
+        "criterion": "Schedule feasibility",
+        "key": "schedule",
+        "weight": 5,
+        "score": 2.5,
+        "rationale": "Enough time to prepare a compliant bid",
+        "evidence": "SPC-2026-1629 – section 1"
+      }
+    ],
+    "total": 65,
+    "routing": "Standard Review",
+    "override": null
+  }
+]

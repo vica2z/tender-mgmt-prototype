@@ -1,0 +1,942 @@
+[
+  {
+    "id": "TND-2026-001",
+    "sourceId": "WB",
+    "sourceRef": "WB-2026-1037",
+    "title": "Solar-hybrid mini-grids for outer islands",
+    "buyer": "Ministry of Energy (sample)",
+    "country": "FSM",
+    "sector": "Energy",
+    "type": "Works",
+    "summary": "Sample notice: solar-hybrid mini-grids for outer islands for Ministry of Energy.",
+    "publishedDate": "2026-11-04",
+    "clarificationDeadline": "2027-02-03T17:00:00",
+    "closingDateTime": "2027-02-10T16:00:00",
+    "timezone": "Pacific/Pohnpei",
+    "currency": "USD",
+    "estimatedValue": 4500000,
+    "procurementMethod": "International Competitive Bidding",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement1@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:a170b33839263059",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:953f48f1a09f76b5",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/wb/notice/1037",
+    "retrievedAt": "2026-12-10T02:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Pursuit",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.66,
+      "processedAt": "2026-12-10T02:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-002",
+    "sourceId": "ADB",
+    "sourceRef": "ADB-2026-1074",
+    "title": "Power utility asset management system",
+    "buyer": "National Power Utility (sample)",
+    "country": "Fiji",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: power utility asset management system for National Power Utility.",
+    "publishedDate": "2026-12-07",
+    "clarificationDeadline": "2027-03-08T17:00:00",
+    "closingDateTime": "2027-03-15T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": 850000,
+    "procurementMethod": "Request for Proposal",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement2@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:95e60af593bd04cf",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/adb/notice/1074",
+    "retrievedAt": "2026-12-10T04:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Committee Review",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.96,
+      "processedAt": "2026-12-10T04:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-003",
+    "sourceId": "UN",
+    "sourceRef": "UN-2026-1111",
+    "title": "Climate risk data platform – Pacific",
+    "buyer": "UNDP Pacific Office (sample)",
+    "country": "Regional",
+    "sector": "Climate",
+    "type": "Services",
+    "summary": "Sample notice: climate risk data platform – pacific for UNDP Pacific Office.",
+    "publishedDate": "2026-11-10",
+    "clarificationDeadline": "2027-04-13T17:00:00",
+    "closingDateTime": "2027-04-20T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": 320000,
+    "procurementMethod": "Request for Proposal",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar climate contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement3@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:8e81973e0becd7b0",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:2217beaddbc496cb",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/un/notice/1111",
+    "retrievedAt": "2026-12-10T06:15:00Z",
+    "changeStatus": "Changed",
+    "duplicateOf": null,
+    "status": "Analyst Review",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.97,
+      "processedAt": "2026-12-10T06:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-004",
+    "sourceId": "SPC",
+    "sourceRef": "SPC-2026-1148",
+    "title": "Renewable energy technician training programme",
+    "buyer": "SPC Energy Programme (sample)",
+    "country": "Regional",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: renewable energy technician training programme for SPC Energy Programme.",
+    "publishedDate": "2026-12-13",
+    "clarificationDeadline": "2027-01-18T17:00:00",
+    "closingDateTime": "2027-01-25T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": 180000,
+    "procurementMethod": "Request for Quotation",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement4@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:8a6a63ec24ede6a4",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/spc/notice/1148",
+    "retrievedAt": "2026-12-10T08:15:00Z",
+    "changeStatus": "Unchanged",
+    "duplicateOf": null,
+    "status": "Screened",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.72,
+      "processedAt": "2026-12-10T08:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-005",
+    "sourceId": "WB",
+    "sourceRef": "WB-2026-1185",
+    "title": "Grid stabilisation battery storage – main island",
+    "buyer": "Power Corporation (sample)",
+    "country": "Palau",
+    "sector": "Energy",
+    "type": "Goods",
+    "summary": "Sample notice: grid stabilisation battery storage – main island for Power Corporation.",
+    "publishedDate": "2026-11-16",
+    "clarificationDeadline": null,
+    "closingDateTime": "2027-02-08T16:00:00",
+    "timezone": "Pacific/Palau",
+    "currency": "USD",
+    "estimatedValue": 6200000,
+    "procurementMethod": "International Competitive Bidding",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement5@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:ae97ba94d0eda82f",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:1a61dbe22e44158b",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/wb/notice/1185",
+    "retrievedAt": "2026-12-10T10:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Screened",
+    "owner": "Alex Morgan",
+    "missingFields": [
+      "clarificationDeadline"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.73,
+      "processedAt": "2026-12-10T10:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-006",
+    "sourceId": "ADB",
+    "sourceRef": "ADB-2026-1222",
+    "title": "Feasibility study – waste-to-energy plant",
+    "buyer": "Ministry of Infrastructure (sample)",
+    "country": "Samoa",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: feasibility study – waste-to-energy plant for Ministry of Infrastructure.",
+    "publishedDate": "2026-12-19",
+    "clarificationDeadline": "2027-03-06T17:00:00",
+    "closingDateTime": "2027-03-13T16:00:00",
+    "timezone": "Pacific/Apia",
+    "currency": "USD",
+    "estimatedValue": null,
+    "procurementMethod": "Quality and Cost Based Selection",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement6@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:301850c5a38fd547",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/adb/notice/1222",
+    "retrievedAt": "2026-12-10T12:15:00Z",
+    "changeStatus": "Changed",
+    "duplicateOf": null,
+    "status": "Extracted",
+    "owner": null,
+    "missingFields": [
+      "estimatedValue"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.83,
+      "processedAt": "2026-12-10T12:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-007",
+    "sourceId": "UN",
+    "sourceRef": "UN-2026-1259",
+    "title": "Solar water pumping for rural health centres",
+    "buyer": "UNICEF Pacific (sample)",
+    "country": "Kiribati",
+    "sector": "Health",
+    "type": "Goods",
+    "summary": "Sample notice: solar water pumping for rural health centres for UNICEF Pacific.",
+    "publishedDate": "2026-11-22",
+    "clarificationDeadline": "2027-04-11T17:00:00",
+    "closingDateTime": "2027-04-18T16:00:00",
+    "timezone": "Pacific/Tarawa",
+    "currency": "USD",
+    "estimatedValue": 410000,
+    "procurementMethod": "Invitation to Bid",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar health contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": null,
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:907a70c31012f037",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:9e7769b10f4205b4",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/un/notice/1259",
+    "retrievedAt": "2026-12-10T14:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Discovered",
+    "owner": null,
+    "missingFields": [
+      "contactEmail"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.82,
+      "processedAt": "2026-12-10T14:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-008",
+    "sourceId": "SPC",
+    "sourceRef": "SPC-2026-1296",
+    "title": "Fuel supply chain resilience assessment",
+    "buyer": "SPC Transport Programme (sample)",
+    "country": "Regional",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: fuel supply chain resilience assessment for SPC Transport Programme.",
+    "publishedDate": "2026-12-25",
+    "clarificationDeadline": "2027-01-16T17:00:00",
+    "closingDateTime": "2027-01-23T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": 95000,
+    "procurementMethod": "Request for Quotation",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement8@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:881ed162ae2eb154",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/spc/notice/1296",
+    "retrievedAt": "2026-12-10T16:15:00Z",
+    "changeStatus": "Withdrawn",
+    "duplicateOf": null,
+    "status": "Closed",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.69,
+      "processedAt": "2026-12-10T16:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-009",
+    "sourceId": "WB",
+    "sourceRef": "WB-2026-1333",
+    "title": "Electricity meter replacement programme",
+    "buyer": "Electricity Authority (sample)",
+    "country": "Tonga",
+    "sector": "Energy",
+    "type": "Goods",
+    "summary": "Sample notice: electricity meter replacement programme for Electricity Authority.",
+    "publishedDate": "2026-11-01",
+    "clarificationDeadline": "2027-02-01T17:00:00",
+    "closingDateTime": "2027-02-06T16:00:00",
+    "timezone": "Pacific/Tongatapu",
+    "currency": "USD",
+    "estimatedValue": 1200000,
+    "procurementMethod": "National Competitive Bidding",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement9@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:ec66a78795e761d1",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:5c90a9587403e430",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/wb/notice/1333",
+    "retrievedAt": "2026-12-10T18:15:00Z",
+    "changeStatus": "Unchanged",
+    "duplicateOf": null,
+    "status": "Go",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.73,
+      "processedAt": "2026-12-10T18:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-010",
+    "sourceId": "ADB",
+    "sourceRef": "ADB-2026-1370",
+    "title": "Owner's engineer – wind farm",
+    "buyer": "Energy Corporation (sample)",
+    "country": "Vanuatu",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: owner's engineer – wind farm for Energy Corporation.",
+    "publishedDate": "2026-12-04",
+    "clarificationDeadline": null,
+    "closingDateTime": "2027-03-11T16:00:00",
+    "timezone": "Pacific/Efate",
+    "currency": "USD",
+    "estimatedValue": 1100000,
+    "procurementMethod": "Quality and Cost Based Selection",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement10@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:2e05319acb5c7427",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/adb/notice/1370",
+    "retrievedAt": "2026-12-10T20:15:00Z",
+    "changeStatus": "Unchanged",
+    "duplicateOf": null,
+    "status": "No-Go",
+    "owner": "Alex Morgan",
+    "missingFields": [
+      "clarificationDeadline"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.73,
+      "processedAt": "2026-12-10T20:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-011",
+    "sourceId": "UN",
+    "sourceRef": "UN-2026-1407",
+    "title": "Disaster-resilient school roofs (solar)",
+    "buyer": "UNOPS Pacific (sample)",
+    "country": "Solomon Islands",
+    "sector": "Education",
+    "type": "Works",
+    "summary": "Sample notice: disaster-resilient school roofs (solar) for UNOPS Pacific.",
+    "publishedDate": "2026-11-07",
+    "clarificationDeadline": "2027-04-09T17:00:00",
+    "closingDateTime": "2027-04-16T16:00:00",
+    "timezone": "Pacific/Guadalcanal",
+    "currency": "USD",
+    "estimatedValue": 2300000,
+    "procurementMethod": "Invitation to Bid",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar education contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement11@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:4cdd2055930d6eaf",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:7ebff20686734721",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/un/notice/1407",
+    "retrievedAt": "2026-12-10T22:15:00Z",
+    "changeStatus": "Changed",
+    "duplicateOf": null,
+    "status": "Hold",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.71,
+      "processedAt": "2026-12-10T22:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-012",
+    "sourceId": "WB",
+    "sourceRef": "WB-2026-1444",
+    "title": "Diesel generator efficiency upgrades",
+    "buyer": "Public Utilities Corp (sample)",
+    "country": "FSM",
+    "sector": "Energy",
+    "type": "Works",
+    "summary": "Sample notice: diesel generator efficiency upgrades for Public Utilities Corp.",
+    "publishedDate": "2026-12-10",
+    "clarificationDeadline": "2027-01-14T17:00:00",
+    "closingDateTime": "2027-01-21T16:00:00",
+    "timezone": "Pacific/Pohnpei",
+    "currency": "USD",
+    "estimatedValue": 780000,
+    "procurementMethod": "Request for Bids",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement12@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:72e6cc3ababced20",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/wb/notice/1444",
+    "retrievedAt": "2026-12-10T00:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Analyst Review",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.94,
+      "processedAt": "2026-12-10T00:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-013",
+    "sourceId": "SPC",
+    "sourceRef": "SPC-2026-1481",
+    "title": "Ocean energy resource mapping",
+    "buyer": "SPC Geoscience (sample)",
+    "country": "Regional",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: ocean energy resource mapping for SPC Geoscience.",
+    "publishedDate": "2026-11-13",
+    "clarificationDeadline": "2027-02-19T17:00:00",
+    "closingDateTime": "2027-02-26T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": 260000,
+    "procurementMethod": "Request for Proposal",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement13@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:830e07bc1e398f10",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:2a3af4d46b0a18e8",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/spc/notice/1481",
+    "retrievedAt": "2026-12-10T02:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Discovered",
+    "owner": null,
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.97,
+      "processedAt": "2026-12-10T02:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-014",
+    "sourceId": "ADB",
+    "sourceRef": "ADB-2026-1518",
+    "title": "SCADA upgrade for distribution network",
+    "buyer": "Power Authority (sample)",
+    "country": "Cook Islands",
+    "sector": "Energy",
+    "type": "Goods",
+    "summary": "Sample notice: scada upgrade for distribution network for Power Authority.",
+    "publishedDate": "2026-12-16",
+    "clarificationDeadline": "2027-03-02T17:00:00",
+    "closingDateTime": "2027-03-09T16:00:00",
+    "timezone": "Pacific/Rarotonga",
+    "currency": "USD",
+    "estimatedValue": 1650000,
+    "procurementMethod": "International Competitive Bidding",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": null,
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:eeeacbe226e87555",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/adb/notice/1518",
+    "retrievedAt": "2026-12-10T04:15:00Z",
+    "changeStatus": "Unchanged",
+    "duplicateOf": null,
+    "status": "Committee Review",
+    "owner": "Alex Morgan",
+    "missingFields": [
+      "contactEmail"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.89,
+      "processedAt": "2026-12-10T04:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-015",
+    "sourceId": "UN",
+    "sourceRef": "UN-2026-1555",
+    "title": "Clean cooking pilot – rural households",
+    "buyer": "UN Women Pacific (sample)",
+    "country": "Fiji",
+    "sector": "Energy",
+    "type": "Goods",
+    "summary": "Sample notice: clean cooking pilot – rural households for UN Women Pacific.",
+    "publishedDate": "2026-11-19",
+    "clarificationDeadline": null,
+    "closingDateTime": "2027-04-14T16:00:00",
+    "timezone": "Pacific/Fiji",
+    "currency": "USD",
+    "estimatedValue": null,
+    "procurementMethod": "Request for Quotation",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement15@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:13deef86ab1031d0",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:8ede0d7ac3baea9e",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/un/notice/1555",
+    "retrievedAt": "2026-12-10T06:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Extracted",
+    "owner": null,
+    "missingFields": [
+      "estimatedValue",
+      "clarificationDeadline"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.63,
+      "processedAt": "2026-12-10T06:20:00Z",
+      "needsReview": true
+    }
+  },
+  {
+    "id": "TND-2026-016",
+    "sourceId": "WB",
+    "sourceRef": "WB-2026-1592",
+    "title": "Hydropower rehabilitation – design and supervision",
+    "buyer": "Water and Power Agency (sample)",
+    "country": "Papua New Guinea",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: hydropower rehabilitation – design and supervision for Water and Power Agency.",
+    "publishedDate": "2026-12-22",
+    "clarificationDeadline": "2027-01-12T17:00:00",
+    "closingDateTime": "2027-01-19T16:00:00",
+    "timezone": "Pacific/Port_Moresby",
+    "currency": "USD",
+    "estimatedValue": 2900000,
+    "procurementMethod": "Quality and Cost Based Selection",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement16@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:d17f9acae01f5057",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/wb/notice/1592",
+    "retrievedAt": "2026-12-10T08:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Discovered",
+    "owner": null,
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.83,
+      "processedAt": "2026-12-10T08:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-017",
+    "sourceId": "SPC",
+    "sourceRef": "SPC-2026-1629",
+    "title": "Energy efficiency audits – government buildings",
+    "buyer": "SPC Energy Programme (sample)",
+    "country": "Tuvalu",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: energy efficiency audits – government buildings for SPC Energy Programme.",
+    "publishedDate": "2026-11-25",
+    "clarificationDeadline": "2027-02-17T17:00:00",
+    "closingDateTime": "2027-02-24T16:00:00",
+    "timezone": "Pacific/Funafuti",
+    "currency": "USD",
+    "estimatedValue": 120000,
+    "procurementMethod": "Request for Quotation",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement17@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:7f26144b98289fcd",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:cc011cdd9474031b",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/spc/notice/1629",
+    "retrievedAt": "2026-12-10T10:15:00Z",
+    "changeStatus": "Changed",
+    "duplicateOf": null,
+    "status": "Screened",
+    "owner": "Alex Morgan",
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.87,
+      "processedAt": "2026-12-10T10:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-018",
+    "sourceId": "ADB",
+    "sourceRef": "ADB-2026-1666",
+    "title": "Transmission line – route survey",
+    "buyer": "Electricity Company (sample)",
+    "country": "Timor-Leste",
+    "sector": "Energy",
+    "type": "Services",
+    "summary": "Sample notice: transmission line – route survey for Electricity Company.",
+    "publishedDate": "2026-12-01",
+    "clarificationDeadline": "2027-03-01T17:00:00",
+    "closingDateTime": "2027-03-07T16:00:00",
+    "timezone": "Asia/Dili",
+    "currency": "USD",
+    "estimatedValue": 540000,
+    "procurementMethod": "Request for Proposal",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years"
+    ],
+    "contactEmail": "procurement18@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:17f5e837d70820fe",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/adb/notice/1666",
+    "retrievedAt": "2026-12-10T12:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": null,
+    "status": "Discovered",
+    "owner": null,
+    "missingFields": [],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.78,
+      "processedAt": "2026-12-10T12:20:00Z",
+      "needsReview": false
+    }
+  },
+  {
+    "id": "TND-2026-019",
+    "sourceId": "AUSTENDER",
+    "sourceRef": "AT-2026-88412",
+    "title": "Grid stabilisation battery storage – main island",
+    "buyer": "Power Corporation (sample)",
+    "country": "Palau",
+    "sector": "Energy",
+    "type": "Goods",
+    "summary": "Sample notice: grid stabilisation battery storage – main island for Power Corporation.",
+    "publishedDate": "2026-11-16",
+    "clarificationDeadline": null,
+    "closingDateTime": "2027-02-08T16:00:00",
+    "timezone": "Pacific/Palau",
+    "currency": "USD",
+    "estimatedValue": 6200000,
+    "procurementMethod": "International Competitive Bidding",
+    "eligibility": [
+      "Registered legal entity with 3 years’ audited accounts",
+      "At least 2 similar energy contracts in the last 5 years",
+      "No conflict of interest or debarment"
+    ],
+    "contactEmail": "procurement5@example.org",
+    "documents": [
+      {
+        "name": "Bidding document.pdf",
+        "type": "PDF",
+        "hash": "sha256:ae97ba94d0eda82f",
+        "retrieved": "2026-12-10T08:00:00Z"
+      },
+      {
+        "name": "Terms of reference.docx",
+        "type": "DOCX",
+        "hash": "sha256:1a61dbe22e44158b",
+        "retrieved": "2026-12-10T08:00:00Z"
+      }
+    ],
+    "sourceUrl": "https://example.org/austender/notice/88412",
+    "retrievedAt": "2026-12-10T10:15:00Z",
+    "changeStatus": "New",
+    "duplicateOf": "TND-2026-005",
+    "status": "Discovered",
+    "owner": null,
+    "missingFields": [
+      "clarificationDeadline"
+    ],
+    "ai": {
+      "extractorVersion": "ext-1.3",
+      "model": "Azure OpenAI (sample)",
+      "confidence": 0.73,
+      "processedAt": "2026-12-10T10:20:00Z",
+      "needsReview": true
+    }
+  }
+]

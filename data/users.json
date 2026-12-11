@@ -1,0 +1,51 @@
+[
+  {
+    "id": "u1",
+    "name": "Alex Morgan",
+    "role": "analyst",
+    "title": "Tender Analyst",
+    "loginId": "analyst@demo.local"
+  },
+  {
+    "id": "u2",
+    "name": "Sam Rivera",
+    "role": "committee",
+    "title": "Tender Committee Chair",
+    "loginId": "committee@demo.local"
+  },
+  {
+    "id": "u3",
+    "name": "Jordan Lee",
+    "role": "owner",
+    "title": "Business Owner",
+    "loginId": "owner@demo.local"
+  },
+  {
+    "id": "u4",
+    "name": "Taylor Kim",
+    "role": "it",
+    "title": "IT / Security Administrator",
+    "loginId": "itsecurity@demo.local"
+  },
+  {
+    "id": "u5",
+    "name": "Casey Patel",
+    "role": "staff",
+    "title": "Project Engineer",
+    "loginId": "staff@demo.local"
+  },
+  {
+    "id": "u6",
+    "name": "Riley Chen",
+    "role": "committee",
+    "title": "Tender Committee Member",
+    "loginId": null
+  },
+  {
+    "id": "u7",
+    "name": "Morgan Ellis",
+    "role": "analyst",
+    "title": "Senior Tender Analyst",
+    "loginId": null
+  }
+]
