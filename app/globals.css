@@ -11,3 +11,9 @@ body { @apply bg-canvas text-ink antialiased; }
   .btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-canvas; }
   .page-title { @apply text-2xl font-semibold; }
 }
+
+@media print {
+  header, nav, footer, .no-print { display: none !important; }
+  body, main { background: #fff !important; padding: 0 !important; }
+  .card { box-shadow: none !important; }
+}

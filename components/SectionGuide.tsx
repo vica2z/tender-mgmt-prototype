@@ -24,7 +24,7 @@ export function SectionGuide() {
   const steps = SECTIONS[name].steps;
 
   return (
-    <div className="mb-5 rounded-lg border border-brand/30 bg-brand-light">
+    <div className="no-print mb-5 rounded-lg border border-brand/30 bg-brand-light">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 py-1 text-sm font-semibold text-brand">
           <span aria-hidden="true">{open ? "▾" : "▸"}</span> How to use this section: {name}
