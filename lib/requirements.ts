@@ -1,7 +1,7 @@
 // Master list of client requirements, taken only from the three client documents.
 // Edit freely. "screens" are app routes; "step" is the prototype build step that delivers it.
 
-export const BUILT_UP_TO = 4; // highest prototype build step delivered so far — bump this with each step
+export const BUILT_UP_TO = 5; // highest prototype build step delivered so far — bump this with each step
 
 export type Area = "AI" | "TM" | "RL" | "GV";
 export const AREAS: Record<Area, string> = {
@@ -39,9 +39,9 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "AI-07", area: "AI", name: "Source traceability", text: "Every extracted fact keeps its source URL or identifier, retrieval timestamp and document reference.", source: `${DOCS.G} §2, §4.2`, screens: ["/discovery"], step: 5 },
   { id: "AI-08", area: "AI", name: "File validation and malware scan", text: "Validate file types and scan attachments; quarantine failures with no AI processing.", source: `${DOCS.G} §4.2 step 3`, screens: [], step: 5, notInPrototype: "Malware scanning runs in the live Azure pipeline." },
   { id: "AI-09", area: "AI", name: "Duplicate detection", text: "Identify duplicates across portals using source ID, buyer, title, closing date and document fingerprint.", source: `${DOCS.G} §3 (C05), §6.1`, screens: ["/discovery"], step: 5 },
-  { id: "AI-10", area: "AI", name: "Structured extraction", text: "Extract identity, buyer, schedule, commercial, scope, eligibility and document fields into a versioned schema.", source: `${DOCS.G} §4.3`, screens: ["/discovery"], step: 6 },
-  { id: "AI-11", area: "AI", name: "No invented values", text: "Missing values stay null and are shown to reviewers as gaps; the service must not invent information.", source: `${DOCS.G} §4.3`, screens: ["/discovery"], step: 6 },
-  { id: "AI-12", area: "AI", name: "Confidence and AI metadata", text: "Record extractor and model version, confidence and timestamp; low-confidence results route to review.", source: `${DOCS.G} §2, §4.3`, screens: ["/discovery"], step: 6 },
+  { id: "AI-10", area: "AI", name: "Structured extraction", text: "Extract identity, buyer, schedule, commercial, scope, eligibility and document fields into a versioned schema.", source: `${DOCS.G} §4.3`, screens: ["/discovery/detail"], step: 6 },
+  { id: "AI-11", area: "AI", name: "No invented values", text: "Missing values stay null and are shown to reviewers as gaps; the service must not invent information.", source: `${DOCS.G} §4.3`, screens: ["/discovery/detail"], step: 6 },
+  { id: "AI-12", area: "AI", name: "Confidence and AI metadata", text: "Record extractor and model version, confidence and timestamp; low-confidence results route to review.", source: `${DOCS.G} §2, §4.3`, screens: ["/discovery/detail"], step: 6 },
   { id: "AI-13", area: "AI", name: "Mandatory gates first", text: "Evaluate mandatory gates (jurisdiction, still open, sector, registration, conflict) before any weighted score.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
   { id: "AI-14", area: "AI", name: "Weighted fit score", text: "Score 0–100 with approved weights: strategic 25, technical 25, commercial 20, delivery 15, partner 10, schedule 5.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
   { id: "AI-15", area: "AI", name: "Routing thresholds", text: "Route 75–100 to Priority Review, 50–74 to Standard Review, below 50 to Archive/Monitor.", source: `${DOCS.G} §4.4`, screens: ["/screening"], step: 7 },
@@ -88,7 +88,7 @@ export const REQUIREMENTS: Requirement[] = [
   { id: "GV-05", area: "GV", name: "Dashboards", text: "Pipeline, bid costs, win rate, deadline and risk visibility from governed records.", source: `${DOCS.D} (Power BI)`, screens: ["/dashboard"], step: 19 },
   { id: "GV-06", area: "GV", name: "Operational monitoring", text: "Run, connector, extraction, scoring, approval and write metrics; daily, weekly and monthly reviews.", source: `${DOCS.G} §8, §11`, screens: ["/dashboard"], step: 19 },
   { id: "GV-07", area: "GV", name: "Audit trail", text: "Immutable logs for retrieval, extraction, scoring, edits, approvals, access changes and internal writes.", source: `${DOCS.G} §6; ${DOCS.R} §7`, screens: ["/audit"], step: 20 },
-  { id: "GV-08", area: "GV", name: "Human oversight of AI", text: "Clear AI disclosure; reviewers can inspect evidence, edit output and reject recommendations.", source: `${DOCS.G} §6`, screens: ["/discovery", "/screening"], step: 6 },
+  { id: "GV-08", area: "GV", name: "Human oversight of AI", text: "Clear AI disclosure; reviewers can inspect evidence, edit output and reject recommendations.", source: `${DOCS.G} §6`, screens: ["/discovery/detail", "/screening"], step: 6 },
   { id: "GV-09", area: "GV", name: "Accessible, responsive UI", text: "Review interface aligned to WCAG 2.1 AA; tested on desktop and supported mobile layouts.", source: `${DOCS.G} §8; ${DOCS.R} §8`, screens: ["/", "/home"], step: 1 },
   { id: "GV-10", area: "GV", name: "Identity and secrets", text: "Entra ID with MFA, managed workload identity, secrets in a managed vault, no shared accounts.", source: `${DOCS.G} §5.2, §6`, screens: [], step: 1, notInPrototype: "Real sign-in and secret management are part of the live Microsoft build." },
   { id: "GV-11", area: "GV", name: "Prompt and model safety", text: "Prompt-injection filtering, tool allowlist, output schema and threat-scenario testing.", source: `${DOCS.G} §6, §6.1`, screens: [], step: 6, notInPrototype: "The prototype uses sample data, with no live AI model." },

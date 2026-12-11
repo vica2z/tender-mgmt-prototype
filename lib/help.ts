@@ -13,7 +13,7 @@ export type DemoStage = {
 
 export const DEMO: DemoStage[] = [
   { n: 1, role: "owner", title: "Business Owner", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/screening", "/tenders"] },
+  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/tenders"] },
   { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
   { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/access", "/systems"] },
@@ -226,6 +226,23 @@ SCREENS["/coverage"] = {
       "Filter by area or status.",
       "Click a screen name to open that screen.",
       "Click “Export to CSV” to download the table.",
+    ],
+  },
+};
+
+SCREENS["/discovery/detail"] = {
+  title: "Opportunity detail",
+  purpose: "The AI-extracted fields for one tender, each with its evidence and confidence.",
+  buildStep: 6,
+  proves: "Structured extraction with evidence; missing values stay “Not stated”; low confidence goes to a human.",
+  steps: {
+    default: ["Check each extracted field and its evidence link.", "Check fields marked “Not stated”.", "Check the AI confidence and model version."],
+    analyst: [
+      "Check each extracted field against its evidence link.",
+      "Check fields marked “Not stated”: the AI never invents values.",
+      "Click “Edit” to correct a field; your change is logged.",
+      "Click “Confirm extraction”.",
+      "Click “Screening & scoring” to see its score.",
     ],
   },
 };
