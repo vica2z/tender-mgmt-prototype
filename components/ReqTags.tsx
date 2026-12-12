@@ -31,7 +31,7 @@ export function ReqTag({ r }: { r: Requirement }) {
         {r.id}
       </button>
       {open && (
-        <span role="tooltip" className={`absolute ${alignRight ? "right-0" : "left-0"} top-full z-40 mt-1 block w-80 rounded-md border border-line bg-white p-3 text-left text-xs shadow-lg`}>
+        <span role="tooltip" className={`absolute ${alignRight ? "right-0" : "left-0"} top-full z-40 mt-1 block w-80 rounded-md bg-white p-3 text-left text-xs shadow-s16`}>
           <span className="block font-semibold text-ink">{r.id} · {r.name}</span>
           <span className="mt-1 block text-ink">{r.text}</span>
           <span className="mt-2 block text-ink-soft">Source: {r.source}</span>

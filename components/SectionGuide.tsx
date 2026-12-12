@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { SECTIONS, sectionFor } from "@/lib/help";
 import { reqsForScreens } from "@/lib/requirements";
 import { ReqTag } from "./ReqTags";
+import { Icon } from "./Icon";
 
 const KEY = (s: string) => `tmp-hide-guide-${s}`;
 
@@ -24,20 +25,23 @@ export function SectionGuide() {
   const steps = SECTIONS[name].steps;
 
   return (
-    <div className="no-print mb-5 rounded-lg border border-brand/30 bg-brand-light">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 py-1 text-sm font-semibold text-brand">
-          <span aria-hidden="true">{open ? "▾" : "▸"}</span> How to use this section: {name}
+    <div className="no-print mb-3 rounded border border-[#B4D6FA] bg-brand-light" role="region" aria-label="Section guide">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 py-1 text-left text-sm">
+          <Icon name="infoFilled" className="h-4 w-4 shrink-0 text-brand" />
+          <span><span className="font-semibold">How to use this section:</span> {name}</span>
+          <span aria-hidden="true" className="text-xs text-brand">{open ? "▲ Hide" : "▼ Show"}</span>
         </button>
         <button
           onClick={() => { try { localStorage.setItem(KEY(name), "1"); } catch {} setHidden(true); }}
-          className="text-xs text-ink-soft underline hover:text-ink"
+          className="flex items-center gap-1 rounded px-2 py-1 text-xs text-ink hover:bg-white/70"
+          aria-label="Don’t show again"
         >
-          Don’t show again
+          Don’t show again <Icon name="close" className="h-4 w-4" />
         </button>
       </div>
       {open && (
-        <div className="px-4 pb-4">
+        <div className="px-9 pb-3">
           <ol className="list-decimal space-y-1.5 pl-6 text-sm">
             {steps.map((s) => <li key={s}>{s}</li>)}
           </ol>

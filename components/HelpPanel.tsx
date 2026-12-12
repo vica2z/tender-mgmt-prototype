@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { DEMO, SCREENS, helpFor } from "@/lib/help";
 import { ROLES, canSee } from "@/lib/roles";
 import { useRole } from "./RoleProvider";
+import { Icon } from "./Icon";
 import { BUILT_UP_TO, reqsForScreen, statusLabel } from "@/lib/requirements";
 
 
@@ -20,9 +21,10 @@ export function InfoButton() {
         onClick={() => setOpen(true)}
         aria-label="How to use this screen"
         title="How to use this screen"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-brand font-serif text-lg font-bold italic text-brand hover:bg-brand hover:text-white focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+        className="cmd font-semibold text-brand"
       >
-        i
+        <span className="flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-brand font-serif text-xs font-bold italic">i</span>
+        <span className="hidden sm:inline">How to use</span>
       </button>
       {open && <HelpPanel onClose={() => setOpen(false)} />}
     </>
@@ -61,14 +63,14 @@ function HelpPanel({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
-      <aside className="relative flex h-full w-full max-w-md flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 id="help-title" className="text-lg font-semibold">How to use this screen</h2>
-          <button onClick={onClose} className="rounded p-1 text-2xl leading-none text-ink-soft hover:bg-canvas" aria-label="Close help">×</button>
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <aside className="relative flex h-full w-full max-w-md flex-col bg-white shadow-s64">
+        <div className="flex items-center justify-between px-6 pb-2 pt-5">
+          <h2 id="help-title" className="text-xl font-semibold">How to use this screen</h2>
+          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded text-ink hover:bg-canvas" aria-label="Close help"><Icon name="close" className="h-5 w-5" /></button>
         </div>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 text-sm">
+        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-4 text-sm">
           {!help ? (
             <p className="text-ink-soft">No help written for this screen yet.</p>
           ) : (
@@ -79,11 +81,11 @@ function HelpPanel({ onClose }: { onClose: () => void }) {
               </div>
 
               {notBuilt && (
-                <div className="rounded-md bg-amber-50 px-3 py-2 text-amber-900">Coming in step {help.buildStep}. These are the planned steps.</div>
+                <div className="rounded border border-[#FDCFB4] bg-[#FDF6F3] px-3 py-2 text-[#8A3707]">Coming in step {help.buildStep}. These are the planned steps.</div>
               )}
 
               {!allowed ? (
-                <div className="rounded-md bg-canvas px-3 py-3">
+                <div className="rounded border border-line bg-canvas px-3 py-3">
                   <p className="font-semibold">Your role can’t use this screen.</p>
                   <p className="mt-1">Click “Switch role” and sign in as one of these:</p>
                   <ul className="mt-2 space-y-1 font-mono text-xs">
@@ -101,7 +103,7 @@ function HelpPanel({ onClose }: { onClose: () => void }) {
                 </div>
               )}
 
-              <div className="rounded-md bg-brand-light px-3 py-3">
+              <div className="msgbar block">
                 <h3 className="font-semibold text-brand">What to notice</h3>
                 <p className="mt-1">{help.proves}</p>
               </div>
