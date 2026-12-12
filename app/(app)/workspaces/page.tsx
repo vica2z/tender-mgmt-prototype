@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { FormHeader, FormTabs, Tab } from "@/components/ModelForm";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { LIBRARY, OPPORTUNITIES, canSeeDoc, formatDate, formatMoney } from "@/lib/data";
@@ -47,7 +48,7 @@ type WS = {
 
 const fresh = (): WS => ({
   stage: 1, compliance: COMPLIANCE.map(() => false), completion: COMPLETION.map(() => false), deviations: [],
-  budget: { estimate: 18500, approved: 20000 }, pulled: [], approval: "none",
+  budget: { estimate: 37, approved: 40 }, pulled: [], approval: "none",
 });
 const key = (id: string) => `tmp-workspace-${id}`;
 
@@ -127,6 +128,16 @@ export default function WorkspacesPage() {
 
           {o && (
             <>
+              <FormHeader
+                entity="Bid workspace"
+                title={`${o.id} – ${o.title}`}
+                fields={[
+                  { label: "Current stage", value: ws.withdrawn ? "Withdrawn" : STAGES[ws.stage] },
+                  { label: "Submission approval", value: ws.approval === "approved" ? "Approved" : ws.approval === "requested" ? "Requested" : "Not requested" },
+                  { label: "Submitted", value: ws.submitted ? "Yes" : "No" },
+                  { label: "Estimated value", value: formatMoney(o.estimatedValue, o.currency) },
+                ]}
+              />
               {/* Stage tracker */}
               <section className="card" aria-labelledby="stage-h">
                 <h2 id="stage-h" className="text-base font-semibold">Bid stages</h2>
@@ -145,6 +156,8 @@ export default function WorkspacesPage() {
                 )}
               </section>
 
+              <FormTabs label="Bid workspace form" initial={ws.submitted && !ws.withdrawn ? "out" : undefined}>
+              <Tab id="comp" label="Compliance & budget">
               <div className="grid gap-5 lg:grid-cols-2">
                 {/* Compliance */}
                 <section className="card" aria-labelledby="comp-h">
@@ -179,12 +192,14 @@ export default function WorkspacesPage() {
                 </section>
               </div>
 
+              </Tab>
+              <Tab id="raci" label="RACI">
               {/* RACI */}
               <section className="card p-0" aria-labelledby="raci-h">
                 <h2 id="raci-h" className="border-b border-line px-5 py-3 text-base font-semibold">RACI</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[700px] text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wide text-ink-soft">
+                    <thead className="text-xs text-ink-soft">
                       <tr><th scope="col" className="px-5 py-2" style={{ width: "28%" }}>Task</th><th scope="col" className="px-5 py-2" style={{ width: "18%" }}>Responsible</th><th scope="col" className="px-5 py-2" style={{ width: "18%" }}>Accountable</th><th scope="col" className="px-5 py-2" style={{ width: "18%" }}>Consulted</th><th scope="col" className="px-5 py-2" style={{ width: "18%" }}>Informed</th></tr>
                     </thead>
                     <tbody className="divide-y divide-line">
@@ -194,6 +209,8 @@ export default function WorkspacesPage() {
                 </div>
               </section>
 
+              </Tab>
+              <Tab id="dev" label="Deviations & library">
               <div className="grid gap-5 lg:grid-cols-2">
                 {/* Deviations */}
                 <section className="card" aria-labelledby="dev-h">
@@ -234,6 +251,8 @@ export default function WorkspacesPage() {
                 </section>
               </div>
 
+              </Tab>
+              <Tab id="sub" label="Submission">
               {/* Completion + submission */}
               <section className="card" aria-labelledby="sub-h">
                 <h2 id="sub-h" className="text-base font-semibold">Tender completion and submission</h2>
@@ -290,9 +309,15 @@ export default function WorkspacesPage() {
                 </div>
               </section>
 
-              {ws.submitted && !ws.withdrawn && (
-                <OutcomePanel o={o} ws={ws} update={update} canEdit={role?.id === "analyst"} person={role?.person ?? ""} />
-              )}
+              </Tab>
+              <Tab id="out" label="Outcome & handover">
+                {ws.submitted && !ws.withdrawn ? (
+                  <OutcomePanel o={o} ws={ws} update={update} canEdit={role?.id === "analyst"} person={role?.person ?? ""} />
+                ) : (
+                  <div className="card text-sm text-ink-soft">{ws.withdrawn ? "This bid was withdrawn. No outcome is recorded." : "Available after the bid is submitted. Record the result, lessons learned and the closing report here."}</div>
+                )}
+              </Tab>
+              </FormTabs>
             </>
           )}
         </>

@@ -14,7 +14,7 @@
     "closingDateTime": "2027-02-10T16:00:00",
     "timezone": "Pacific/Pohnpei",
     "currency": "USD",
-    "estimatedValue": 4500000,
+    "estimatedValue": 85,
     "procurementMethod": "International Competitive Bidding",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -66,7 +66,7 @@
     "closingDateTime": "2027-03-15T16:00:00",
     "timezone": "Pacific/Fiji",
     "currency": "USD",
-    "estimatedValue": 850000,
+    "estimatedValue": 55,
     "procurementMethod": "Request for Proposal",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -111,7 +111,7 @@
     "closingDateTime": "2027-04-20T16:00:00",
     "timezone": "Pacific/Fiji",
     "currency": "USD",
-    "estimatedValue": 320000,
+    "estimatedValue": 35,
     "procurementMethod": "Request for Proposal",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -163,7 +163,7 @@
     "closingDateTime": "2027-01-25T16:00:00",
     "timezone": "Pacific/Fiji",
     "currency": "USD",
-    "estimatedValue": 180000,
+    "estimatedValue": 25,
     "procurementMethod": "Request for Quotation",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -208,7 +208,7 @@
     "closingDateTime": "2027-02-08T16:00:00",
     "timezone": "Pacific/Palau",
     "currency": "USD",
-    "estimatedValue": 6200000,
+    "estimatedValue": 90,
     "procurementMethod": "International Competitive Bidding",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -309,7 +309,7 @@
     "closingDateTime": "2027-04-18T16:00:00",
     "timezone": "Pacific/Tarawa",
     "currency": "USD",
-    "estimatedValue": 410000,
+    "estimatedValue": 40,
     "procurementMethod": "Invitation to Bid",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -363,7 +363,7 @@
     "closingDateTime": "2027-01-23T16:00:00",
     "timezone": "Pacific/Fiji",
     "currency": "USD",
-    "estimatedValue": 95000,
+    "estimatedValue": 15,
     "procurementMethod": "Request for Quotation",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -408,7 +408,7 @@
     "closingDateTime": "2027-02-06T16:00:00",
     "timezone": "Pacific/Tongatapu",
     "currency": "USD",
-    "estimatedValue": 1200000,
+    "estimatedValue": 65,
     "procurementMethod": "National Competitive Bidding",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -460,7 +460,7 @@
     "closingDateTime": "2027-03-11T16:00:00",
     "timezone": "Pacific/Efate",
     "currency": "USD",
-    "estimatedValue": 1100000,
+    "estimatedValue": 60,
     "procurementMethod": "Quality and Cost Based Selection",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -507,7 +507,7 @@
     "closingDateTime": "2027-04-16T16:00:00",
     "timezone": "Pacific/Guadalcanal",
     "currency": "USD",
-    "estimatedValue": 2300000,
+    "estimatedValue": 75,
     "procurementMethod": "Invitation to Bid",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -559,7 +559,7 @@
     "closingDateTime": "2027-01-21T16:00:00",
     "timezone": "Pacific/Pohnpei",
     "currency": "USD",
-    "estimatedValue": 780000,
+    "estimatedValue": 50,
     "procurementMethod": "Request for Bids",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -604,7 +604,7 @@
     "closingDateTime": "2027-02-26T16:00:00",
     "timezone": "Pacific/Fiji",
     "currency": "USD",
-    "estimatedValue": 260000,
+    "estimatedValue": 30,
     "procurementMethod": "Request for Proposal",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -656,7 +656,7 @@
     "closingDateTime": "2027-03-09T16:00:00",
     "timezone": "Pacific/Rarotonga",
     "currency": "USD",
-    "estimatedValue": 1650000,
+    "estimatedValue": 70,
     "procurementMethod": "International Competitive Bidding",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -758,7 +758,7 @@
     "closingDateTime": "2027-01-19T16:00:00",
     "timezone": "Pacific/Port_Moresby",
     "currency": "USD",
-    "estimatedValue": 2900000,
+    "estimatedValue": 80,
     "procurementMethod": "Quality and Cost Based Selection",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -803,7 +803,7 @@
     "closingDateTime": "2027-02-24T16:00:00",
     "timezone": "Pacific/Funafuti",
     "currency": "USD",
-    "estimatedValue": 120000,
+    "estimatedValue": 20,
     "procurementMethod": "Request for Quotation",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -855,7 +855,7 @@
     "closingDateTime": "2027-03-07T16:00:00",
     "timezone": "Asia/Dili",
     "currency": "USD",
-    "estimatedValue": 540000,
+    "estimatedValue": 45,
     "procurementMethod": "Request for Proposal",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
@@ -900,7 +900,7 @@
     "closingDateTime": "2027-02-08T16:00:00",
     "timezone": "Pacific/Palau",
     "currency": "USD",
-    "estimatedValue": 6200000,
+    "estimatedValue": 90,
     "procurementMethod": "International Competitive Bidding",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",

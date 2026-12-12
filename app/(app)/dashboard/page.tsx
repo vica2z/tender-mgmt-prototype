@@ -10,10 +10,10 @@ import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
 
 // Sample history for win rate and bid cost (prototype data only).
 const HISTORY = [
-  { quarter: "Q1 2026", bids: 3, won: 1, cost: 41000 },
-  { quarter: "Q2 2026", bids: 4, won: 2, cost: 52000 },
-  { quarter: "Q3 2026", bids: 5, won: 2, cost: 63000 },
-  { quarter: "Q4 2026", bids: 2, won: 1, cost: 24000 },
+  { quarter: "Q1 2026", bids: 3, won: 1, cost: 160 },
+  { quarter: "Q2 2026", bids: 4, won: 2, cost: 200 },
+  { quarter: "Q3 2026", bids: 5, won: 2, cost: 240 },
+  { quarter: "Q4 2026", bids: 2, won: 1, cost: 90 },
 ];
 
 const STAGES: { label: string; statuses: TenderStatus[] }[] = [
@@ -79,10 +79,10 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[
           { l: "Active tenders", v: String(active.length) },
-          { l: "Active pipeline value", v: `USD ${(pipelineValue / 1_000_000).toFixed(1)}m` },
+          { l: "Active pipeline value", v: formatMoney(pipelineValue, "USD") },
           { l: "Win rate (2026, sample)", v: `${winRate}%`, s: `${won} won of ${bids} bids` },
           { l: "Average fit score", v: String(avgScore), s: `${scored.length} scored tenders` },
-          { l: "Bid cost (2026, sample)", v: `USD ${Math.round(HISTORY.reduce((a, h) => a + h.cost, 0) / 1000)}k` },
+          { l: "Bid cost (2026, sample)", v: formatMoney(HISTORY.reduce((a, h) => a + h.cost, 0), "USD") },
         ].map((t) => (
           <div key={t.l} className="card px-4 py-3">
             <div className="text-xs text-ink-soft">{t.l}</div>
