@@ -12,7 +12,7 @@ const config: Config = {
         canvas: "#F5F5F5",
         suite: "#0F6CBD",
       },
-      fontFamily: { sans: ["Segoe UI", "Segoe UI Web (West European)", "-apple-system", "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
+      fontFamily: { sans: ["Segoe UI", "-apple-system", "BlinkMacSystemFont", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
       borderRadius: { sm: "2px", DEFAULT: "4px", md: "4px", lg: "8px", xl: "12px" },
       boxShadow: {
         card: "0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14)",
