@@ -175,7 +175,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     purpose: "Links to Power BI, SENSEI, Petrox, CARL and SCADA.",
     buildStep: 17,
     proves: "Each system keeps its own sign-in; a link never grants access.",
-    steps: { default: ["Check the list of related systems.", "Click a tile to see that it opens with its own sign-in."] },
+    steps: { default: ["Check the list of related systems.", "Click “Open” on a tile, then “Continue”.", "Sign in on the system’s own screen.", "See the permission check: some roles are allowed, others are denied.", "If allowed, open a preview of the system."] },
   },
   "/dashboard": {
     title: "Dashboard",
