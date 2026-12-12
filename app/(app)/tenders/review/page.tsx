@@ -60,9 +60,6 @@ function Review() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/tenders" className="text-brand underline">Tender register</Link><span aria-hidden="true">›</span><span>Analyst review</span>
-      </div>
       <PageHeader title="Analyst review" subtitle="Validate the AI output, assess the evidence and submit the tender to the Tender Committee." />
 
       <div className="grid gap-5 lg:grid-cols-[280px_1fr]">

@@ -2,14 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-canvas text-ink antialiased; }
+/* Microsoft 365 / Fluent UI v9 look and feel */
+body { @apply bg-canvas text-ink antialiased; font-size: 14px; line-height: 20px; }
+
+@layer base {
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid #000; outline-offset: 1px; border-radius: 4px; }
+  h1, h2, h3 { letter-spacing: 0; }
+
+  input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"],
+  input[type="date"], input:not([type]), select, textarea {
+    @apply rounded border border-line-strong bg-white text-sm text-ink;
+    border-bottom-color: #616161;
+    min-height: 32px;
+    transition: border-color .1s;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover, select:hover, textarea:hover { border-color: #C7C7C7; border-bottom-color: #575757; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus, select:focus, textarea:focus {
+    outline: none; border-bottom: 2px solid #0F6CBD;
+  }
+  input:disabled, select:disabled, textarea:disabled, button:disabled {
+    @apply cursor-not-allowed; background: #F0F0F0 !important; color: #BDBDBD !important; border-color: #E0E0E0 !important;
+  }
+  input[type="checkbox"], input[type="radio"] { accent-color: #0F6CBD; }
+  input[type="range"] { accent-color: #0F6CBD; }
+
+  /* Dataverse-style grids */
+  main table { @apply relative w-full border-collapse text-sm; }
+  main thead { @apply bg-white text-xs normal-case tracking-normal text-ink; }
+  main thead th { @apply border-b border-line-strong font-semibold text-ink; }
+  main thead th[data-sortable] { cursor: pointer; user-select: none; }
+  main thead th[data-sortable]:hover { background: #F5F5F5; }
+  main thead th[data-sort]::after { content: attr(data-arrow); margin-left: 6px; color: #0F6CBD; font-size: 10px; }
+  main tbody tr { border-top: 1px solid #F0F0F0; transition: background .08s; }
+  main tbody tr:hover { background: #F5F5F5; }
+  main tbody tr[aria-selected="true"] { background: #EBF3FC !important; box-shadow: inset 3px 0 0 #0F6CBD; }
+}
 
 @layer components {
-  .card { @apply rounded-lg bg-white p-5 shadow-card; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors; }
-  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
-  .btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-canvas; }
-  .page-title { @apply text-2xl font-semibold; }
+  .card { @apply relative rounded-lg border border-transparent bg-white p-5 shadow-card; }
+  .btn {
+    @apply inline-flex min-h-[32px] items-center justify-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold transition-colors;
+  }
+  .btn-primary { @apply btn border border-transparent bg-brand text-white hover:bg-brand-dark active:bg-brand-darker; }
+  .btn-secondary { @apply btn border border-line-strong bg-white text-ink hover:border-[#C7C7C7] hover:bg-canvas active:bg-[#E0E0E0]; }
+  .btn-subtle { @apply btn border border-transparent bg-transparent font-normal text-ink hover:bg-canvas; }
+  .page-title { @apply text-xl font-semibold leading-7; }
+
+  /* Command bar (Power Apps model-driven style) */
+  .cmdbar { @apply flex flex-wrap items-center gap-0.5 rounded-lg bg-white px-1 py-1 shadow-card; }
+  .cmd { @apply inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-sm text-ink hover:bg-canvas; }
+  .cmd svg { color: #0F6CBD; }
+
+  /* Message bar */
+  .msgbar { @apply flex items-start gap-3 rounded border px-3 py-2 text-sm; border-color: #B4D6FA; background: #EBF3FC; }
+
+  .skeleton { @apply animate-pulse rounded bg-[#E6E6E6]; }
 }
 
 @media print {

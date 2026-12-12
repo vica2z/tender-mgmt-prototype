@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { SpSiteHeader, FileIcon, CatIcon } from "@/components/SharePoint";
+import { Library24Regular } from "@fluentui/react-icons";
 import { useRole } from "@/components/RoleProvider";
 import { LIBRARY, canSeeDoc } from "@/lib/data";
 
@@ -30,6 +32,8 @@ export default function LibraryHome() {
     <div className="flex flex-col gap-5">
       <PageHeader title="Readiness Library" subtitle="One front page for approved company documents. Documents stay in their own source libraries; this page only links to them." />
 
+      <SpSiteHeader />
+
       <form className="card" role="search" onSubmit={(e) => { e.preventDefault(); router.push(`/library/browse?q=${encodeURIComponent(q.trim())}`); }}>
         <label htmlFor="lib-q" className="text-base font-semibold">Search the library</label>
         <div className="mt-2 flex gap-2">
@@ -40,12 +44,13 @@ export default function LibraryHome() {
       </form>
 
       <section aria-labelledby="cat-h">
-        <h2 id="cat-h" className="mb-2 text-base font-semibold">Browse by category</h2>
+        <h2 id="cat-h" className="mb-2 text-lg font-semibold">Quick links</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {LIBRARY.categories.map((c) => (
+          {LIBRARY.categories.map((c, i) => (
             <li key={c.id}>
-              <Link href={`/library/browse?cat=${c.id}`} className="card flex h-full flex-col gap-1 transition hover:ring-2 hover:ring-brand">
-                <span className="font-semibold">{c.name}</span>
+              <Link href={`/library/browse?cat=${c.id}`} className="card flex h-full flex-col gap-1 transition hover:shadow-s8 hover:ring-1 hover:ring-[#038387]">
+                <CatIcon i={i} />
+                <span className="mt-1 font-semibold">{c.name}</span>
                 <span className="text-xs text-ink-soft">{CAT_TEXT[c.id]}</span>
                 <span className="mt-auto pt-2 text-sm text-brand">{visible.filter((d) => d.category === c.id).length} documents →</span>
               </Link>
@@ -56,18 +61,18 @@ export default function LibraryHome() {
       </section>
 
       <section aria-labelledby="src-h">
-        <h2 id="src-h" className="mb-2 text-base font-semibold">Source libraries</h2>
+        <h2 id="src-h" className="mb-2 text-lg font-semibold">Document libraries</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LIBRARY.libraries.map((l) => {
             const n = visible.filter((d) => d.library === l.id).length;
             return (
               <li key={l.id}>
-                <Link href={`/library/browse?lib=${l.id}`} className="card flex h-full items-start justify-between gap-3 transition hover:ring-2 hover:ring-brand">
-                  <span>
+                <Link href={`/library/browse?lib=${l.id}`} className="card flex h-full items-start justify-between gap-3 transition hover:shadow-s8 hover:ring-1 hover:ring-[#038387]">
+                  <span className="flex gap-3"><Library24Regular className="h-6 w-6 shrink-0 text-[#038387]" aria-hidden="true" /><span>
                     <span className="block font-semibold">{l.name}</span>
                     <span className="block text-xs text-ink-soft">Owner: {l.owner}</span>
                     <span className="block text-xs text-ink-soft">Custodian: {l.custodian}</span>
-                  </span>
+                  </span></span>
                   <span className="shrink-0 rounded-full bg-brand-light px-2 py-0.5 text-xs font-semibold text-brand">{n} visible</span>
                 </Link>
               </li>
@@ -81,9 +86,10 @@ export default function LibraryHome() {
           <h2 id="rec-h" className="text-base font-semibold">Recently updated</h2>
           <ul className="mt-2 divide-y divide-line text-sm">
             {recent.map((d) => (
-              <li key={d.id} className="py-2">
-                <Link href={`/library/browse?q=${encodeURIComponent(d.title)}`} className="font-semibold text-brand hover:underline">{d.title}</Link>
-                <div className="text-xs text-ink-soft">{d.businessUnit} · v{d.version}</div>
+              <li key={d.id} className="flex gap-2 py-2">
+                <FileIcon type={d.type} />
+                <div><Link href={`/library/browse?q=${encodeURIComponent(d.title)}`} className="font-semibold text-brand hover:underline">{d.title}</Link>
+                <div className="text-xs text-ink-soft">{d.businessUnit} · v{d.version}</div></div>
               </li>
             ))}
           </ul>
@@ -93,9 +99,10 @@ export default function LibraryHome() {
           <h2 id="freq-h" className="text-base font-semibold">Frequently used</h2>
           <ul className="mt-2 divide-y divide-line text-sm">
             {frequent.map((d) => (
-              <li key={d.id} className="py-2">
-                <Link href={`/library/browse?q=${encodeURIComponent(d.title)}`} className="font-semibold text-brand hover:underline">{d.title}</Link>
-                <div className="text-xs text-ink-soft">{d.type} · {d.businessUnit}</div>
+              <li key={d.id} className="flex gap-2 py-2">
+                <FileIcon type={d.type} />
+                <div><Link href={`/library/browse?q=${encodeURIComponent(d.title)}`} className="font-semibold text-brand hover:underline">{d.title}</Link>
+                <div className="text-xs text-ink-soft">{d.type} · {d.businessUnit}</div></div>
               </li>
             ))}
           </ul>

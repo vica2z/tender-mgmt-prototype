@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { SpSiteHeader, FileIcon } from "@/components/SharePoint";
+import { Add20Regular, ArrowUpload20Regular, Filter20Regular, TextBulletListLtr20Regular } from "@fluentui/react-icons";
 import { useRole } from "@/components/RoleProvider";
 import { LIBRARY, canSeeDoc, formatDate, type Classification, type LibraryDoc } from "@/lib/data";
 
@@ -33,6 +35,7 @@ const TODAY = new Date("2026-12-11");
 function Browse() {
   const params = useSearchParams();
   const { role } = useRole();
+  const [showFilters, setShowFilters] = useState(true);
   const [cat, setCat] = useState(params.get("cat") ?? "");
   const [lib, setLib] = useState(params.get("lib") ?? "");
   const [q, setQ] = useState(params.get("q") ?? "");
@@ -62,10 +65,8 @@ function Browse() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/library" className="text-brand underline">Readiness Library</Link><span aria-hidden="true">›</span><span>Browse</span>
-      </div>
       <PageHeader title="Library browse" subtitle="Approved documents with their metadata. You only see documents your role may open." />
+      <SpSiteHeader />
 
       {/* Shared link demo: the only way a restricted document reaches someone without access */}
       <section className="card border border-brand/30" aria-labelledby="share-h">
@@ -88,7 +89,17 @@ function Browse() {
         </section>
       )}
 
-      <div className="card flex flex-wrap items-end gap-4">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-white px-1 py-1 shadow-card">
+          <button className="cmd" disabled title="Read-only in the prototype"><Add20Regular className="h-4 w-4" /> New</button>
+          <button className="cmd" disabled title="Read-only in the prototype"><ArrowUpload20Regular className="h-4 w-4" /> Upload</button>
+          <span className="mx-1 h-5 w-px bg-line" aria-hidden="true" />
+          <button className="cmd" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}><Filter20Regular className="h-4 w-4" /> {showFilters ? "Hide filters" : "Filters"}</button>
+          <span className="ml-auto flex items-center gap-1 px-2 text-sm"><TextBulletListLtr20Regular className="h-4 w-4 text-brand" aria-hidden="true" /> All Documents</span>
+        </div>
+        <h2 className="px-1 text-xl font-semibold">Documents <span className="text-sm font-normal text-ink-soft">· {rows.length} of {visible.length} you may open</span></h2>
+      </div>
+      <div className={`card flex flex-wrap items-end gap-4 ${showFilters ? "" : "hidden"}`}>
         <div className="flex min-w-[200px] flex-1 flex-col gap-1">
           <label htmlFor="b-q" className="text-sm font-semibold">Search</label>
           <input id="b-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Title, type, keyword" className="rounded-md border border-line px-3 py-2" />
@@ -104,10 +115,10 @@ function Browse() {
       </div>
 
       <div className="card overflow-x-auto p-0">
-        <table className="w-full min-w-[960px] text-left text-sm">
-          <thead className="bg-canvas text-xs uppercase tracking-wide text-ink-soft">
+        <table data-nosort className="w-full min-w-[960px] text-left text-sm">
+          <thead className=" text-xs text-ink-soft">
             <tr>
-              <th scope="col" className="px-4 py-3" style={{ width: "32%" }}>Document</th>
+              <th scope="col" className="px-4 py-3" style={{ width: "32%" }}>Name</th>
               <th scope="col" className="px-4 py-3" style={{ width: "14%" }}>Type</th>
               <th scope="col" className="px-4 py-3" style={{ width: "15%" }}>Business unit</th>
               <th scope="col" className="px-4 py-3" style={{ width: "13%" }}>Classification</th>
@@ -123,8 +134,9 @@ function Browse() {
                 <Row key={d.id}>
                   <tr className="border-t border-line align-top">
                     <th scope="row" className="px-4 py-3 text-left font-normal">
-                      <button onClick={() => setOpen(isOpen ? null : d.id)} aria-expanded={isOpen} className="text-left font-semibold text-brand hover:underline">{d.title}</button>
-                      <div className="text-xs text-ink-soft">{d.id} · v{d.version}</div>
+                      <div className="flex gap-2.5"><FileIcon type={d.type} /><div>
+                      <button onClick={() => setOpen(isOpen ? null : d.id)} aria-expanded={isOpen} className="text-left font-semibold text-ink hover:text-brand hover:underline">{d.title}</button>
+                      <div className="text-xs text-ink-soft">{d.id} · v{d.version}</div></div></div>
                     </th>
                     <td className="px-4 py-3">{d.type}</td>
                     <td className="px-4 py-3">{d.businessUnit}</td>

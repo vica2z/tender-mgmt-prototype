@@ -87,9 +87,6 @@ function Report() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="no-print flex flex-wrap items-center gap-2 text-sm">
-        <Link href={`/screening?id=${o.id}`} className="text-brand underline">Screening & scoring</Link><span aria-hidden="true">›</span><span>Draft report</span>
-      </div>
       <div className="no-print">
         <PageHeader title="Draft prequalification report" subtitle={`${o.id} · ${o.title}`} />
       </div>

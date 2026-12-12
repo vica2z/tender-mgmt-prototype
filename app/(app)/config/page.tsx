@@ -166,7 +166,7 @@ export default function ConfigPage() {
         <h2 id="vh-h" className="border-b border-line px-5 py-3 text-base font-semibold">Version history</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-ink-soft">
+            <thead className="text-xs text-ink-soft">
               <tr><th scope="col" className="px-5 py-2" style={{ width: "10%" }}>Version</th><th scope="col" className="px-5 py-2" style={{ width: "34%" }}>Weights</th><th scope="col" className="px-5 py-2" style={{ width: "14%" }}>Thresholds</th><th scope="col" className="px-5 py-2" style={{ width: "26%" }}>Approved by / reason</th><th scope="col" className="px-5 py-2" style={{ width: "16%" }}><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody className="divide-y divide-line">

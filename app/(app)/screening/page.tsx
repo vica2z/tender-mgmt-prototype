@@ -105,7 +105,7 @@ function Screening() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-ink-soft">
+            <thead className="text-xs text-ink-soft">
               <tr>
                 <th scope="col" className="px-5 py-2" style={{ width: "30%" }}>Gate</th>
                 <th scope="col" className="px-5 py-2" style={{ width: "16%" }}>Result</th>
@@ -164,7 +164,7 @@ function Screening() {
         {allPass ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-ink-soft">
+              <thead className="text-xs text-ink-soft">
                 <tr>
                   <th scope="col" className="px-5 py-2" style={{ width: "22%" }}>Criterion</th>
                   <th scope="col" className="px-5 py-2" style={{ width: "8%" }}>Weight</th>

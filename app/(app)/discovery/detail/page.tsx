@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { FormHeader, FormTabs, Tab } from "@/components/ModelForm";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, formatDate, formatMoney, opportunityById, sourceById, type Opportunity } from "@/lib/data";
@@ -84,29 +85,32 @@ function Detail() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/discovery" className="text-brand underline">Discovery feed</Link><span aria-hidden="true">›</span><span>{o.id}</span>
-      </div>
       <PageHeader title={o.title} subtitle={`${o.id} · ${o.buyer} · ${src?.organisation ?? o.sourceId}`} />
 
       <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm">
         <b>AI-generated draft.</b> These fields were extracted by AI and are advisory only. A Tender Analyst checks each value against its evidence before the tender is screened.
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="card px-4 py-3"><div className="text-xs text-ink-soft">Overall confidence</div><div className={`mt-1 text-2xl font-semibold ${o.ai.confidence < 0.75 ? "text-amber-800" : ""}`}>{Math.round(o.ai.confidence * 100)}%</div></div>
-        <div className="card px-4 py-3"><div className="text-xs text-ink-soft">Not stated</div><div className="mt-1 text-2xl font-semibold">{missing.length}</div></div>
-        <div className="card px-4 py-3"><div className="text-xs text-ink-soft">Low-confidence fields</div><div className="mt-1 text-2xl font-semibold">{low.length}</div></div>
-        <div className="card px-4 py-3"><div className="text-xs text-ink-soft">Extractor / model</div><div className="mt-1 text-sm font-semibold">{o.ai.extractorVersion}</div><div className="text-xs text-ink-soft">{o.ai.model}</div></div>
-        <div className="card px-4 py-3"><div className="text-xs text-ink-soft">Processed</div><div className="mt-1 text-sm font-semibold">{new Date(o.ai.processedAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</div><div className="text-xs text-ink-soft">{o.ai.needsReview && !confirmed ? "Routed to human review" : "Review complete"}</div></div>
-      </div>
+      <FormHeader
+        entity="Opportunity · AI extraction"
+        title={o.id}
+        fields={[
+          { label: "Overall confidence", value: <span className={o.ai.confidence < 0.75 ? "text-[#8A3707]" : ""}>{Math.round(o.ai.confidence * 100)}%</span> },
+          { label: "Not stated", value: missing.length },
+          { label: "Low-confidence fields", value: low.length },
+          { label: `Model · ${o.ai.model}`, value: o.ai.extractorVersion },
+          { label: o.ai.needsReview && !confirmed ? "Routed to human review" : "Review complete", value: new Date(o.ai.processedAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) },
+        ]}
+      />
 
+      <FormTabs label="Opportunity form">
       {groups.map((g) => (
-        <section key={g} className="card p-0" aria-labelledby={`g-${g}`}>
+        <Tab key={g} id={`g-${g}`} label={g} count={fields.filter((f) => f.group === g).length}>
+        <section className="card p-0" aria-labelledby={`g-${g}`}>
           <h2 id={`g-${g}`} className="border-b border-line px-5 py-3 text-base font-semibold">{g}</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-ink-soft">
+              <thead className="text-xs text-ink-soft">
                 <tr>
                   <th scope="col" className="px-5 py-2" style={{ width: "20%" }}>Field</th>
                   <th scope="col" className="px-5 py-2" style={{ width: "38%" }}>Extracted value</th>
@@ -165,8 +169,10 @@ function Detail() {
             </table>
           </div>
         </section>
+        </Tab>
       ))}
 
+      <Tab id="docs" label="Documents" count={o.documents.length}>
       <section className="card" aria-labelledby="docs-h">
         <h2 id="docs-h" className="text-base font-semibold">Documents</h2>
         <ul className="mt-2 space-y-2 text-sm">
@@ -178,7 +184,10 @@ function Detail() {
           ))}
         </ul>
       </section>
+      </Tab>
 
+      <Tab id="log" label="Change log" count={log.length}>
+      {log.length === 0 && <div className="card text-sm text-ink-soft">No changes yet. When an analyst edits a field, the old value, new value, reason, person and time appear here.</div>}
       {log.length > 0 && (
         <section className="card" aria-labelledby="log-h">
           <h2 id="log-h" className="text-base font-semibold">Change log</h2>
@@ -192,6 +201,8 @@ function Detail() {
           </ul>
         </section>
       )}
+      </Tab>
+      </FormTabs>
 
       <section className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {confirmed ? (

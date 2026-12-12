@@ -147,7 +147,7 @@ export default function TendersPage() {
 
       <div className="card overflow-x-auto p-0">
         <table className="w-full min-w-[980px] text-left text-sm">
-          <thead className="bg-canvas text-xs uppercase tracking-wide text-ink-soft">
+          <thead className=" text-xs text-ink-soft">
             <tr>
               <th scope="col" className="px-4 py-3" style={{ width: "34%" }}>Tender</th>
               <th scope="col" className="px-4 py-3" style={{ width: "14%" }}>Status</th>
