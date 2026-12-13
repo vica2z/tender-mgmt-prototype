@@ -22,7 +22,8 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(KEY) as RoleId | null;
+      localStorage.removeItem(KEY); // older builds remembered the login
+      const saved = sessionStorage.getItem(KEY) as RoleId | null;
       if (saved && ROLES.some((r) => r.id === saved)) setRoleId(saved);
       const s = Number(localStorage.getItem(STAGE_KEY) || 0);
       if (Number.isFinite(s)) setStageState(s);
@@ -33,8 +34,9 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
   const setRole = (id: RoleId | null) => {
     setRoleId(id);
     try {
-      if (id) localStorage.setItem(KEY, id);
-      else localStorage.removeItem(KEY);
+      // Login lasts only for this browser tab: a new visit must sign in again.
+      if (id) sessionStorage.setItem(KEY, id);
+      else sessionStorage.removeItem(KEY);
     } catch {}
   };
 
