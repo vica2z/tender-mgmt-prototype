@@ -13,7 +13,7 @@ export type DemoStage = {
 
 export const DEMO: DemoStage[] = [
   { n: 1, role: "owner", title: "Framework Owner (ETP)", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Bid Manager", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to Functional Leads for the Gate 3 decision.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
+  { n: 2, role: "analyst", title: "Bid Manager", todo: "Run a scan, check a tender and its score, then submit the draft report for Gate 3.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
   { n: 3, role: "committee", title: "Functional Leads", todo: "Open the committee queue and record a Bid decision (Gate 3) with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Bid Manager (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
   { n: 5, role: "staff", title: "Bid Sponsor", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/library/browse", "/access", "/systems"] },
