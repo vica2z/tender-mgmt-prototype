@@ -13,7 +13,7 @@ export type DemoStage = {
 
 export const DEMO: DemoStage[] = [
   { n: 1, role: "owner", title: "Framework Owner (ETP)", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Bid Manager", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
+  { n: 2, role: "analyst", title: "Bid Manager", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to Functional Leads for the Gate 3 decision.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
   { n: 3, role: "committee", title: "Functional Leads", todo: "Open the committee queue and record a Bid decision (Gate 3) with conditions.", screens: ["/home", "/committee"] },
   { n: 4, role: "analyst", title: "Bid Manager (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
   { n: 5, role: "staff", title: "Bid Sponsor", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/library/browse", "/access", "/systems"] },
@@ -24,7 +24,7 @@ export const DEMO: DemoStage[] = [
 export const DEMO_INTRO = [
   "Sign in as each role in the order below. Together the steps tell one story: a tender is found, scored, approved, bid for and reported on.",
   "Click “i” at the top right of any screen for step-by-step help.",
-  "Click “Switch role” at the top right when a help panel tells you to change role.",
+  "To change role, click your name at the top right, then “Switch role / sign out”.",
 ];
 
 /* ---------- Per-screen help ("i" button) ---------- */
