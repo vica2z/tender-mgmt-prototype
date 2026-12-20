@@ -24,7 +24,7 @@ function tasksFor(role: RoleId): Task[] {
     case "committee":
       return [
         ...by("Committee Review").map((o) => ({ label: `Decide bid / no-bid: ${o.title}`, detail: `${o.id} · closes ${formatDate(o.closingDateTime)}`, href: "/committee" })),
-        ...by("Hold").map((o) => ({ label: `Hold due for review: ${o.title}`, detail: `${o.id}`, href: "/committee" })),
+        ...by("Hold").map((o) => ({ label: `Qualify Further due for review: ${o.title}`, detail: `${o.id}`, href: "/committee" })),
       ];
     case "owner":
       return [
@@ -59,13 +59,12 @@ const QUICK: { label: string; href: string }[] = [
 ];
 
 const PIPELINE: { label: string; statuses: TenderStatus[] }[] = [
-  { label: "Discovered", statuses: ["Discovered", "Extracted"] },
-  { label: "Screened", statuses: ["Screened"] },
-  { label: "Analyst review", statuses: ["Analyst Review"] },
-  { label: "Committee review", statuses: ["Committee Review"] },
-  { label: "Go / Pursuit", statuses: ["Go", "Pursuit"] },
-  { label: "Hold", statuses: ["Hold"] },
-  { label: "No-Go / Closed", statuses: ["No-Go", "Closed"] },
+  { label: "Gate 1 · Intake", statuses: ["Discovered", "Extracted"] },
+  { label: "Gate 2 · Qualification", statuses: ["Screened"] },
+  { label: "Gate 3 · Bid / No-Bid", statuses: ["Analyst Review", "Committee Review"] },
+  { label: "Qualify Further", statuses: ["Hold"] },
+  { label: "Gates 4–9 · Bid in progress", statuses: ["Go", "Pursuit"] },
+  { label: "No-Bid / Closed", statuses: ["No-Go", "Closed"] },
 ];
 
 export default function HomePage() {
