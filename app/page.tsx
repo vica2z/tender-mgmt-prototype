@@ -93,7 +93,7 @@ export default function LoginPage() {
                       {cur && <span className="ml-2 text-xs font-normal text-ink-soft">(last signed in)</span>}
                       {isNext && <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-white">Recommended next</span>}
                     </div>
-                    <div className="text-sm text-ink-soft">{d.todo}</div>
+                    <div className="text-sm leading-6 text-ink-soft">{d.todo}</div>
                     <Creds id={d.role} />
                     <div className="mt-1 text-xs text-ink-soft">
                       <span className="font-semibold">Step {d.n} covers:</span>{" "}
@@ -145,7 +145,7 @@ export default function LoginPage() {
 function Creds({ id }: { id: RoleId }) {
   const r = ROLES.find((x) => x.id === id)!;
   return (
-    <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+    <span className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6">
       <span>Login ID: <code className="rounded bg-canvas px-1.5 py-0.5 font-mono text-ink">{r.loginId}</code></span>
       <span>Password: <code className="rounded bg-canvas px-1.5 py-0.5 font-mono text-ink">{r.password}</code></span>
     </span>
