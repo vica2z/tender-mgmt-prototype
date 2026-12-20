@@ -7,6 +7,7 @@ import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { getDecisions, getSubmitted, liveStatus, type Decision } from "@/lib/demoState";
 import { AUDIT, OPPORTUNITIES, formatDate, formatMoney, scoreFor, sourceById, type Opportunity, type TenderStatus } from "@/lib/data";
+import { statusLabel, statusGate } from "@/lib/gates";
 
 const STATUS_STYLE: Record<TenderStatus, string> = {
   Discovered: "bg-canvas text-ink",
@@ -109,14 +110,14 @@ export default function TendersPage() {
             <li key={s} className="flex items-center gap-2">
               <button onClick={() => setStatus(status === s ? "" : s)} aria-pressed={status === s}
                 className={`rounded-full px-3 py-1 font-semibold transition ${STATUS_STYLE[s]} ${status === s ? "ring-2 ring-brand ring-offset-1" : ""}`}>
-                {s} · {all.filter((x) => x === s).length}
+                {statusLabel(s)} · {all.filter((x) => x === s).length}
               </button>
               {i < 4 && <span aria-hidden="true" className="text-ink-faint">→</span>}
-              {i === 4 && <span aria-hidden="true" className="text-ink-faint">→ decision:</span>}
+              {i === 4 && <span aria-hidden="true" className="text-ink-faint">→ Gate 3 decision:</span>}
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-ink-soft">No-Go and Closed records are kept as non-progression history, never deleted.</p>
+        <p className="mt-3 text-xs text-ink-soft">No-Bid and Closed records are kept as non-progression history, never deleted.</p>
       </section>
 
       <div className="card flex flex-wrap items-end gap-4">
@@ -127,7 +128,7 @@ export default function TendersPage() {
         <div className="flex flex-col gap-1">
           <label htmlFor="f-status" className="text-sm font-semibold">Status</label>
           <select id="f-status" value={status} onChange={(e) => setStatus(e.target.value as TenderStatus | "")} className="rounded-md border border-line px-3 py-2">
-            <option value="">All</option>{flowCounts.map((s) => <option key={s}>{s}</option>)}
+            <option value="">All</option>{flowCounts.map((s) => <option key={s} value={s}>{statusLabel(s)}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-1">
@@ -169,7 +170,7 @@ export default function TendersPage() {
                       <div className="font-semibold">{o.title}</div>
                       <div className="text-xs text-ink-soft">{o.id} · {o.buyer} · {o.country}</div>
                     </th>
-                    <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status]}`}>{o.status}</span></td>
+                    <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status]}`}>{statusLabel(o.status)}</span>{statusGate(o.status) && <span className="ml-1.5 text-xs text-ink-soft">Gate {statusGate(o.status)}</span>}</td>
                     <td className="px-4 py-3">{sc?.total ?? "—"}</td>
                     <td className="px-4 py-3">{formatDate(o.closingDateTime)}</td>
                     <td className="px-4 py-3">{formatMoney(o.estimatedValue, o.currency)}</td>

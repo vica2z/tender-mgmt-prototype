@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { LIBRARY } from "@/lib/data";
 
 const DETAIL: Record<string, { owner: string; signIn: string; note: string; linkedLibrary: string }> = {
-  "Power BI": { owner: "Business Owner", signIn: "Microsoft sign-in (Entra ID)", note: "Tender and project dashboards. Report permissions are set in Power BI.", linkedLibrary: "Governance & Admin" },
+  "Power BI": { owner: "Framework Owner (ETP)", signIn: "Microsoft sign-in (Entra ID)", note: "Tender and project dashboards. Report permissions are set in Power BI.", linkedLibrary: "Governance & Admin" },
   Sensei: { owner: "P3MO", signIn: "Vendor sign-in", note: "Project management. Won tenders are handed over by scheduled file exchange (no API).", linkedLibrary: "P3MO" },
   Petrox: { owner: "Operations", signIn: "Petrox sign-in", note: "Operational system. Link only.", linkedLibrary: "Energy Solutions" },
   CARL: { owner: "AMMO", signIn: "CARL sign-in", note: "Asset and maintenance management. Link only.", linkedLibrary: "AMMO" },
@@ -143,7 +143,7 @@ function SystemFlow({ name, onClose }: { name: string; onClose: () => void }) {
   );
 }
 
-const ROLE_LABEL: Record<RoleId, string> = { owner: "Business Owner", analyst: "Tender Analyst", committee: "Tender Committee", it: "IT / Security", staff: "General Staff" };
+const ROLE_LABEL: Record<RoleId, string> = { owner: "Framework Owner (ETP)", analyst: "Bid Manager", committee: "Functional Leads", it: "ITM / FM-CP&T", staff: "Bid Sponsor" };
 
 function SystemPreview({ name }: { name: string }) {
   const frame = (title: string, children: React.ReactNode, note: string) => (

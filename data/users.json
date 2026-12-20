@@ -3,28 +3,28 @@
     "id": "u1",
     "name": "Alex Morgan",
     "role": "analyst",
-    "title": "Tender Analyst",
+    "title": "Bid Manager",
     "loginId": "analyst@demo.local"
   },
   {
     "id": "u2",
     "name": "Sam Rivera",
     "role": "committee",
-    "title": "Tender Committee Chair",
+    "title": "Functional Leads Chair",
     "loginId": "committee@demo.local"
   },
   {
     "id": "u3",
     "name": "Jordan Lee",
     "role": "owner",
-    "title": "Business Owner",
+    "title": "Framework Owner (ETP)",
     "loginId": "owner@demo.local"
   },
   {
     "id": "u4",
     "name": "Taylor Kim",
     "role": "it",
-    "title": "IT / Security Administrator",
+    "title": "ITM / FM-CP&T Administrator",
     "loginId": "itsecurity@demo.local"
   },
   {
@@ -38,14 +38,14 @@
     "id": "u6",
     "name": "Riley Chen",
     "role": "committee",
-    "title": "Tender Committee Member",
+    "title": "Functional Leads Member",
     "loginId": null
   },
   {
     "id": "u7",
     "name": "Morgan Ellis",
     "role": "analyst",
-    "title": "Senior Tender Analyst",
+    "title": "Senior Bid Manager",
     "loginId": null
   }
 ]

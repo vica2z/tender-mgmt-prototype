@@ -102,7 +102,7 @@ export default function SourcesPage() {
             {scanning ? "Scanning…" : "Run scan now"}
           </button>
         ) : (
-          <span className="text-sm text-ink-soft">Only Tender Analyst and IT / Security can run a scan.</span>
+          <span className="text-sm text-ink-soft">Only Bid Manager and ITM / FM-CP&T can run a scan.</span>
         )}
       </section>
 
@@ -181,7 +181,7 @@ export default function SourcesPage() {
       </div>
 
       <p className="text-xs text-ink-soft">
-        Health rules: a source is marked Degraded after repeated parsing errors and Suspended after repeated sign-in or parsing failures, so it can’t silently stop. Sources on Hold (SEIAPI, DECEM) are not activated until the Business Owner confirms them.
+        Health rules: a source is marked Degraded after repeated parsing errors and Suspended after repeated sign-in or parsing failures, so it can’t silently stop. Sources on Hold (SEIAPI, DECEM) are not activated until the Framework Owner (ETP) confirms them.
       </p>
     </div>
   );

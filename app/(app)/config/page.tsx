@@ -80,7 +80,7 @@ export default function ConfigPage() {
 
       <div className="card flex flex-wrap items-center justify-between gap-3 text-sm">
         <span>Live rules: <b>{live.version}</b> · approved by {live.by} on {formatDate(live.at)} · “{live.note}”</span>
-        {!canEdit && <span className="text-ink-soft">Read-only for your role. The Business Owner approves changes.</span>}
+        {!canEdit && <span className="text-ink-soft">Read-only for your role. The Framework Owner (ETP) approves changes.</span>}
       </div>
       {msg && <div role="status" className="card border border-green-600/40 bg-green-50 text-sm font-semibold text-green-900">{msg}</div>}
 
@@ -136,8 +136,8 @@ export default function ConfigPage() {
       <section className="card" aria-labelledby="n-h">
         <h2 id="n-h" className="text-base font-semibold">Notification rules</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4" disabled={!canEdit} checked={draft.notify.analystQueue} onChange={(e) => setDraft({ ...draft, notify: { ...draft.notify, analystQueue: e.target.checked } })} />Notify Tender Analysts when a tender needs review</label>
-          <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4" disabled={!canEdit} checked={draft.notify.committeeQueue} onChange={(e) => setDraft({ ...draft, notify: { ...draft.notify, committeeQueue: e.target.checked } })} />Notify the Tender Committee when a tender is submitted</label>
+          <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4" disabled={!canEdit} checked={draft.notify.analystQueue} onChange={(e) => setDraft({ ...draft, notify: { ...draft.notify, analystQueue: e.target.checked } })} />Notify Bid Managers when a tender needs review</label>
+          <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4" disabled={!canEdit} checked={draft.notify.committeeQueue} onChange={(e) => setDraft({ ...draft, notify: { ...draft.notify, committeeQueue: e.target.checked } })} />Notify the Functional Leads when a tender is submitted</label>
           <div className="flex items-center gap-3 text-sm">
             <label htmlFor="n-f">Escalate a connector to IT after</label>
             <input id="n-f" type="number" min={1} max={10} disabled={!canEdit} value={draft.notify.failuresBeforeEscalation} onChange={(e) => setDraft({ ...draft, notify: { ...draft.notify, failuresBeforeEscalation: Math.max(1, Number(e.target.value) || 1) } })} className="w-16 rounded-md border border-line px-2 py-1" /> failures

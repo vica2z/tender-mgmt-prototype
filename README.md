@@ -9,11 +9,11 @@ and Azure OpenAI.
 
 | Step | Role | Login ID | Password |
 |---|---|---|---|
-| 1, 7 | Business Owner | owner@demo.local | Owner@123 |
-| 2, 4 | Tender Analyst | analyst@demo.local | Analyst@123 |
-| 3 | Tender Committee | committee@demo.local | Committee@123 |
-| 5 | General Staff | staff@demo.local | Staff@123 |
-| 6 | IT / Security | itsecurity@demo.local | Security@123 |
+| 1, 7 | Framework Owner (ETP) | owner@demo.local | Owner@123 |
+| 2, 4 | Bid Manager | analyst@demo.local | Analyst@123 |
+| 3 | Functional Leads | committee@demo.local | Committee@123 |
+| 5 | Bid Sponsor | staff@demo.local | Staff@123 |
+| 6 | ITM / FM-CP&T | itsecurity@demo.local | Security@123 |
 
 Follow the "Demo walkthrough" on the sign-in page. Click "i" on any screen for step-by-step help.
 Demo actions (decisions, submissions, access requests) are kept in the browser tab until it is closed.

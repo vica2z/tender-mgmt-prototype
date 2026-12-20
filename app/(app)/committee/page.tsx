@@ -7,11 +7,12 @@ import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { AUDIT, OPPORTUNITIES, formatDate, formatMoney, scoreFor } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus, saveDecision, type Decision } from "@/lib/demoState";
+import { statusLabel, statusGate } from "@/lib/gates";
 
 const CHOICES: { v: Decision["decision"]; label: string; help: string; cls: string }[] = [
-  { v: "Go", label: "Go", help: "Pursue the tender. A bid workspace opens.", cls: "border-green-600 bg-green-50" },
-  { v: "Hold", label: "Hold", help: "Pause. Needs an owner and a review date.", cls: "border-orange-500 bg-orange-50" },
-  { v: "No-Go", label: "No-Go", help: "Do not pursue. Rationale is kept on record.", cls: "border-gray-500 bg-gray-50" },
+  { v: "Go", label: "Bid", help: "Pursue the tender (Gate 3). A bid workspace opens for Gate 4 Mobilization.", cls: "border-green-600 bg-green-50" },
+  { v: "Hold", label: "Qualify Further", help: "Close evidence gaps first. Needs an owner and a review date.", cls: "border-orange-500 bg-orange-50" },
+  { v: "No-Go", label: "No-Bid", help: "Do not pursue. The record is closed and the rationale kept.", cls: "border-gray-500 bg-gray-50" },
 ];
 
 export default function CommitteePage() {
@@ -55,9 +56,9 @@ export default function CommitteePage() {
 
   const record = () => {
     if (!o || !role) return;
-    if (!choice) return setError("Select Go, No-Go or Hold.");
+    if (!choice) return setError("Select Bid, Qualify Further or No-Bid.");
     if (!reason.trim()) return setError("Add the reason for this decision.");
-    if (choice === "Hold" && (!holdOwner || !reviewDate)) return setError("A Hold needs an owner and a review date.");
+    if (choice === "Hold" && (!holdOwner || !reviewDate)) return setError("Qualify Further needs an owner and a review date.");
     const d: Decision = { decision: choice, conditions: conditions.trim(), reason: reason.trim(), holdOwner: holdOwner || undefined, reviewDate: reviewDate || undefined, by: role.person, at: new Date().toISOString() };
     saveDecision(o.id, d);
     setDecisions({ ...decisions, [o.id]: d });
@@ -66,7 +67,7 @@ export default function CommitteePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Committee queue" subtitle="Tenders waiting for a go / no-go decision. AI output is advisory; the committee decides." />
+      <PageHeader title="Committee queue" subtitle="Tenders waiting for a bid / no-bid decision. AI output is advisory; the committee decides." />
 
       <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
         <aside className="flex flex-col gap-5">
@@ -81,7 +82,7 @@ export default function CommitteePage() {
                   </button>
                 </li>
               ))}
-              {!pending.length && <li className="px-4 py-3 text-sm text-ink-soft">Nothing waiting. Tender Analysts submit tenders from Analyst review.</li>}
+              {!pending.length && <li className="px-4 py-3 text-sm text-ink-soft">Nothing waiting. Bid Managers submit tenders from Analyst review.</li>}
             </ul>
           </section>
           {decidedNow.length > 0 && (
@@ -102,7 +103,7 @@ export default function CommitteePage() {
           <section className="card" aria-labelledby="past-h">
             <h2 id="past-h" className="text-sm font-semibold">Earlier decisions</h2>
             <ul className="mt-2 space-y-2 text-xs">
-              {past.map((a) => <li key={a.id}><b>{a.target}</b>: {a.detail.replace(`${a.target} `, "")}<div className="text-ink-soft">{a.actor} · {formatDate(a.at)}</div></li>)}
+              {past.map((a) => <li key={a.id}><b>{a.target}</b>: {a.detail.replace(`${a.target} `, "").replace(/^No-Go\b/, "No-Bid").replace(/^Go\b/, "Bid").replace(/^Hold\b/, "Qualify Further")}<div className="text-ink-soft">{a.actor} · {formatDate(a.at)}</div></li>)}
             </ul>
           </section>
         </aside>
@@ -135,7 +136,7 @@ export default function CommitteePage() {
 
             {recorded ? (
               <section role="status" className="card border-2 border-green-600/40 bg-green-50">
-                <h2 className="text-base font-semibold">Decision recorded: {recorded.decision}</h2>
+                <h2 className="text-base font-semibold">Decision recorded: {statusLabel(recorded.decision)}</h2>
                 <dl className="mt-2 grid grid-cols-[130px_1fr] gap-x-3 gap-y-1 text-sm">
                   <dt className="text-ink-soft">By</dt><dd>{recorded.by} · {new Date(recorded.at).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</dd>
                   <dt className="text-ink-soft">Reason</dt><dd>{recorded.reason}</dd>
@@ -191,7 +192,7 @@ export default function CommitteePage() {
                 </div>
               </section>
             ) : (
-              <section className="card text-sm text-ink-soft">Read-only for your role. Only the Tender Committee records decisions.</section>
+              <section className="card text-sm text-ink-soft">Read-only for your role. Only the Functional Leads records decisions.</section>
             )}
           </div>
         ) : (

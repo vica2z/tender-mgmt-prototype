@@ -149,7 +149,7 @@ function Access() {
                 ))}
                 {r.status === "Owner approved – waiting for IT" && (isIT ? (
                   <button onClick={() => grant(r)} className="btn-primary px-3 py-1.5">Grant access (add to “{groupFor(d.classification)}”)</button>
-                ) : <span className="text-xs text-ink-soft">Waiting for IT / Security to grant access.</span>)}
+                ) : <span className="text-xs text-ink-soft">Waiting for ITM / FM-CP&T to grant access.</span>)}
                 {r.status === "Granted" && r.requester === role.person && <Link href="/library/browse" className="btn-secondary px-3 py-1.5">Open library</Link>}
                 {r.status === "Granted" && isIT && (
                   <button onClick={() => setStatus(r.id, { status: "Expired – removed", until: new Date().toISOString().slice(0, 10) })} className="btn-secondary px-3 py-1.5">Remove access now</button>

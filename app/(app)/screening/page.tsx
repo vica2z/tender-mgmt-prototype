@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { SCORES, THRESHOLDS, WEIGHTS, formatDate, opportunityById, type Score } from "@/lib/data";
+import { statusLabel, statusGate } from "@/lib/gates";
 
 const ROUTE_STYLE: Record<string, string> = {
   "Priority Review": "bg-green-100 text-green-900",
@@ -86,7 +87,7 @@ function Screening() {
         <div className="card px-4 py-3 sm:col-span-2">
           <div className="text-xs text-ink-soft">{o.id} · {o.buyer}</div>
           <div className="mt-1 font-semibold">{o.title}</div>
-          <div className="text-xs text-ink-soft">Closes {formatDate(o.closingDateTime)} · status {o.status}</div>
+          <div className="text-xs text-ink-soft">Closes {formatDate(o.closingDateTime)} · status {statusLabel(o.status)}</div>
         </div>
         <div className="card px-4 py-3">
           <div className="text-xs text-ink-soft">Fit score</div>
@@ -144,7 +145,7 @@ function Screening() {
                         ) : canOverride ? (
                           <button onClick={() => setOverriding(g.gate)} className="text-brand underline">Override with reason</button>
                         ) : (
-                          <span className="text-xs text-ink-soft">Only the Business Owner can override.</span>
+                          <span className="text-xs text-ink-soft">Only the Framework Owner (ETP) can override.</span>
                         )
                       ) : <span className="text-xs text-ink-soft">—</span>}
                     </td>
@@ -204,12 +205,12 @@ function Screening() {
             </table>
           </div>
         ) : (
-          <p className="px-5 py-4 text-sm">Not scored: a mandatory gate failed. An authorised Business Owner can override the gate with a recorded reason.</p>
+          <p className="px-5 py-4 text-sm">Not scored: a mandatory gate failed. An authorised Framework Owner (ETP) can override the gate with a recorded reason.</p>
         )}
       </section>
 
       <section className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-ink-soft">The score is advisory. The Tender Committee makes the go / no-go decision.</p>
+        <p className="text-sm text-ink-soft">The score is advisory. The Functional Leads makes the bid / no-bid decision.</p>
         <div className="flex flex-wrap gap-2">
           <Link href={`/screening/report?id=${o.id}`} className="btn-primary">Open draft report →</Link>
         </div>

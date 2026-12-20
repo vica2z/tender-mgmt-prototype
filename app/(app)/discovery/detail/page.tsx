@@ -88,7 +88,7 @@ function Detail() {
       <PageHeader title={o.title} subtitle={`${o.id} · ${o.buyer} · ${src?.organisation ?? o.sourceId}`} />
 
       <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm">
-        <b>AI-generated draft.</b> These fields were extracted by AI and are advisory only. A Tender Analyst checks each value against its evidence before the tender is screened.
+        <b>AI-generated draft.</b> These fields were extracted by AI and are advisory only. A Bid Manager checks each value against its evidence before the tender is screened.
       </div>
 
       <FormHeader
@@ -214,7 +214,7 @@ function Detail() {
               : "All fields checked. Confirm to send this tender to screening."}
           </p>
         ) : (
-          <p className="text-sm text-ink-soft">Read-only for your role. A Tender Analyst confirms extractions.</p>
+          <p className="text-sm text-ink-soft">Read-only for your role. A Bid Manager confirms extractions.</p>
         )}
         <div className="flex flex-wrap gap-2">
           {canEdit && !confirmed && <button onClick={() => setConfirmed(true)} className="btn-primary">Confirm extraction</button>}

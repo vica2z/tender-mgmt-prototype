@@ -6,6 +6,7 @@ import { useRole } from "@/components/RoleProvider";
 import { PageHeader } from "@/components/PageHeader";
 import { canSee, type RoleId } from "@/lib/roles";
 import { AUDIT, LIBRARY, OPPORTUNITIES, SOURCES, canSeeDoc, formatDate, type TenderStatus } from "@/lib/data";
+import { statusLabel, statusGate } from "@/lib/gates";
 
 /* ---------- Tasks per role ---------- */
 type Task = { label: string; detail: string; href: string };
@@ -22,7 +23,7 @@ function tasksFor(role: RoleId): Task[] {
       ];
     case "committee":
       return [
-        ...by("Committee Review").map((o) => ({ label: `Decide go / no-go: ${o.title}`, detail: `${o.id} · closes ${formatDate(o.closingDateTime)}`, href: "/committee" })),
+        ...by("Committee Review").map((o) => ({ label: `Decide bid / no-bid: ${o.title}`, detail: `${o.id} · closes ${formatDate(o.closingDateTime)}`, href: "/committee" })),
         ...by("Hold").map((o) => ({ label: `Hold due for review: ${o.title}`, detail: `${o.id}`, href: "/committee" })),
       ];
     case "owner":
@@ -113,7 +114,7 @@ export default function HomePage() {
                   {results.tenders.map((o) => (
                     <li key={o.id} className="py-2 text-sm">
                       <Link href="/tenders" className="font-semibold text-brand hover:underline">{o.title}</Link>
-                      <div className="text-xs text-ink-soft">{o.id} · {o.buyer} · {o.status}</div>
+                      <div className="text-xs text-ink-soft">{o.id} · {o.buyer} · {statusLabel(o.status)}</div>
                     </li>
                   ))}
                   {!results.tenders.length && <li className="py-2 text-sm text-ink-soft">No tenders found.</li>}

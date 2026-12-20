@@ -60,7 +60,7 @@ function Review() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Analyst review" subtitle="Validate the AI output, assess the evidence and submit the tender to the Tender Committee." />
+      <PageHeader title="Analyst review" subtitle="Validate the AI output, assess the evidence and submit the tender to the Functional Leads." />
 
       <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
         <aside className="card p-0" aria-labelledby="q-h">
@@ -143,13 +143,13 @@ function Review() {
 
           <section className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {done ? (
-              <p role="status" className="font-semibold text-green-800">Submitted to the Tender Committee by {role?.person ?? "the analyst"}. Status: Committee Review.</p>
+              <p role="status" className="font-semibold text-green-800">Submitted to the Functional Leads by {role?.person ?? "the analyst"}. Status: Committee Review.</p>
             ) : returned ? (
               <p role="status" className="font-semibold text-amber-900">Marked “Needs more information”. The tender stays in Analyst Review.</p>
             ) : isAnalyst ? (
               <p className="text-sm text-ink-soft">{ready ? "Ready to submit." : "Tick every check and write your assessment to submit."}</p>
             ) : (
-              <p className="text-sm text-ink-soft">Read-only for your role. Tender Analysts complete reviews.</p>
+              <p className="text-sm text-ink-soft">Read-only for your role. Bid Managers complete reviews.</p>
             )}
             {isAnalyst && !done && (
               <div className="flex flex-wrap gap-2">

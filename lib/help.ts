@@ -12,13 +12,13 @@ export type DemoStage = {
 };
 
 export const DEMO: DemoStage[] = [
-  { n: 1, role: "owner", title: "Business Owner", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
-  { n: 2, role: "analyst", title: "Tender Analyst", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
-  { n: 3, role: "committee", title: "Tender Committee", todo: "Open the committee queue and record a Go decision with conditions.", screens: ["/home", "/committee"] },
-  { n: 4, role: "analyst", title: "Tender Analyst (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
-  { n: 5, role: "staff", title: "General Staff", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/library/browse", "/access", "/systems"] },
-  { n: 6, role: "it", title: "IT / Security", todo: "Approve the access request and check the audit trail.", screens: ["/home", "/access", "/audit"] },
-  { n: 7, role: "owner", title: "Business Owner", todo: "View the dashboard to see the whole pipeline.", screens: ["/home", "/dashboard"] },
+  { n: 1, role: "owner", title: "Framework Owner (ETP)", todo: "Check the scoring configuration and the source catalogue.", screens: ["/home", "/config", "/sources"] },
+  { n: 2, role: "analyst", title: "Bid Manager", todo: "Run a scan, review an AI-extracted tender, check its score, edit the draft report and submit it to the committee.", screens: ["/home", "/sources", "/discovery", "/discovery/detail", "/screening", "/screening/report", "/tenders/review", "/tenders"] },
+  { n: 3, role: "committee", title: "Functional Leads", todo: "Open the committee queue and record a Bid decision (Gate 3) with conditions.", screens: ["/home", "/committee"] },
+  { n: 4, role: "analyst", title: "Bid Manager (again)", todo: "Prepare the bid in the workspace and submit it.", screens: ["/home", "/workspaces"] },
+  { n: 5, role: "staff", title: "Bid Sponsor", todo: "Browse the Readiness Library, hit “Access denied” and request access.", screens: ["/home", "/library", "/library/browse", "/access", "/systems"] },
+  { n: 6, role: "it", title: "ITM / FM-CP&T", todo: "Approve the access request and check the audit trail.", screens: ["/home", "/access", "/audit"] },
+  { n: 7, role: "owner", title: "Framework Owner (ETP)", todo: "View the dashboard to see the whole pipeline.", screens: ["/home", "/dashboard"] },
 ];
 
 export const DEMO_INTRO = [
@@ -108,15 +108,15 @@ export const SCREENS: Record<string, ScreenHelp> = {
   },
   "/committee": {
     title: "Committee queue",
-    purpose: "Tenders waiting for a human go / no-go decision.",
+    purpose: "Tenders waiting for a human bid / no-bid decision.",
     buildStep: 11,
-    proves: "The go / no-go decision is made by people; AI output is advisory only.",
+    proves: "The bid / no-bid decision is made by people; AI output is advisory only.",
     steps: {
-      default: ["Click a tender in the queue.", "Check the draft report, score and evidence.", "Select Go, No-Go or Hold.", "Add conditions and a reason.", "Click “Record decision”."],
+      default: ["Click a tender in the queue.", "Check the draft report, score and evidence.", "Select Bid, Qualify Further or No-Bid.", "Add conditions and a reason.", "Click “Record decision”."],
       committee: [
         "Click the tender the analyst submitted.",
         "Check the draft report, score and evidence.",
-        "Select “Go”.",
+        "Select “Bid”.",
         "Type a condition, e.g. “Confirm partner before bid”.",
         "Click “Record decision”.",
       ],
@@ -128,7 +128,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     buildStep: 12,
     proves: "A governed path from approval to submission, with human submission approval.",
     steps: {
-      default: ["Open the workspace for an approved tender.", "Work through the 7 steps: Qualify to Close-out.", "Click “Request submission approval”."],
+      default: ["Open the workspace for an approved tender.", "Work through Gates 4–9: Mobilization to Close Out.", "Click “Request submission approval”."],
       analyst: [
         "Open the workspace for the tender the committee approved.",
         "Tick off the compliance checklist.",
@@ -163,7 +163,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
         "Click “Demo: simulate owner approval”.",
       ],
       it: [
-        "Find the request from General Staff.",
+        "Find the request from Bid Sponsor.",
         "Check the owner has approved it.",
         "Click “Grant access”.",
         "Check the group, approval reference and expiry are recorded.",
@@ -183,7 +183,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     buildStep: 19,
     proves: "Monitoring and reporting from governed records.",
     steps: {
-      default: ["Check the pipeline by stage.", "Check upcoming deadlines.", "Check connector health and quality metrics."],
+      default: ["Check the pipeline by gate.", "Check upcoming deadlines.", "Check connector health and quality metrics."],
       owner: ["Find the tender from this demo in the pipeline.", "Check the win rate and bid costs.", "Check connector health."],
     },
   },
@@ -210,7 +210,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     proves: "Immutable logs for retrieval, extraction, scoring, edits, approvals and access changes.",
     steps: {
       default: ["Check the latest activity.", "Filter by user, action or date."],
-      it: ["Filter by “Access”.", "Check the access you just granted is logged with the approval reference.", "Filter by “Decision” to see the committee’s Go decision."],
+      it: ["Filter by “Access”.", "Check the access you just granted is logged with the approval reference.", "Filter by “Decision” to see the Gate 3 Bid decision."],
     },
   },
 };
@@ -249,7 +249,7 @@ SCREENS["/discovery/detail"] = {
 
 SCREENS["/screening/report"] = {
   title: "Draft prequalification report",
-  purpose: "An evidence-linked DRAFT report for the Tender Committee, generated from the extraction and score.",
+  purpose: "An evidence-linked DRAFT report for the Functional Leads, generated from the extraction and score.",
   buildStep: 8,
   proves: "The report is labelled draft, editable with history, and sent to the committee by a person.",
   steps: {
@@ -263,7 +263,7 @@ SCREENS["/tenders/review"] = {
   title: "Analyst review",
   purpose: "Validate the AI output, assess the evidence and submit the tender to the committee.",
   buildStep: 10,
-  proves: "A Tender Analyst checks and signs off every tender before the committee sees it.",
+  proves: "A Bid Manager checks and signs off every tender before the committee sees it.",
   steps: {
     default: ["Select a tender in the review queue.", "Check the flags, extraction, score and report."],
     analyst: [
@@ -319,7 +319,7 @@ export const SECTIONS: Record<string, { hrefs: string[]; steps: string[] }> = {
     steps: [
       "Open “Tender register” and find a tender.",
       "Check its status and history.",
-      "Open “Committee queue” (Committee role) and record Go, No-Go or Hold.",
+      "Open “Committee queue” (Committee role) and record Bid, Qualify Further or No-Bid.",
       "Open “Bid workspaces” and prepare the bid.",
       "Request submission approval, then submit.",
       "Record the outcome and hand over won tenders to SENSEI / P3MO.",

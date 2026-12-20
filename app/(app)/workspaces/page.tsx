@@ -9,7 +9,8 @@ import { canSee } from "@/lib/roles";
 import { LIBRARY, OPPORTUNITIES, canSeeDoc, formatDate, formatMoney } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
 
-const STAGES = ["Qualify", "Mobilize", "Consolidate", "Review", "Submission", "Win / Loss", "Close-out"] as const;
+import { GATES, WS_GATES } from "@/lib/gates";
+const STAGES = WS_GATES.map((g) => `Gate ${g.n} – ${g.short}`);
 
 const COMPLIANCE = [
   "All mandatory eligibility documents attached",
@@ -22,10 +23,10 @@ const COMPLIANCE = [
 const COMPLETION = ["Final read-through done", "Signatures and stamps in place", "File names and formats match the instructions", "Upload tested on the buyer’s portal"];
 
 const RACI = [
-  { task: "Technical proposal", r: "Alex Morgan", a: "Jordan Lee", c: "Energy Solutions", i: "Tender Committee" },
-  { task: "Pricing and budget", r: "Morgan Ellis", a: "Jordan Lee", c: "Procurement", i: "Tender Committee" },
-  { task: "Compliance and legal", r: "Alex Morgan", a: "Sam Rivera", c: "Governance & Admin", i: "Business Owner" },
-  { task: "Submission", r: "Alex Morgan", a: "Sam Rivera", c: "IT / Security", i: "All" },
+  { task: "Technical proposal", r: "Alex Morgan", a: "Jordan Lee", c: "Energy Solutions", i: "Functional Leads" },
+  { task: "Pricing and budget", r: "Morgan Ellis", a: "Jordan Lee", c: "Procurement", i: "Functional Leads" },
+  { task: "Compliance and legal", r: "Alex Morgan", a: "Sam Rivera", c: "Governance & Admin", i: "Framework Owner (ETP)" },
+  { task: "Submission", r: "Alex Morgan", a: "Sam Rivera", c: "ITM / FM-CP&T", i: "All" },
 ];
 
 type WS = {
@@ -47,7 +48,7 @@ type WS = {
 };
 
 const fresh = (): WS => ({
-  stage: 1, compliance: COMPLIANCE.map(() => false), completion: COMPLETION.map(() => false), deviations: [],
+  stage: 0, compliance: COMPLIANCE.map(() => false), completion: COMPLETION.map(() => false), deviations: [],
   budget: { estimate: 37, approved: 40 }, pulled: [], approval: "none",
 });
 const key = (id: string) => `tmp-workspace-${id}`;
@@ -78,7 +79,7 @@ export default function WorkspacesPage() {
     } catch {}
     // The sample tender already in Pursuit shows a submitted bid.
     setWs(o.status === "Pursuit"
-      ? { ...fresh(), stage: 5, compliance: COMPLIANCE.map(() => true), completion: COMPLETION.map(() => true), approval: "approved", approvedBy: "Sam Rivera", submitted: { at: "2026-12-05T16:00:00Z", receipt: "RCPT-WB-55821" } }
+      ? { ...fresh(), stage: 4, compliance: COMPLIANCE.map(() => true), completion: COMPLETION.map(() => true), approval: "approved", approvedBy: "Sam Rivera", submitted: { at: "2026-12-05T16:00:00Z", receipt: "RCPT-WB-55821" } }
       : fresh());
   }, [sel]);
 
@@ -113,7 +114,7 @@ export default function WorkspacesPage() {
       <PageHeader title="Bid workspaces" subtitle="Prepare and submit the bid for each approved tender." />
 
       {!ids.length ? (
-        <div className="card text-ink-soft">No approved tenders yet. The Tender Committee records a Go decision in the Committee queue.</div>
+        <div className="card text-ink-soft">No approved tenders yet. Functional Leads record a Bid decision (Gate 3) in the Committee queue.</div>
       ) : (
         <>
           <div className="card flex flex-wrap items-end gap-4">
@@ -132,7 +133,7 @@ export default function WorkspacesPage() {
                 entity="Bid workspace"
                 title={`${o.id} – ${o.title}`}
                 fields={[
-                  { label: "Current stage", value: ws.withdrawn ? "Withdrawn" : STAGES[ws.stage] },
+                  { label: "Current stage", value: ws.withdrawn ? "Withdrawn" : STAGES[ws.stage] ?? "Closed" },
                   { label: "Submission approval", value: ws.approval === "approved" ? "Approved" : ws.approval === "requested" ? "Requested" : "Not requested" },
                   { label: "Submitted", value: ws.submitted ? "Yes" : "No" },
                   { label: "Estimated value", value: formatMoney(o.estimatedValue, o.currency) },
@@ -140,18 +141,23 @@ export default function WorkspacesPage() {
               />
               {/* Stage tracker */}
               <section className="card" aria-labelledby="stage-h">
-                <h2 id="stage-h" className="text-base font-semibold">Bid stages</h2>
-                <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-                  {STAGES.map((s, i) => {
-                    const state = i < ws.stage ? "done" : i === ws.stage ? "current" : "todo";
+                <h2 id="stage-h" className="text-base font-semibold">Tender gates (EPC Readiness Framework)</h2>
+                <p className="text-xs text-ink-soft">Gates 1–3 were completed before this workspace opened. Gates 4–9 run here.</p>
+                <ol className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
+                  {GATES.map((g, i) => {
+                    const w = i - 3;
+                    const state = i < 3 || w < ws.stage ? "done" : w === ws.stage ? "current" : "todo";
                     return (
-                      <li key={s} className={`rounded-md border px-3 py-2 text-sm ${state === "done" ? "border-green-600 bg-green-50" : state === "current" ? "border-brand bg-brand-light font-semibold" : "border-line"}`}>
-                        <span className="block text-xs text-ink-soft">Step {i + 1}{state === "done" ? " · done" : state === "current" ? " · current" : ""}</span>{s}
+                      <li key={g.n} title={`${g.name} · Owner: ${g.owner} · Output: ${g.output}`} className={`rounded-md border px-2 py-2 text-xs ${state === "done" ? "border-green-600 bg-green-50" : state === "current" ? "border-brand bg-brand-light font-semibold" : "border-line"}`}>
+                        <span className="block text-[11px] text-ink-soft">Gate {g.n}{state === "done" ? " · done" : state === "current" ? " · current" : ""}</span>{g.short}
                       </li>
                     );
                   })}
                 </ol>
-                {canEdit && ws.stage < 4 && (
+                {ws.stage < WS_GATES.length && !ws.withdrawn && (
+                  <p className="mt-2 text-xs text-ink-soft"><b>{WS_GATES[ws.stage].name}</b> · owner: {WS_GATES[ws.stage].owner} · output: {WS_GATES[ws.stage].output} · decision: {WS_GATES[ws.stage].decision}</p>
+                )}
+                {canEdit && ws.stage < 3 && (
                   <button onClick={() => update({ ...ws, stage: ws.stage + 1 })} className="btn-secondary mt-3">Mark “{STAGES[ws.stage]}” done</button>
                 )}
               </section>
@@ -186,7 +192,7 @@ export default function WorkspacesPage() {
                     </div>
                   </div>
                   <p className={`mt-3 rounded-md px-3 py-2 text-sm ${overBudget ? "bg-red-50 text-red-900" : "bg-green-50 text-green-900"}`}>
-                    {overBudget ? `Over budget by USD ${(ws.budget.estimate - ws.budget.approved).toLocaleString("en-US")}. Needs Business Owner approval.` : "Within the approved bid budget."}
+                    {overBudget ? `Over budget by USD ${(ws.budget.estimate - ws.budget.approved).toLocaleString("en-US")}. Needs Framework Owner (ETP) approval.` : "Within the approved bid budget."}
                   </p>
                   <p className="mt-2 text-xs text-ink-soft">Financial template: pricing schedule from the Readiness Library (Procurement).</p>
                 </section>
@@ -274,23 +280,23 @@ export default function WorkspacesPage() {
                   ) : ws.approval === "approved" ? (
                     <p className="font-semibold text-green-800">Submission approved by {ws.approvedBy}. Ready to submit.</p>
                   ) : ws.approval === "requested" ? (
-                    <p className="font-semibold text-amber-900">Submission approval requested. Waiting for the Tender Committee or Business Owner.</p>
+                    <p className="font-semibold text-amber-900">Submission approval requested. Waiting for the Functional Leads or Framework Owner (ETP).</p>
                   ) : (
-                    <p className="text-sm">{allCompliance && allCompletion && !overBudget ? "All checks complete. Request submission approval." : "Complete the compliance and completion checklists (and stay within budget) to request approval."}</p>
+                    <p className="text-sm">{allCompliance && allCompletion && !overBudget ? "All checks complete. Request the Gate 6 ORCA review and management endorsement (BIR)." : "Complete the compliance and completion checklists (and stay within budget) to request approval."}</p>
                   )}
 
                   <div className="flex flex-wrap gap-2">
                     {canEdit && ws.approval === "none" && (
-                      <button disabled={!allCompliance || !allCompletion || overBudget} onClick={() => update({ ...ws, approval: "requested", stage: Math.max(ws.stage, 4) })} className="btn-primary disabled:opacity-50">Request submission approval</button>
+                      <button disabled={!allCompliance || !allCompletion || overBudget} onClick={() => update({ ...ws, approval: "requested", stage: Math.max(ws.stage, 3) })} className="btn-primary disabled:opacity-50">Request submission approval</button>
                     )}
                     {ws.approval === "requested" && canApprove && (
                       <button onClick={() => update({ ...ws, approval: "approved", approvedBy: role!.person })} className="btn-primary">Approve submission</button>
                     )}
                     {ws.approval === "requested" && role?.id === "analyst" && (
-                      <button onClick={() => update({ ...ws, approval: "approved", approvedBy: "Sam Rivera (Tender Committee)" })} className="btn-secondary">Demo: simulate committee approval</button>
+                      <button onClick={() => update({ ...ws, approval: "approved", approvedBy: "Sam Rivera (Functional Leads)" })} className="btn-secondary">Demo: simulate ORCA sign-off and management endorsement</button>
                     )}
                     {canEdit && ws.approval === "approved" && (
-                      <button onClick={() => update({ ...ws, submitted: { at: new Date().toISOString(), receipt: `RCPT-${o.sourceId}-${Math.floor(10000 + Math.random() * 89999)}` }, stage: 5 })} className="btn-primary">Submit bid</button>
+                      <button onClick={() => update({ ...ws, submitted: { at: new Date().toISOString(), receipt: `RCPT-${o.sourceId}-${Math.floor(10000 + Math.random() * 89999)}` }, stage: 4 })} className="btn-primary">Submit bid</button>
                     )}
                     {canEdit && !showWithdraw && <button onClick={() => setShowWithdraw(true)} className="btn-secondary">Withdraw</button>}
 
@@ -378,9 +384,9 @@ function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNI
             </fieldset>
             <label htmlFor="o-notes" className="text-sm font-semibold">Debrief notes</label>
             <textarea id="o-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Won on technical score; price ranked second" className="rounded-md border border-line px-3 py-2 text-sm" />
-            <div><button disabled={!result} onClick={() => update({ ...ws, outcome: { result: result as "Won", date: new Date().toISOString(), notes: notes.trim(), by: person }, stage: 6 })} className="btn-primary disabled:opacity-50">Record outcome</button></div>
+            <div><button disabled={!result} onClick={() => update({ ...ws, outcome: { result: result as "Won", date: new Date().toISOString(), notes: notes.trim(), by: person }, stage: 5 })} className="btn-primary disabled:opacity-50">Record outcome</button></div>
           </div>
-        ) : <p className="mt-2 text-sm text-ink-soft">Waiting for the Tender Analyst to record the outcome.</p>}
+        ) : <p className="mt-2 text-sm text-ink-soft">Waiting for the Bid Manager to record the outcome.</p>}
       </section>
 
       {ws.outcome && (
@@ -420,7 +426,7 @@ function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNI
             <div className="mt-3 flex flex-wrap gap-2">
               <button onClick={() => window.print()} className="btn-secondary">Export closing report (PDF)</button>
               {canEdit && !ws.closed && (ws.outcome.result !== "Won" || ws.handover) && (
-                <button onClick={() => update({ ...ws, closed: { at: new Date().toISOString() }, stage: 7 })} className="btn-primary">Close out and archive</button>
+                <button onClick={() => update({ ...ws, closed: { at: new Date().toISOString() }, stage: 6 })} className="btn-primary">Close out and archive</button>
               )}
             </div>
             {ws.closed && <p role="status" className="mt-2 text-sm font-semibold text-green-800">Closed out {formatDate(ws.closed.at)}. Archive retained.</p>}
@@ -446,7 +452,7 @@ function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNI
               <p role="status" className="text-sm font-semibold text-green-800">Handover file {ws.handover.file} exported by {ws.handover.by} · {formatDate(ws.handover.at)}. P3MO notified.</p>
             ) : canEdit ? (
               <button disabled={!checks.every(Boolean)} onClick={exportHandover} className="btn-primary disabled:opacity-50">Export handover file for SENSEI</button>
-            ) : <span className="text-sm text-ink-soft">The Tender Analyst completes the handover.</span>}
+            ) : <span className="text-sm text-ink-soft">The Bid Manager completes the handover.</span>}
           </div>
 
           {ws.handover && (

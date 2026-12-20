@@ -7,6 +7,7 @@ import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, SCORES, SOURCES, formatDate, formatMoney, sourceById, type TenderStatus } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
+import { statusLabel, statusGate } from "@/lib/gates";
 
 // Sample history for win rate and bid cost (prototype data only).
 const HISTORY = [
@@ -17,13 +18,12 @@ const HISTORY = [
 ];
 
 const STAGES: { label: string; statuses: TenderStatus[] }[] = [
-  { label: "Discovered", statuses: ["Discovered", "Extracted"] },
-  { label: "Screened", statuses: ["Screened"] },
-  { label: "Analyst review", statuses: ["Analyst Review"] },
-  { label: "Committee review", statuses: ["Committee Review"] },
-  { label: "Go / Pursuit", statuses: ["Go", "Pursuit"] },
-  { label: "Hold", statuses: ["Hold"] },
-  { label: "No-Go / Closed", statuses: ["No-Go", "Closed"] },
+  { label: "Gate 1 · Intake", statuses: ["Discovered", "Extracted"] },
+  { label: "Gate 2 · Qualification", statuses: ["Screened"] },
+  { label: "Gate 3 · Bid / No-Bid", statuses: ["Analyst Review", "Committee Review"] },
+  { label: "Qualify Further", statuses: ["Hold"] },
+  { label: "Gates 4–7 · Bid in progress", statuses: ["Go", "Pursuit"] },
+  { label: "No-Bid / Closed", statuses: ["No-Go", "Closed"] },
 ];
 
 /* ---------- Power BI-style report visuals ---------- */
@@ -243,7 +243,7 @@ export default function DashboardPage() {
                   return (
                     <tr key={o.id} className="!border-t-0 border-b border-white/5 hover:!bg-white/5">
                       <td className="py-2 pr-3"><Link href="/tenders" className="font-semibold text-white hover:underline">{o.title}</Link><span className="block text-white/50">{o.id}</span></td>
-                      <td className="py-2 pr-3 text-white/80">{o.status}</td>
+                      <td className="py-2 pr-3 text-white/80">{statusLabel(o.status)}</td>
                       <td className="py-2 pr-3 text-right">{formatMoney(o.estimatedValue, o.currency)}</td>
                       <td className="py-2 pr-3 text-white/80">{formatDate(o.closingDateTime)}</td>
                       <td className="py-2">
@@ -257,7 +257,7 @@ export default function DashboardPage() {
             </table>
           </div>
         </Tile>
-        <p className="mt-3 text-xs text-white/50">AI quality is measured against analyst corrections and reviewed weekly by Tender Operations and monthly by the Business Owner.</p>
+        <p className="mt-3 text-xs text-white/50">AI quality is measured against analyst corrections and reviewed weekly by Tender Operations and monthly by the Framework Owner (ETP).</p>
       </div>
     </div>
   );
