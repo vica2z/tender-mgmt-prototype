@@ -8,8 +8,17 @@ import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, SCORES, SOURCES, formatDate, formatMoney, sourceById, type TenderStatus } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
 import { statusLabel, statusGate } from "@/lib/gates";
+import NOTICES from "@/data/notices.json";
 
 // Sample history for win rate and bid cost (prototype data only).
+// EPC Readiness Framework v1.3 §12 annual indicators (sample, 2026). D and E match the quarterly history below.
+const FUNNEL = [
+  { k: "A", label: "Registered", value: 52 },
+  { k: "B", label: "Passed knock-out", value: 31 },
+  { k: "C", label: "Pre-qualified", value: 20 },
+  { k: "D", label: "Submitted", value: 14 },
+  { k: "E", label: "Won", value: 6 },
+];
 const HISTORY = [
   { quarter: "Q1 2026", bids: 3, won: 1, cost: 160 },
   { quarter: "Q2 2026", bids: 4, won: 2, cost: 200 },
@@ -197,9 +206,43 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Kpi label="Active tenders" value={String(active.length)} color={C.blue} />
           <Kpi label="Pipeline value" value={formatMoney(pipelineValue, "USD")} color={C.teal} />
-          <Kpi label="Win rate (2026)" value={`${winRate}%`} sub={`${won} won of ${bids} bids`} color={C.amber} />
+          <Kpi label="Win rate (E/D, 2026)" value={`${winRate}%`} sub={`${won} won of ${bids} submitted`} color={C.amber} />
           <Kpi label="Avg fit score" value={String(avgScore)} sub={`${scored.length} scored`} color={C.pink} />
           <Kpi label="Bid cost (2026)" value={formatMoney(HISTORY.reduce((a, h) => a + h.cost, 0), "USD")} color={C.purple} />
+        </div>
+
+        <div className="mt-3 grid gap-3 lg:grid-cols-3">
+          <Tile title="Framework KPIs – EPC Readiness Framework §12 (2026)" className="lg:col-span-2">
+            <HBars rows={FUNNEL.map((f) => ({ label: `${f.k} · ${f.label}`, value: f.value }))} />
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { l: "Win rate (E / D)", v: Math.round((FUNNEL[4].value / FUNNEL[3].value) * 100), c: C.amber },
+                { l: "Success rate (E / B)", v: Math.round((FUNNEL[4].value / FUNNEL[1].value) * 100), c: C.teal },
+                { l: "Early no-bid rate", v: Math.round(((FUNNEL[0].value - FUNNEL[2].value) / FUNNEL[0].value) * 100), c: C.pink },
+                { l: "Submission rate (D / C)", v: Math.round((FUNNEL[3].value / FUNNEL[2].value) * 100), c: C.blue },
+              ].map((r) => (
+                <div key={r.l} className="rounded-md bg-white/5 px-3 py-2"><div className="text-xs text-white/60">{r.l}</div><div className="text-xl font-semibold" style={{ color: r.c }}>{r.v}%</div></div>
+              ))}
+            </div>
+          </Tile>
+          <Tile title="Award notices and cancellations">
+            {(() => {
+              const aw = NOTICES.filter((n) => n.type === "Award"), cn = NOTICES.filter((n) => n.type === "Cancellation");
+              const ours = aw.filter((n) => n.linkedTender).length;
+              return (
+                <>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-md bg-white/5 px-3 py-2"><div className="text-xs text-white/60">Award notices</div><div className="text-xl font-semibold" style={{ color: C.teal }}>{aw.length}</div><div className="text-xs text-white/50">{ours} ours · {aw.length - ours} market</div></div>
+                    <div className="rounded-md bg-white/5 px-3 py-2"><div className="text-xs text-white/60">Cancellations</div><div className="text-xl font-semibold" style={{ color: C.grey }}>{cn.length}</div><div className="text-xs text-white/50">{cn.filter((n) => n.linkedTender).length} affected our tenders</div></div>
+                  </div>
+                  <ul className="mt-3 space-y-1 text-xs text-white/70">
+                    {aw.filter((n) => !n.linkedTender).map((n) => <li key={n.id}><b className="text-white">{n.awardedTo}</b> · {n.country} · USD {n.valueUsd}</li>)}
+                  </ul>
+                  <Link href="/discovery" className="mt-2 inline-block text-xs text-[#7FB2FF] underline">Open Discovery feed</Link>
+                </>
+              );
+            })()}
+          </Tile>
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-3">
