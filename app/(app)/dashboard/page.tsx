@@ -193,7 +193,7 @@ export default function DashboardPage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-white">
           <div>
             <div className="text-lg font-semibold">Tender Pipeline Report</div>
-            <div className="text-xs text-white/60">Sample data · refreshed from the tender register</div>
+            <div className="text-xs text-white/60">Sample data · refreshed from the tender register · all values in USD (FSMPC reporting currency; other currencies are converted)</div>
           </div>
           <label className="flex items-center gap-2 text-xs text-white/80">Source
             <select value={src} onChange={(e) => setSrc(e.target.value)} className="!border-[#1E3A66] !bg-[#12264A] px-2 text-xs !text-white">
