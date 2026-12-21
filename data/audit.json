@@ -52,7 +52,7 @@
     "at": "2026-12-09T15:00:00Z",
     "actor": "Sam Rivera",
     "action": "Decision",
-    "detail": "TND-2026-009 Go – condition: confirm local partner",
+    "detail": "TND-2026-009 Bid – condition: confirm local partner",
     "target": "TND-2026-009"
   },
   {
@@ -60,7 +60,7 @@
     "at": "2026-12-09T15:20:00Z",
     "actor": "Sam Rivera",
     "action": "Decision",
-    "detail": "TND-2026-010 No-Go – rationale: outside delivery capacity",
+    "detail": "TND-2026-010 No-Bid – rationale: outside delivery capacity",
     "target": "TND-2026-010"
   },
   {
@@ -68,7 +68,7 @@
     "at": "2026-12-09T15:40:00Z",
     "actor": "Riley Chen",
     "action": "Decision",
-    "detail": "TND-2026-011 Hold – owner Jordan Lee, review 2027-01-15",
+    "detail": "TND-2026-011 Qualify Further – owner Jordan Lee, review 2027-01-15",
     "target": "TND-2026-011"
   },
   {

@@ -47,7 +47,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
       default: ["Check the menu on the left: it shows only what your role may use.", "Type in the search box to find tenders or documents.", "Click a task in “My tasks” to open it."],
       analyst: ["Check “My tasks” for tenders waiting for your review.", "Click “Source catalogue” in the menu to start a scan.", "Use the search box to find any tender by title or buyer."],
       committee: ["Check “My tasks” for tenders waiting for a decision.", "Click “Committee queue” in the menu to open them."],
-      owner: ["Check the pipeline tiles for tenders at each stage.", "Click “Configuration” to review scoring rules.", "Click “Dashboard” for the full picture."],
+      owner: ["Check the pipeline tiles for tenders at each gate (Gate 1 to Gates 4–9).", "Click “Configuration” to review scoring rules.", "Click “Dashboard” for the full picture."],
       it: ["Check “My tasks” for access requests to action.", "Click “Access requests” to open them.", "Click “Audit trail” to review activity."],
       staff: ["Click “Library” to browse approved documents.", "Use the search box to find a document by name."],
     },
@@ -98,23 +98,23 @@ export const SCREENS: Record<string, ScreenHelp> = {
   },
   "/tenders": {
     title: "Tender register",
-    purpose: "Every tender and its status, from Discovered to Pursuit or Closed.",
+    purpose: "Every tender, its status and its gate (1–9), from Discovered to Pursuit or Closed.",
     buildStep: 9,
     proves: "One governed record per tender; every status change logs actor, time and reason.",
     steps: {
-      default: ["Check the status of each tender.", "Filter by status, owner or deadline.", "Click a tender to open its record and history."],
-      analyst: ["Find the tender you just submitted.", "Check its status is now “Committee Review”.", "Click it to see the history of every change."],
+      default: ["Check the status and Gate tag of each tender.", "Filter by status, owner or deadline.", "Click a tender to open its record and history."],
+      analyst: ["Find the tender you just submitted.", "Check its status is now “Committee Review” (Gate 3).", "Click it to see the history of every change."],
     },
   },
   "/committee": {
     title: "Committee queue",
-    purpose: "Tenders waiting for a human bid / no-bid decision.",
+    purpose: "Tenders waiting for the Gate 3 Bid / No-Bid decision by the Functional Leads.",
     buildStep: 11,
     proves: "The bid / no-bid decision is made by people; AI output is advisory only.",
     steps: {
       default: ["Click a tender in the queue.", "Check the draft report, score and evidence.", "Select Bid, Qualify Further or No-Bid.", "Add conditions and a reason.", "Click “Record decision”."],
       committee: [
-        "Click the tender the analyst submitted.",
+        "Click the tender the Bid Manager submitted.",
         "Check the draft report, score and evidence.",
         "Select “Bid”.",
         "Type a condition, e.g. “Confirm partner before bid”.",
@@ -124,17 +124,17 @@ export const SCREENS: Record<string, ScreenHelp> = {
   },
   "/workspaces": {
     title: "Bid workspaces",
-    purpose: "Prepare and submit the bid: tracker, RACI, budget, compliance and documents.",
+    purpose: "Run Gates 4–9 for an approved tender: Mobilization, Solution & Estimate, Commercial & Risk (ORCA), Submission, Win / Loss and Close Out.",
     buildStep: 12,
     proves: "A governed path from approval to submission, with human submission approval.",
     steps: {
       default: ["Open the workspace for an approved tender.", "Work through Gates 4–9: Mobilization to Close Out.", "Click “Request submission approval”."],
       analyst: [
-        "Open the workspace for the tender the committee approved.",
-        "Tick off the compliance checklist.",
-        "Check the budget and RACI.",
-        "Click “Request submission approval”.",
-        "Click “Submit bid”.",
+        "Open the workspace for the tender approved at Gate 3.",
+        "Check the 9-gate bar: Gates 1–3 are done, the current gate is blue.",
+        "Tick off the compliance checklist and check the budget and RACI.",
+        "Click “Request submission approval”, then “Demo: simulate ORCA sign-off and management endorsement”.",
+        "Click “Submit bid” (Gate 7), then record the outcome (Gate 8) and close out (Gate 9).",
       ],
     },
   },
@@ -210,7 +210,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     proves: "Immutable logs for retrieval, extraction, scoring, edits, approvals and access changes.",
     steps: {
       default: ["Check the latest activity.", "Filter by user, action or date."],
-      it: ["Filter by “Access”.", "Check the access you just granted is logged with the approval reference.", "Filter by “Decision” to see the Gate 3 Bid decision."],
+      it: ["Filter by “Access”.", "Check the access you just granted is logged with the approval reference.", "Filter by “Decision” to see Gate 3 decisions: Bid, Qualify Further or No-Bid."],
     },
   },
 };
@@ -254,7 +254,7 @@ SCREENS["/screening/report"] = {
   proves: "The report is labelled draft, editable with history, and sent to the committee by a person.",
   steps: {
     default: ["Read the summary, requirements, score and risks.", "Check the evidence links."],
-    analyst: ["Read each section of the draft.", "Click “Edit” to change the text; edits are logged.", "Click “Submit to committee”."],
+    analyst: ["Read each section of the draft.", "Click “Edit” to change the text; edits are logged.", "Click “Submit to committee” for the Gate 3 decision."],
     committee: ["Read the draft and its evidence.", "Open the Committee queue to record a decision."],
   },
 };
@@ -319,10 +319,10 @@ export const SECTIONS: Record<string, { hrefs: string[]; steps: string[] }> = {
     steps: [
       "Open “Tender register” and find a tender.",
       "Check its status and history.",
-      "Open “Committee queue” (Committee role) and record Bid, Qualify Further or No-Bid.",
-      "Open “Bid workspaces” and prepare the bid.",
-      "Request submission approval, then submit.",
-      "Record the outcome and hand over won tenders to SENSEI / P3MO.",
+      "Open “Committee queue” (Functional Leads role) for Gate 3 and record Bid, Qualify Further or No-Bid.",
+      "Open “Bid workspaces” and work through Gates 4–6.",
+      "Request submission approval (ORCA sign-off), then submit at Gate 7.",
+      "Record the outcome (Gate 8), close out (Gate 9) and hand over won tenders to SENSEI / P3MO.",
     ],
   },
   "Readiness Library": {
