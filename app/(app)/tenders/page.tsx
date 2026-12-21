@@ -6,8 +6,10 @@ import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { getDecisions, getSubmitted, liveStatus, type Decision } from "@/lib/demoState";
-import { AUDIT, OPPORTUNITIES, formatDate, formatMoney, scoreFor, sourceById, type Opportunity, type TenderStatus } from "@/lib/data";
+import { AUDIT, OPPORTUNITIES, formatDate, scoreFor, sourceById, type Opportunity, type TenderStatus } from "@/lib/data";
 import { statusLabel, statusGate } from "@/lib/gates";
+import { Money } from "@/components/Money";
+import { toUsd, useFx } from "@/lib/fx";
 
 const STATUS_STYLE: Record<TenderStatus, string> = {
   Discovered: "bg-canvas text-ink",
@@ -65,6 +67,7 @@ export default function TendersPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<string[]>([]);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  const fx = useFx();
 
   useEffect(() => { setSubmitted(getSubmitted()); setDecisions(getDecisions()); }, []);
 
@@ -173,7 +176,7 @@ export default function TendersPage() {
                     <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status]}`}>{statusLabel(o.status)}</span>{(decisions[o.id]?.gate ?? statusGate(o.status)) && <span className="ml-1.5 text-xs text-ink-soft">Gate {decisions[o.id]?.gate ?? statusGate(o.status)}</span>}</td>
                     <td className="px-4 py-3">{sc?.total ?? "—"}</td>
                     <td className="px-4 py-3">{formatDate(o.closingDateTime)}</td>
-                    <td className="px-4 py-3">{formatMoney(o.estimatedValue, o.currency)}</td>
+                    <td className="px-4 py-3" data-sort-value={o.estimatedValue == null ? -1 : (toUsd(o.estimatedValue, o.currency, fx) ?? -1)}><Money v={o.estimatedValue} cur={o.currency} /></td>
                     <td className="px-4 py-3">{o.owner ?? <span className="text-ink-soft">Unassigned</span>}</td>
                     <td className="px-4 py-3 text-right">
                       <button onClick={() => setOpen(isOpen ? null : o.id)} aria-expanded={isOpen} className="text-brand underline">{isOpen ? "Hide" : "Open"}</button>

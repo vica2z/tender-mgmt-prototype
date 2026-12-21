@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, SCORES, SOURCES, formatDate, formatMoney, sourceById, type TenderStatus } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
 import { statusLabel, statusGate } from "@/lib/gates";
+import { fxLabel, missingNote, sumUsd, useFx } from "@/lib/fx";
 import NOTICES from "@/data/notices.json";
 
 // Sample history for win rate and bid cost (prototype data only).
@@ -50,13 +52,13 @@ function Tile({ title, children, className = "" }: { title: string; children: Re
   );
 }
 
-function Kpi({ label, value, sub, color }: { label: string; value: string; sub?: string; color: string }) {
+function Kpi({ label, value, sub, color, warn }: { label: string; value: string; sub?: string; color: string; warn?: boolean }) {
   return (
     <div className="relative overflow-hidden rounded-lg border border-[#1E3A66] bg-[#12264A] px-4 py-3 text-white">
       <span className="absolute inset-y-0 left-0 w-1" style={{ background: color }} aria-hidden="true" />
       <div className="text-xs uppercase tracking-wide text-white/60">{label}</div>
       <div className="mt-1 text-2xl font-semibold" style={{ color }}>{value}</div>
-      {sub && <div className="text-xs text-white/60">{sub}</div>}
+      {sub && <div className={`text-xs ${warn ? "text-[#FFB86B]" : "text-white/60"}`}>{sub}</div>}
     </div>
   );
 }
@@ -156,6 +158,7 @@ export default function DashboardPage() {
   const [decisions, setDecisions] = useState<ReturnType<typeof getDecisions>>({});
   useEffect(() => { setSubmitted(getSubmitted()); setDecisions(getDecisions()); }, []);
   const [src, setSrc] = useState("");
+  const fx = useFx();
 
   const live = useMemo(() => OPPORTUNITIES.map((o) => ({ ...o, status: liveStatus(o.id, o.status, submitted, decisions) })), [submitted, decisions]);
 
@@ -171,7 +174,7 @@ export default function DashboardPage() {
   const inScope = src ? live.filter((o) => o.sourceId === src) : live;
   const sources = Array.from(new Set(OPPORTUNITIES.map((o) => o.sourceId))).map((id) => ({ id, label: sourceById(id)?.organisation.split(" (")[0] ?? id }));
   const active = inScope.filter((o) => !["No-Go", "Closed"].includes(o.status));
-  const pipelineValue = active.reduce((a, o) => a + (o.estimatedValue ?? 0), 0);
+  const pipe = sumUsd(active, fx); // each tender keeps its own currency; the total is converted to USD
   const bids = HISTORY.reduce((a, h) => a + h.bids, 0), won = HISTORY.reduce((a, h) => a + h.won, 0);
   const winRate = Math.round((won / bids) * 100);
   const scored = SCORES.filter((s) => s.total != null);
@@ -193,7 +196,7 @@ export default function DashboardPage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-white">
           <div>
             <div className="text-lg font-semibold">Tender Pipeline Report</div>
-            <div className="text-xs text-white/60">Sample data · refreshed from the tender register · all values in USD (FSMPC reporting currency; other currencies are converted)</div>
+            <div className="text-xs text-white/60">Sample data · refreshed from the tender register · totals in USD (FSMPC reporting currency), converted from each tender’s own currency with {fxLabel(fx)}</div>
           </div>
           <label className="flex items-center gap-2 text-xs text-white/80">Source
             <select value={src} onChange={(e) => setSrc(e.target.value)} className="!border-[#1E3A66] !bg-[#12264A] px-2 text-xs !text-white">
@@ -205,7 +208,7 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Kpi label="Active tenders" value={String(active.length)} color={C.blue} />
-          <Kpi label="Pipeline value" value={formatMoney(pipelineValue, "USD")} color={C.teal} />
+          <Kpi label="Pipeline value" value={formatMoney(pipe.total, "USD")} sub={pipe.missing.length ? missingNote(pipe.missing) : `Converted with FSMPC rates ${fx.version}`} warn={pipe.missing.length > 0} color={C.teal} />
           <Kpi label="Win rate (E/D, 2026)" value={`${winRate}%`} sub={`${won} won of ${bids} submitted`} color={C.amber} />
           <Kpi label="Avg fit score" value={String(avgScore)} sub={`${scored.length} scored`} color={C.pink} />
           <Kpi label="Bid cost (2026)" value={formatMoney(HISTORY.reduce((a, h) => a + h.cost, 0), "USD")} color={C.purple} />
@@ -236,7 +239,7 @@ export default function DashboardPage() {
                     <div className="rounded-md bg-white/5 px-3 py-2"><div className="text-xs text-white/60">Cancellations</div><div className="text-xl font-semibold" style={{ color: C.grey }}>{cn.length}</div><div className="text-xs text-white/50">{cn.filter((n) => n.linkedTender).length} affected our tenders</div></div>
                   </div>
                   <ul className="mt-3 space-y-1 text-xs text-white/70">
-                    {aw.filter((n) => !n.linkedTender).map((n) => <li key={n.id}><b className="text-white">{n.awardedTo}</b> · {n.country} · USD {n.valueUsd}</li>)}
+                    {aw.filter((n) => !n.linkedTender).map((n) => <li key={n.id}><b className="text-white">{n.awardedTo}</b> · {n.country} · <Money v={n.value} cur={n.currency} inline subClass="text-white/50" warnClass="text-[#FFB86B]" /></li>)}
                   </ul>
                   <Link href="/discovery" className="mt-2 inline-block text-xs text-[#7FB2FF] underline">Open Discovery feed</Link>
                 </>
@@ -287,7 +290,7 @@ export default function DashboardPage() {
                     <tr key={o.id} className="!border-t-0 border-b border-white/5 hover:!bg-white/5">
                       <td className="py-2 pr-3"><Link href="/tenders" className="font-semibold text-white hover:underline">{o.title}</Link><span className="block text-white/50">{o.id}</span></td>
                       <td className="py-2 pr-3 text-white/80">{statusLabel(o.status)}</td>
-                      <td className="py-2 pr-3 text-right">{formatMoney(o.estimatedValue, o.currency)}</td>
+                      <td className="py-2 pr-3 text-right"><Money v={o.estimatedValue} cur={o.currency} subClass="text-white/50" warnClass="text-[#FFB86B]" /></td>
                       <td className="py-2 pr-3 text-white/80">{formatDate(o.closingDateTime)}</td>
                       <td className="py-2">
                         <div className="flex items-center gap-2"><span className="h-2 w-20 rounded-sm bg-white/10"><span className="block h-2 rounded-sm" style={{ width: `${Math.min(100, (days / 120) * 100)}%`, background: col }} /></span><b style={{ color: col }}>{days}</b></div>

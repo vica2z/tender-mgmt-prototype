@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { AUDIT, OPPORTUNITIES, formatDate, formatMoney, scoreFor } from "@/lib/data";
+import { AUDIT, OPPORTUNITIES, formatDate, scoreFor } from "@/lib/data";
 import { getDecisions, getSubmitted, liveStatus, saveDecision, type Decision } from "@/lib/demoState";
 import { statusLabel, statusGate } from "@/lib/gates";
 
@@ -116,7 +117,7 @@ export default function CommitteePage() {
               <div className="mt-3 grid gap-3 text-sm sm:grid-cols-4">
                 <div><div className="text-xs text-ink-soft">Fit score</div><b>{sc?.total ?? "—"}</b> / 100</div>
                 <div><div className="text-xs text-ink-soft">Routing</div>{sc?.routing ?? "—"}</div>
-                <div><div className="text-xs text-ink-soft">Value</div>{formatMoney(o.estimatedValue, o.currency)}</div>
+                <div><div className="text-xs text-ink-soft">Value</div><Money v={o.estimatedValue} cur={o.currency} /></div>
                 <div><div className="text-xs text-ink-soft">Closes</div>{formatDate(o.closingDateTime)}</div>
               </div>
               {sc && sc.criteria.length > 0 && (

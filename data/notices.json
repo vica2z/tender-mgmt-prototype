@@ -8,7 +8,8 @@
     "country": "FSM",
     "date": "2026-12-08",
     "awardedTo": "Pacific Solar Contractors Ltd",
-    "valueUsd": 82,
+    "value": 82,
+    "currency": "USD",
     "linkedTender": null,
     "note": "FSMPC did not bid. Winner and price recorded for market insight."
   },
@@ -21,7 +22,8 @@
     "country": "FSM",
     "date": "2026-12-18",
     "awardedTo": "Vital Group (FSMPC)",
-    "valueUsd": 85,
+    "value": 85,
+    "currency": "USD",
     "linkedTender": "TND-2026-001",
     "note": "Matched to our submitted tender TND-2026-001. The Bid Manager confirms the result at Gate 8 (Win / Loss)."
   },
@@ -34,7 +36,8 @@
     "country": "Palau",
     "date": "2026-11-28",
     "awardedTo": "Island Lighting Co.",
-    "valueUsd": 24,
+    "value": 24,
+    "currency": "USD",
     "linkedTender": null,
     "note": "FSMPC did not bid. Winner and price recorded for market insight."
   },
@@ -47,7 +50,8 @@
     "country": "Kiribati",
     "date": "2026-11-20",
     "awardedTo": "Oceania Energy Advisory",
-    "valueUsd": 35,
+    "value": 53,
+    "currency": "AUD",
     "linkedTender": null,
     "note": "FSMPC did not bid. Winner and price recorded for market insight."
   },
@@ -60,7 +64,8 @@
     "country": "Regional",
     "date": "2026-12-04",
     "awardedTo": null,
-    "valueUsd": null,
+    "value": null,
+    "currency": null,
     "linkedTender": "TND-2026-008",
     "note": "Buyer cancelled the tender. Our record TND-2026-008 was closed automatically and kept as history."
   },
@@ -73,7 +78,8 @@
     "country": "FSM",
     "date": "2026-11-30",
     "awardedTo": null,
-    "valueUsd": null,
+    "value": null,
+    "currency": null,
     "linkedTender": null,
     "note": "Buyer cancelled before closing. Re-tender expected; the bot watches for a new notice."
   }

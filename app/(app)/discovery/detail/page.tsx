@@ -7,7 +7,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { FormHeader, FormTabs, Tab } from "@/components/ModelForm";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { NOTICE_TYPE, OPPORTUNITIES, formatDate, opportunityById, sourceById, type Opportunity } from "@/lib/data";
+import { NOTICE_TYPE, OPPORTUNITIES, formatDate, formatMoney, opportunityById, sourceById, type Opportunity } from "@/lib/data";
+import { fxLabel, normCur, rateText, toUsd, usdText, useFx } from "@/lib/fx";
 
 // n = field number in the Tender Data Fields specification; req = required before screening (FSMPC, Dec 2026);
 // src = read directly from the portal notice (no AI) or extracted by AI from the tender documents.
@@ -55,6 +56,31 @@ function fieldsOf(o: Opportunity): Field[] {
 }
 
 type Change = { field: string; from: string; to: string; reason: string; at: string };
+
+/** USD equivalent of fields 15 and 16, for reports only. The fields themselves stay as written in the tender. */
+function UsdNote({ value, currency }: { value: string | number | null; currency: string | null }) {
+  const fx = useFx();
+  const n = value == null ? NaN : Number(String(value).replace(/[^0-9.]/g, ""));
+  let warn = false;
+  let body: React.ReactNode;
+  if (value == null || !String(value).trim() || Number.isNaN(n)) body = "No value is stated, so there is nothing to convert.";
+  else if (!currency || !currency.trim()) { warn = true; body = "The currency (field 16) is not stated. Add it to see the USD equivalent."; }
+  else if (normCur(currency) === "USD") body = "The tender is in USD, so no conversion is needed.";
+  else {
+    const usd = toUsd(n, currency, fx);
+    if (usd == null) {
+      warn = true;
+      body = <>There is no FSMPC rate for <b>{normCur(currency)}</b> yet, so this tender has no USD equivalent and is left out of USD totals. The Framework Owner (ETP) adds the currency in Configuration, under “Exchange-rate table”.</>;
+    } else body = <><b>≈ {usdText(usd)}</b> for {formatMoney(n, normCur(currency))}, using {fxLabel(fx)}: {rateText(fx, currency)}.</>;
+  }
+  return (
+    <div className={`border-t border-line px-5 py-3 text-sm ${warn ? "bg-amber-50" : "bg-canvas/60"}`}>
+      <div className="text-xs font-semibold text-ink-soft">USD equivalent for reports · calculated, not a tender field</div>
+      <p className="mt-1">{body}</p>
+      <p className="mt-1 text-xs text-ink-soft">Fields 15 and 16 keep the value and currency exactly as written in the tender. Reports and the Dashboard convert to USD with the FSMPC-approved exchange-rate table.</p>
+    </div>
+  );
+}
 
 function Detail() {
   const params = useSearchParams();
@@ -193,6 +219,12 @@ function Detail() {
               </tbody>
             </table>
           </div>
+          {g === "Commercial" && (
+            <UsdNote
+              value={"estimatedValue" in edits ? edits.estimatedValue : o.estimatedValue}
+              currency={"currency" in edits ? edits.currency : o.estimatedValue == null ? null : o.currency}
+            />
+          )}
         </section>
         </Tab>
       ))}

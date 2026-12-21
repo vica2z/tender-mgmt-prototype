@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRole } from "@/components/RoleProvider";
 import { OPPORTUNITIES, formatMoney } from "@/lib/data";
+import { sumUsd, useFx } from "@/lib/fx";
 import type { RoleId } from "@/lib/roles";
 import { PageHeader } from "@/components/PageHeader";
 import { LIBRARY } from "@/lib/data";
@@ -146,6 +147,7 @@ function SystemFlow({ name, onClose }: { name: string; onClose: () => void }) {
 const ROLE_LABEL: Record<RoleId, string> = { owner: "Framework Owner (ETP)", analyst: "Bid Manager", committee: "Functional Leads", it: "ITM / FM-CP&T", staff: "Bid Sponsor" };
 
 function SystemPreview({ name }: { name: string }) {
+  const fx = useFx();
   const frame = (title: string, children: React.ReactNode, note: string) => (
     <div className="flex flex-col gap-2">
       <div className="overflow-hidden rounded-lg border border-line">
@@ -158,14 +160,14 @@ function SystemPreview({ name }: { name: string }) {
 
   if (name === "Power BI") {
     const active = OPPORTUNITIES.filter((o) => !["No-Go", "Closed"].includes(o.status));
-    const value = active.reduce((a, o) => a + (o.estimatedValue ?? 0), 0);
+    const value = sumUsd(active, fx).total; // converted to USD with the FSMPC rate table
     const by = ["Discovered", "Screened", "Analyst Review", "Committee Review", "Go", "Pursuit"].map((s) => ({ s, n: OPPORTUNITIES.filter((o) => o.status === s).length }));
     const max = Math.max(1, ...by.map((b) => b.n));
     return frame("Tender pipeline report", (
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="rounded border border-line p-2"><div className="text-lg font-semibold">{active.length}</div><div className="text-xs text-ink-soft">Active tenders</div></div>
-          <div className="rounded border border-line p-2"><div className="text-lg font-semibold">{formatMoney(value, "USD")}</div><div className="text-xs text-ink-soft">Pipeline value</div></div>
+          <div className="rounded border border-line p-2"><div className="text-lg font-semibold">{formatMoney(value, "USD")}</div><div className="text-xs text-ink-soft">Pipeline value (USD)</div></div>
           <div className="rounded border border-line p-2"><div className="text-lg font-semibold">43%</div><div className="text-xs text-ink-soft">Win rate (sample)</div></div>
         </div>
         <div className="flex flex-col gap-1">

@@ -12,7 +12,8 @@ export function GridEnhancer() {
     const main = document.querySelector("main");
     if (!main) return;
 
-    const text = (row: Element, i: number) => (row.children[i]?.textContent ?? "").trim();
+    // A cell can give its own sort value (e.g. a USD equivalent) in data-sort-value.
+    const text = (row: Element, i: number) => { const c = row.children[i]; return (c?.getAttribute("data-sort-value") ?? c?.textContent ?? "").trim(); };
     const val = (s: string) => {
       const n = Number(s.replace(/[^0-9.\-]/g, ""));
       const d = Date.parse(s);

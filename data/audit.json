@@ -1,5 +1,13 @@
 [
   {
+    "id": "AUD-0020",
+    "at": "2026-12-21T10:00:00Z",
+    "actor": "Jordan Lee",
+    "action": "Configuration",
+    "detail": "Exchange rates v1 approved – USD reporting table added (USD, EUR, AUD, NZD, CNY) from the FSMPC exchange reference",
+    "target": "Configuration"
+  },
+  {
     "id": "AUD-0019",
     "at": "2026-12-21T09:00:00Z",
     "actor": "Jordan Lee",

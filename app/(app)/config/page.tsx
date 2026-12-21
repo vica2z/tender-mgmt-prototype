@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { THRESHOLDS, WEIGHTS, formatDate } from "@/lib/data";
+import { OPPORTUNITIES, THRESHOLDS, WEIGHTS, formatDate } from "@/lib/data";
+import { CURRENCY_NAMES, FX_SEED, fmtRate, getFxVersions, normCur, saveFxVersions, type FxRate, type FxVersion } from "@/lib/fx";
 
 type Config = {
   weights: Record<keyof typeof WEIGHTS, number>;
@@ -184,6 +185,179 @@ export default function ConfigPage() {
           </table>
         </div>
       </section>
+
+      <ExchangeRates canEdit={canEdit} person={role?.person ?? ""} />
     </div>
+  );
+}
+
+/* ---------- Exchange-rate table: FSMPC-approved rates for USD reporting, versioned separately from the rules ---------- */
+function ExchangeRates({ canEdit, person }: { canEdit: boolean; person: string }) {
+  const [versions, setVersions] = useState<FxVersion[]>(FX_SEED);
+  const [draft, setDraft] = useState<FxRate[]>(FX_SEED[0].rates);
+  const [txt, setTxt] = useState<Record<string, string>>({});
+  const [add, setAdd] = useState({ code: "", name: "", rate: "" });
+  const [note, setNote] = useState("");
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => { const v = getFxVersions(); setVersions(v); setDraft(v[0].rates); }, []);
+
+  const live = versions[0];
+  const next = `v${(parseInt(live.version.slice(1), 10) || versions.length) + 1}`;
+  const rows = canEdit ? draft : live.rates;
+  const changed = JSON.stringify(draft) !== JSON.stringify(live.rates);
+  const badRate = draft.some((r) => !(r.perUsd > 0));
+  const valued = OPPORTUNITIES.filter((o) => o.estimatedValue != null);
+  const idsIn = (c: string) => valued.filter((o) => normCur(o.currency) === c).map((o) => o.id);
+  const missing = Array.from(new Set(valued.map((o) => normCur(o.currency)))).filter((c) => !live.rates.some((r) => r.code === c));
+  const liveRate = (c: string) => live.rates.find((r) => r.code === c)?.perUsd;
+
+  const code = add.code.trim().toUpperCase();
+  const addRate = Number(add.rate);
+  const addErr = code && !/^[A-Z]{3}$/.test(code) ? "Use the 3-letter currency code, e.g. PGK."
+    : code && draft.some((r) => r.code === code) ? `${code} is already in the table.`
+    : add.rate.trim() && !(addRate > 0) ? "The rate must be a number above 0." : "";
+  const addOk = /^[A-Z]{3}$/.test(code) && !draft.some((r) => r.code === code) && add.name.trim() !== "" && addRate > 0;
+
+  const setRate = (c: string, v: string) => { setTxt({ ...txt, [c]: v }); setDraft(draft.map((r) => (r.code === c ? { ...r, perUsd: Number(v) } : r))); };
+  const addRow = () => { if (!addOk) return; setDraft([...draft, { code, name: add.name.trim(), perUsd: addRate }]); setAdd({ code: "", name: "", rate: "" }); setMsg(""); };
+  const persist = (v: FxVersion[]) => { setVersions(v); saveFxVersions(v); };
+  const approve = () => {
+    if (!changed || badRate || !note.trim()) return;
+    persist([{ version: next, by: person, at: new Date().toISOString(), note: note.trim(), rates: draft }, ...versions]);
+    setNote(""); setTxt({}); setMsg(`Exchange rates ${next} approved. USD equivalents and totals across the system now use these rates.`);
+  };
+  const rollback = (v: FxVersion) => {
+    persist([{ version: next, by: person, at: new Date().toISOString(), note: `Rollback to rates ${v.version}`, rates: v.rates }, ...versions]);
+    setDraft(v.rates); setTxt({}); setMsg(`Rolled back to the rates of ${v.version}, published as ${next}.`);
+  };
+
+  return (
+    <section id="fx" className="card scroll-mt-4 p-0" aria-labelledby="fx-h">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
+        <h2 id="fx-h" className="text-base font-semibold">Exchange-rate table (USD reporting)</h2>
+        <span className="text-xs text-ink-soft">Live: <b className="text-ink">rates {live.version}</b> · approved by {live.by} on {formatDate(live.at)}</span>
+      </div>
+      <div className="flex flex-col gap-3 px-5 py-4">
+        <p className="text-sm text-ink-soft">Tender values stay in the tender’s own currency, exactly as written (fields 15 and 16). Reports and the Dashboard show a USD equivalent using this FSMPC-approved table, kept separate from the AI extraction. Rates are units of each currency per 1 USD.</p>
+        {msg && <div role="status" className="rounded-md border border-green-600/40 bg-green-50 px-3 py-2 text-sm font-semibold text-green-900">{msg}</div>}
+        {missing.length > 0 && (
+          <div role="alert" className="flex flex-col gap-1 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            {missing.map((c) => {
+              const ids = idsIn(c);
+              return (
+                <div key={c} className="flex flex-wrap items-center gap-x-3">
+                  <span><b>No rate for {c}.</b> {ids.join(", ")} {ids.length > 1 ? "are" : "is"} in {c}, so {ids.length > 1 ? "they have" : "it has"} no USD equivalent and {ids.length > 1 ? "are" : "is"} left out of USD totals.</span>
+                  {canEdit && (draft.some((r) => r.code === c)
+                    ? <span className="font-semibold">{c} is in your draft: approve the change to apply it.</span>
+                    : <button onClick={() => { setAdd({ code: c, name: CURRENCY_NAMES[c] ?? "", rate: "" }); setMsg(""); }} className="text-sm text-brand underline">Add {c}</button>)}
+                </div>
+              );
+            })}
+          </div>
+        )}
+        <div className="overflow-x-auto">
+          <table data-nosort className="w-full min-w-[640px] text-left text-sm">
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th scope="col" className="px-3 py-2" style={{ width: "12%" }}>Code</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "30%" }}>Currency</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "24%" }}>Units per 1 USD</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "16%" }}>USD per 1 unit</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "18%" }}>Tenders with a value in it</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {rows.map((r) => {
+                const was = liveRate(r.code);
+                const ids = idsIn(r.code);
+                return (
+                  <tr key={r.code} className="align-middle">
+                    <th scope="row" className="px-3 py-2 text-left font-semibold">
+                      {r.code}
+                      {was === undefined && <span className="ml-2 rounded-full bg-brand-light px-2 py-0.5 text-xs font-semibold text-brand">New</span>}
+                    </th>
+                    <td className="px-3 py-2">{r.name}</td>
+                    <td className="px-3 py-2">
+                      {r.code === "USD" ? "1 (base)"
+                        : canEdit ? (
+                          <span className="flex items-center gap-2">
+                            <input aria-label={`Units of ${r.code} per 1 USD`} inputMode="decimal" value={txt[r.code] ?? String(r.perUsd)} onChange={(e) => setRate(r.code, e.target.value)}
+                              className={`w-28 rounded-md border px-2 py-1 text-sm ${r.perUsd > 0 ? "border-line" : "border-red-600"}`} />
+                            {was !== undefined && was !== r.perUsd && <span className="text-xs text-ink-soft">was {fmtRate(was)}</span>}
+                          </span>
+                        ) : fmtRate(r.perUsd)}
+                    </td>
+                    <td className="px-3 py-2">{r.code === "USD" ? "1" : r.perUsd > 0 ? fmtRate(1 / r.perUsd) : "—"}</td>
+                    <td className="px-3 py-2">{ids.length ? <span title={ids.join(", ")}>{ids.length}</span> : <span className="text-ink-soft">—</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {canEdit && badRate && <p role="alert" className="text-sm text-red-700">Each rate must be a number above 0.</p>}
+
+        {canEdit ? (
+          <>
+            <div className="rounded-md border border-line p-3">
+              <div className="text-sm font-semibold">Add a currency</div>
+              <div className="mt-2 flex flex-wrap items-end gap-3">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="fx-code" className="text-xs font-semibold">Code</label>
+                  <input id="fx-code" value={add.code} maxLength={3} onChange={(e) => { const c = e.target.value.toUpperCase(); setAdd({ ...add, code: c, name: add.name || CURRENCY_NAMES[c] || "" }); }} placeholder="PGK" className="w-24 rounded-md border border-line px-2 py-1.5 text-sm uppercase" />
+                </div>
+                <div className="flex min-w-[200px] flex-1 flex-col gap-1">
+                  <label htmlFor="fx-name" className="text-xs font-semibold">Currency name</label>
+                  <input id="fx-name" value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} placeholder="Papua New Guinean kina" className="rounded-md border border-line px-2 py-1.5 text-sm" />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="fx-rate" className="text-xs font-semibold">Units per 1 USD</label>
+                  <input id="fx-rate" inputMode="decimal" value={add.rate} onChange={(e) => setAdd({ ...add, rate: e.target.value })} placeholder="e.g. 4.00" className="w-32 rounded-md border border-line px-2 py-1.5 text-sm" />
+                </div>
+                <button onClick={addRow} disabled={!addOk} className="btn-secondary disabled:opacity-50">Add to the table</button>
+              </div>
+              {addErr && <p role="alert" className="mt-2 text-sm text-red-700">{addErr}</p>}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="fx-note" className="text-sm font-semibold">Reason for change (required)</label>
+              <input id="fx-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. January rates from the FSMPC exchange reference" className="rounded-md border border-line px-3 py-2 text-sm" />
+              <div className="flex flex-wrap gap-2">
+                <button onClick={approve} disabled={!changed || badRate || !note.trim()} className="btn-primary disabled:opacity-50">Approve as rates {next}</button>
+                <button onClick={() => { setDraft(live.rates); setTxt({}); }} disabled={!changed} className="btn-secondary disabled:opacity-50">Discard changes</button>
+                <span className="self-center text-xs text-ink-soft">{!changed ? "No changes yet." : badRate ? "Fix the rates first." : !note.trim() ? "Add a reason to approve." : "Ready to approve."}</span>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="text-xs text-ink-soft">Read-only for your role. The Framework Owner (ETP) approves new rates.</p>
+        )}
+      </div>
+
+      <h3 className="border-t border-line px-5 py-3 text-sm font-semibold">Rate history</h3>
+      <div className="overflow-x-auto">
+        <table data-nosort className="w-full min-w-[760px] text-left text-sm">
+          <thead className="text-xs text-ink-soft">
+            <tr>
+              <th scope="col" className="px-5 py-2" style={{ width: "12%" }}>Version</th>
+              <th scope="col" className="px-5 py-2" style={{ width: "40%" }}>Rates (units per 1 USD)</th>
+              <th scope="col" className="px-5 py-2" style={{ width: "32%" }}>Approved by / reason</th>
+              <th scope="col" className="px-5 py-2" style={{ width: "16%" }}><span className="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {versions.map((v, i) => (
+              <tr key={v.version + v.at} className="align-top">
+                <th scope="row" className="px-5 py-3 text-left font-semibold">{v.version}{i === 0 && <span className="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-900">Live</span>}</th>
+                <td className="px-5 py-3 text-xs">{v.rates.filter((r) => r.code !== "USD").map((r) => `${r.code} ${fmtRate(r.perUsd)}`).join(" · ")}</td>
+                <td className="px-5 py-3 text-xs">{v.by} · {formatDate(v.at)}<div className="text-ink-soft">{v.note}</div></td>
+                <td className="px-5 py-3 text-right">{canEdit && i > 0 && <button onClick={() => rollback(v)} className="text-sm text-brand underline">Roll back to this</button>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

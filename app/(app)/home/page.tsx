@@ -7,11 +7,12 @@ import { PageHeader } from "@/components/PageHeader";
 import { canSee, type RoleId } from "@/lib/roles";
 import { AUDIT, LIBRARY, OPPORTUNITIES, SOURCES, canSeeDoc, formatDate, type TenderStatus } from "@/lib/data";
 import { statusLabel, statusGate } from "@/lib/gates";
+import { normCur, rateOf, useFx, type FxVersion } from "@/lib/fx";
 
 /* ---------- Tasks per role ---------- */
 type Task = { label: string; detail: string; href: string };
 
-function tasksFor(role: RoleId): Task[] {
+function tasksFor(role: RoleId, fx: FxVersion): Task[] {
   const by = (s: TenderStatus) => OPPORTUNITIES.filter((o) => o.status === s);
   switch (role) {
     case "analyst":
@@ -26,12 +27,20 @@ function tasksFor(role: RoleId): Task[] {
         ...by("Committee Review").map((o) => ({ label: `Decide bid / no-bid: ${o.title}`, detail: `${o.id} · closes ${formatDate(o.closingDateTime)}`, href: "/committee" })),
         ...by("Hold").map((o) => ({ label: `Qualify Further due for review: ${o.title}`, detail: `${o.id}`, href: "/committee" })),
       ];
-    case "owner":
+    case "owner": {
+      // A tender value in a currency with no approved rate has no USD equivalent until the rate is added.
+      const valued = OPPORTUNITIES.filter((o) => o.estimatedValue != null);
+      const noRate = Array.from(new Set(valued.map((o) => normCur(o.currency)))).filter((c) => !rateOf(fx, c));
       return [
+        ...noRate.map((c) => {
+          const ids = valued.filter((o) => normCur(o.currency) === c).map((o) => o.id);
+          return { label: `Add an exchange rate for ${c}`, detail: `${ids.join(", ")} ${ids.length > 1 ? "have" : "has"} no USD value until a rate is approved`, href: "/config#fx" };
+        }),
         { label: "Review scoring weights and thresholds", detail: "Rules v1.1 · approved 21 Dec 2026", href: "/config" },
         ...SOURCES.filter((s) => s.priority === "Hold").map((s) => ({ label: `Confirm source on hold: ${s.id}`, detail: s.organisation, href: "/sources" })),
         { label: "Check pipeline and win rate", detail: "Monthly business review", href: "/dashboard" },
       ];
+    }
     case "it":
       return [
         ...SOURCES.filter((s) => s.health === "Degraded" || s.health === "Suspended").map((s) => ({ label: `Connector ${s.health.toLowerCase()}: ${s.id}`, detail: s.organisation, href: "/sources" })),
@@ -70,6 +79,7 @@ const PIPELINE: { label: string; statuses: TenderStatus[] }[] = [
 export default function HomePage() {
   const { role } = useRole();
   const [q, setQ] = useState("");
+  const fx = useFx();
 
   const results = useMemo(() => {
     if (!role || q.trim().length < 2) return null;
@@ -85,7 +95,7 @@ export default function HomePage() {
   }, [q, role]);
 
   if (!role) return null;
-  const tasks = tasksFor(role.id);
+  const tasks = tasksFor(role.id, fx);
   const quick = QUICK.filter((l) => canSee(role.id, l.href));
   const recent = LIBRARY.documents.filter((d) => canSeeDoc(role.id, d) && d.status === "Approved").slice(-5).reverse();
   const showPipeline = canSee(role.id, "/tenders");

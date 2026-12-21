@@ -34,6 +34,8 @@ function sessionEvents(): Entry[] {
 
   type Ver = { version: string; by: string; at: string; note: string };
   for (const v of read<Ver[]>("tmp-config-versions") ?? []) if (!["v1.1", "v1.0", "v0.9"].includes(v.version)) add(v.at, v.by, "Configuration", `Rules ${v.version} approved – ${v.note}`, "Configuration");
+  type FxVer = { version: string; by: string; at: string; note: string; rates: { code: string; perUsd: number }[] };
+  for (const v of read<FxVer[]>("tmp-fx-versions") ?? []) if (v.version !== "v1") add(v.at, v.by, "Configuration", `Exchange rates ${v.version} approved – ${v.note} (${v.rates.filter((r) => r.code !== "USD").map((r) => `${r.code} ${r.perUsd}`).join(", ")} per USD)`, "Configuration");
 
   for (let i = 0; i < sessionStorage.length; i++) {
     const k = sessionStorage.key(i)!;

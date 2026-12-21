@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { OPPORTUNITIES, fieldLabel, formatDate, formatMoney, scoreFor, sourceById } from "@/lib/data";
+import { OPPORTUNITIES, fieldLabel, formatDate, scoreFor, sourceById } from "@/lib/data";
 
 const SUBMIT_KEY = "tmp-submitted-to-committee";
 const QUEUE = OPPORTUNITIES.filter((o) => ["Screened", "Analyst Review"].includes(o.status));
@@ -90,7 +91,7 @@ function Review() {
             <div className="mt-3 grid gap-3 text-sm sm:grid-cols-4">
               <div><div className="text-xs text-ink-soft">Buyer</div>{o.buyer}</div>
               <div><div className="text-xs text-ink-soft">Closes</div>{formatDate(o.closingDateTime)}</div>
-              <div><div className="text-xs text-ink-soft">Value</div>{formatMoney(o.estimatedValue, o.currency)}</div>
+              <div><div className="text-xs text-ink-soft">Value</div><Money v={o.estimatedValue} cur={o.currency} /></div>
               <div><div className="text-xs text-ink-soft">Score / routing</div>{sc?.total ?? "—"} · {sc?.routing ?? "Not scored"}</div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">

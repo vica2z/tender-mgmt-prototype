@@ -8,13 +8,23 @@ import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { SCORES, THRESHOLDS, formatDate, formatMoney, opportunityById, sourceById, fieldLabel } from "@/lib/data";
 import { eligibilityChecks, getEligibility, type EligConfirmed } from "@/lib/eligibility";
+import { fxLabel, normCur, toUsd, usdText, useFx, type FxVersion } from "@/lib/fx";
 
 type Section = { key: string; title: string; text: string };
 type Edit = { section: string; by: string; at: string };
 
 const SUBMIT_KEY = "tmp-submitted-to-committee";
 
-function buildSections(id: string, eligDone?: EligConfirmed): { sections: Section[]; total: number | null; routing: string } {
+/** The value as written in the tender, plus the USD equivalent for reports. */
+function valueText(v: number | null, cur: string, fx: FxVersion): string {
+  if (v == null || normCur(cur) === "USD") return formatMoney(v, cur);
+  const usd = toUsd(v, cur, fx);
+  return usd == null
+    ? `${formatMoney(v, cur)} (no FSMPC rate for ${normCur(cur)}, so no USD equivalent yet)`
+    : `${formatMoney(v, cur)} (about ${usdText(usd)} at ${fxLabel(fx)})`;
+}
+
+function buildSections(id: string, fx: FxVersion, eligDone?: EligConfirmed): { sections: Section[]; total: number | null; routing: string } {
   const o = opportunityById(id)!;
   const sc = SCORES.find((s) => s.opportunityId === id);
   const src = sourceById(o.sourceId);
@@ -41,7 +51,7 @@ function buildSections(id: string, eligDone?: EligConfirmed): { sections: Sectio
     routing,
     sections: [
       { key: "summary", title: "1. Executive summary", text: `${o.buyer} is seeking: ${o.title}, in ${o.country} (${o.sector}, ${o.type}). The tender closes on ${formatDate(o.closingDateTime)} (${o.timezone}). Fit score ${total ?? "not available"} / 100, routed to ${routing}.` },
-      { key: "buyer", title: "2. Buyer and scope", text: `Buyer: ${o.buyer}, ${o.country}. Procurement method: ${o.procurementMethod}. Estimated value: ${formatMoney(o.estimatedValue, o.currency)}. Scope: ${o.summary}` },
+      { key: "buyer", title: "2. Buyer and scope", text: `Buyer: ${o.buyer}, ${o.country}. Procurement method: ${o.procurementMethod}. Estimated value: ${valueText(o.estimatedValue, o.currency, fx)}. Scope: ${o.summary}` },
       { key: "deadlines", title: "3. Key deadlines", text: `Published ${formatDate(o.publishedDate)}. Clarification deadline: ${formatDate(o.clarificationDeadline)}. Closing: ${formatDate(o.closingDateTime)} (${o.timezone}).` },
       { key: "requirements", title: "4. Eligibility and mandatory requirements", text: checks.map((c, i) => `${i + 1}. ${c.requirement} – ${c.result}${c.result !== c.ai ? ` (changed from ${c.ai} by the Bid Manager)` : ""}. Evidence: ${c.evidence}.`).join("\n") + `\n${eligNote}` },
       { key: "score", title: "5. Fit score", text: sc?.criteria.length ? sc.criteria.map((c) => `${c.criterion}: ${c.score} / ${c.weight}`).join("\n") + `\nTotal: ${total} / 100 (${sc.ruleSetVersion})` : "Not scored: a mandatory gate failed." },
@@ -61,7 +71,8 @@ function Report() {
   const o = opportunityById(id);
   const [eligDone, setEligDone] = useState<EligConfirmed | undefined>(undefined);
   useEffect(() => { setEligDone(getEligibility()[id]); }, [id]);
-  const built = useMemo(() => (o ? buildSections(o.id, eligDone) : null), [o, eligDone]);
+  const fx = useFx();
+  const built = useMemo(() => (o ? buildSections(o.id, fx, eligDone) : null), [o, fx, eligDone]);
 
   const [text, setText] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);

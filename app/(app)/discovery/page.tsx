@@ -5,9 +5,10 @@ import NOTICES from "@/data/notices.json";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { OPPORTUNITIES, formatDate, formatMoney, sourceById, type Opportunity } from "@/lib/data";
+import { OPPORTUNITIES, formatDate, sourceById, type Opportunity } from "@/lib/data";
 
 type Change = Opportunity["changeStatus"];
 const CHANGE_STYLE: Record<Change, string> = {
@@ -115,7 +116,7 @@ export default function DiscoveryPage() {
                 </span>
                 <span className="shrink-0 text-sm sm:text-right">
                   <span className="block">Closes <b>{formatDate(o.closingDateTime)}</b></span>
-                  <span className="block text-ink-soft">{formatMoney(o.estimatedValue, o.currency)}</span>
+                  <span className="block text-ink-soft"><Money v={o.estimatedValue} cur={o.currency} inline /></span>
                   <span className="block text-xs text-ink-soft">Source: {src?.organisation ?? o.sourceId}</span>
                 </span>
               </button>
@@ -190,7 +191,7 @@ export default function DiscoveryPage() {
                   </th>
                   <td className="whitespace-nowrap px-3 py-2">{new Date(n.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
                   <td className="px-3 py-2">{n.awardedTo ?? "—"}</td>
-                  <td className="whitespace-nowrap px-3 py-2">{n.valueUsd != null ? `USD ${n.valueUsd}` : "—"}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{n.value != null ? <Money v={n.value} cur={n.currency} /> : "—"}</td>
                   <td className="whitespace-nowrap px-3 py-2">{n.linkedTender ? <Link href="/tenders" className="text-brand underline">{n.linkedTender}</Link> : "Not bid"}</td>
                 </tr>
               ))}

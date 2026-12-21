@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { FormHeader, FormTabs, Tab } from "@/components/ModelForm";
+import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { LIBRARY, OPPORTUNITIES, canSeeDoc, formatDate, formatMoney } from "@/lib/data";
+import { LIBRARY, OPPORTUNITIES, canSeeDoc, formatDate } from "@/lib/data";
+import { fxLabel, normCur, toUsd, usdText, useFx } from "@/lib/fx";
 import { getDecisions, getSubmitted, liveStatus } from "@/lib/demoState";
 
 import { GATES, WS_GATES } from "@/lib/gates";
@@ -143,7 +145,7 @@ export default function WorkspacesPage() {
                 {ids.map((i) => { const t = OPPORTUNITIES.find((x) => x.id === i)!; return <option key={i} value={i}>{t.id} – {t.title}</option>; })}
               </select>
             </div>
-            {o && <div className="text-sm"><div className="text-xs text-ink-soft">Closes</div><b>{formatDate(o.closingDateTime)}</b> · {formatMoney(o.estimatedValue, o.currency)}</div>}
+            {o && <div className="text-sm"><div className="text-xs text-ink-soft">Closes</div><b>{formatDate(o.closingDateTime)}</b> · <Money v={o.estimatedValue} cur={o.currency} inline /></div>}
           </div>
 
           {o && (
@@ -155,7 +157,7 @@ export default function WorkspacesPage() {
                   { label: "Current stage", value: ws.withdrawn ? "Withdrawn" : STAGES[ws.stage] ?? "Closed" },
                   { label: "Submission approval", value: ws.approval === "approved" ? "Approved" : ws.approval === "requested" ? "Requested" : "Not requested" },
                   { label: "Submitted", value: ws.submitted ? "Yes" : "No" },
-                  { label: "Estimated value", value: formatMoney(o.estimatedValue, o.currency) },
+                  { label: "Estimated value", value: <Money v={o.estimatedValue} cur={o.currency} inline /> },
                 ]}
               />
               {/* Stage tracker */}
@@ -410,6 +412,7 @@ const SENSEI_UPDATE = [
 ];
 
 function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNITIES)[number]; ws: WS; update: (w: WS) => void; canEdit: boolean; person: string }) {
+  const fx = useFx();
   const [result, setResult] = useState<"" | "Won" | "Lost" | "Cancelled">("");
   const [notes, setNotes] = useState("");
   const [lesson, setLesson] = useState("");
@@ -420,6 +423,9 @@ function OutcomePanel({ o, ws, update, canEdit, person }: { o: (typeof OPPORTUNI
       ["Field", "Value"],
       ["Tender ID", o.id], ["Title", o.title], ["Client", o.buyer], ["Country", o.country],
       ["Contract value", o.estimatedValue == null ? "Not stated" : `${o.currency} ${o.estimatedValue}`],
+      ["Contract value (USD, for reports)", o.estimatedValue == null ? "Not stated"
+        : normCur(o.currency) === "USD" ? `USD ${o.estimatedValue}`
+        : (() => { const u = toUsd(o.estimatedValue, o.currency, fx); return u == null ? `No FSMPC rate for ${normCur(o.currency)}` : `${usdText(u)} (${fxLabel(fx)})`; })()],
       ["Award date", ws.outcome?.date ?? ""], ["Receipt", ws.submitted?.receipt ?? ""],
       ["Deviations", String(ws.deviations.length)], ["Handed over by", person],
     ];
