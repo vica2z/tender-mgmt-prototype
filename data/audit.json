@@ -1,5 +1,13 @@
 [
   {
+    "id": "AUD-0019",
+    "at": "2026-12-21T09:00:00Z",
+    "actor": "Jordan Lee",
+    "action": "Configuration",
+    "detail": "Rules v1.1 approved – scan frequency changed to daily overnight (02:00), as agreed with FSMPC",
+    "target": "Configuration"
+  },
+  {
     "id": "AUD-0001",
     "at": "2026-12-10T08:00:00Z",
     "actor": "System",

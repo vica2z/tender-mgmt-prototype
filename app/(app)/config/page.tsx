@@ -21,15 +21,16 @@ const LABEL: Record<keyof typeof WEIGHTS, string> = {
 const BASE: Config = {
   weights: { ...WEIGHTS },
   thresholds: { ...THRESHOLDS },
-  scan: { High: "Every 4 hours", Standard: "Daily", Low: "Weekly" },
+  scan: { High: "Nightly 02:00", Standard: "Nightly 02:00", Low: "Weekly" },
   notify: { analystQueue: true, committeeQueue: true, failuresBeforeEscalation: 3, deadlineReminderDays: 7 },
 };
 const SEED: Version[] = [
-  { version: "v1.0", config: BASE, by: "Jordan Lee", at: "2026-11-30T12:00:00Z", note: "Initial approved rules" },
+  { version: "v1.1", config: BASE, by: "Jordan Lee", at: "2026-12-21T09:00:00Z", note: "Daily overnight scan agreed with FSMPC (less traffic, runs when the office is empty)" },
+  { version: "v1.0", config: { ...BASE, scan: { High: "Every 4 hours", Standard: "Daily", Low: "Weekly" } }, by: "Jordan Lee", at: "2026-11-30T12:00:00Z", note: "Initial approved rules" },
   { version: "v0.9", config: { ...BASE, weights: { strategic: 30, technical: 25, commercial: 20, delivery: 15, partner: 5, schedule: 5 } }, by: "Jordan Lee", at: "2026-11-15T09:00:00Z", note: "Pilot weights" },
 ];
 const KEY = "tmp-config-versions";
-const FREQ = ["Every hour", "Every 4 hours", "Every 12 hours", "Daily", "Weekly"];
+const FREQ = ["Nightly 02:00", "Twice a day", "Every 4 hours", "Daily", "Weekly"];
 
 export default function ConfigPage() {
   const { role } = useRole();

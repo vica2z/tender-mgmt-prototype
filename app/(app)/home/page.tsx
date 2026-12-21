@@ -28,7 +28,7 @@ function tasksFor(role: RoleId): Task[] {
       ];
     case "owner":
       return [
-        { label: "Review scoring weights and thresholds", detail: "Rules v1.0 · approved 30 Nov 2026", href: "/config" },
+        { label: "Review scoring weights and thresholds", detail: "Rules v1.1 · approved 21 Dec 2026", href: "/config" },
         ...SOURCES.filter((s) => s.priority === "Hold").map((s) => ({ label: `Confirm source on hold: ${s.id}`, detail: s.organisation, href: "/sources" })),
         { label: "Check pipeline and win rate", detail: "Monthly business review", href: "/dashboard" },
       ];

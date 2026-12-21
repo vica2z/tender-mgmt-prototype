@@ -59,7 +59,7 @@ export const SCREENS: Record<string, ScreenHelp> = {
     proves: "Only approved sources are scanned; each has an owner, priority, scan frequency and health status.",
     steps: {
       default: ["Check the list of 25 portals and their groups.", "Check the priority and scan frequency of each.", "Check the health status: Active, Degraded, Suspended or Retired."],
-      owner: ["Check each portal’s priority (High, Standard or Hold).", "Check that unconfirmed portals (SEIAPI, DECEM) show “Hold”.", "Check the scan frequency: High every 4 hours, Standard daily, Low weekly."],
+      owner: ["Check each portal’s priority (High, Standard or Hold).", "Check that unconfirmed portals (SEIAPI, DECEM) show “Hold”.", "Check the scan frequency: daily overnight at 02:00, as agreed with FSMPC."],
       analyst: ["Check the four MVP portals: World Bank, ADB, SPC and UN.", "Click “Run scan now”.", "Click “Discovery feed” in the menu to see what the scan found."],
       it: ["Check the health status of each connector.", "Check that failing connectors show “Degraded” or “Suspended”."],
     },

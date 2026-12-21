@@ -96,7 +96,7 @@ export default function SourcesPage() {
       <section className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="scan-h">
         <div>
           <h2 id="scan-h" className="text-base font-semibold">Run a scan</h2>
-          <p className="text-sm text-ink-soft">Scans the active MVP sources now: World Bank, ADB, UN and SPC. Scheduled scans run by priority: High every 4 hours, Standard daily, Low weekly.</p>
+          <p className="text-sm text-ink-soft">Scans the active MVP sources now: World Bank, ADB, UN and SPC. Scheduled scans run daily overnight at 02:00 (FSMPC time), when the office is empty. Scans run in Azure, not on the office network.</p>
         </div>
         {canScan ? (
           <button onClick={runScan} disabled={scanning} className="btn-primary whitespace-nowrap disabled:opacity-60">

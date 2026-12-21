@@ -27,7 +27,7 @@ function sessionEvents(): Entry[] {
   }
 
   type Ver = { version: string; by: string; at: string; note: string };
-  for (const v of read<Ver[]>("tmp-config-versions") ?? []) if (!["v1.0", "v0.9"].includes(v.version)) add(v.at, v.by, "Configuration", `Rules ${v.version} approved – ${v.note}`, "Configuration");
+  for (const v of read<Ver[]>("tmp-config-versions") ?? []) if (!["v1.1", "v1.0", "v0.9"].includes(v.version)) add(v.at, v.by, "Configuration", `Rules ${v.version} approved – ${v.note}`, "Configuration");
 
   for (let i = 0; i < sessionStorage.length; i++) {
     const k = sessionStorage.key(i)!;
