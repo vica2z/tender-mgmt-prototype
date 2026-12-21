@@ -1,6 +1,7 @@
 "use client";
 
 import NOTICES from "@/data/notices.json";
+import SKIPPED from "@/data/skipped.json";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -9,6 +10,7 @@ import { Money } from "@/components/Money";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, formatDate, sourceById, type Opportunity } from "@/lib/data";
+import { scopeLabel, scopeOf, useScope } from "@/lib/scope";
 
 type Change = Opportunity["changeStatus"];
 const CHANGE_STYLE: Record<Change, string> = {
@@ -28,6 +30,7 @@ export default function DiscoveryPage() {
   const [reviewOnly, setReviewOnly] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [lastScan, setLastScan] = useState<{ at: string; found: number; newItems: number } | null>(null);
+  const scope = useScope();
 
   useEffect(() => {
     try { const s = sessionStorage.getItem("tmp-last-scan"); if (s) setLastScan(JSON.parse(s)); } catch {}
@@ -54,7 +57,7 @@ export default function DiscoveryPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Discovery feed" subtitle="Tenders found by the latest scans. Every item keeps its source link and retrieval time." />
+      <PageHeader title="Discovery feed" subtitle={`Tenders found by the latest scans in the country scope (${scopeLabel(scope)}, plus regional notices that cover FSM). Every item keeps its source link and retrieval time.`} />
 
       {lastScan && (
         <div role="status" className="card border border-green-600/40 bg-green-50 text-sm">
@@ -195,6 +198,47 @@ export default function DiscoveryPage() {
                   <td className="whitespace-nowrap px-3 py-2">{n.linkedTender ? <Link href="/tenders" className="text-brand underline">{n.linkedTender}</Link> : "Not bid"}</td>
                 </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="card" aria-labelledby="skp-h">
+        <h2 id="skp-h" className="text-lg font-semibold">Skipped by the country scope</h2>
+        <p className="mt-1 text-sm text-ink-soft">The last scan also found these notices. They are outside the country scope (now: {scopeLabel(scope)}, plus regional notices that cover FSM), so they were not registered or sent for AI extraction. Other Micronesian countries are switched on later in Configuration.</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[820px] text-left text-sm" data-nosort>
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th scope="col" className="px-3 py-2" style={{ width: "40%" }}>Notice</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "16%" }}>Country</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "12%" }}>Found</th>
+                <th scope="col" className="px-3 py-2">Result</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {SKIPPED.map((n) => {
+                const st = scopeOf(n.country, scope);
+                return (
+                  <tr key={n.id} className="align-top">
+                    <th scope="row" className="px-3 py-2 text-left font-normal">
+                      <div className="font-semibold">{n.title}</div>
+                      <div className="text-xs text-ink-soft">{sourceById(n.sourceId)?.organisation ?? n.sourceId} · {n.ref}</div>
+                    </th>
+                    <td className="px-3 py-2">{n.country}</td>
+                    <td className="whitespace-nowrap px-3 py-2">{formatDate(n.date)}</td>
+                    <td className="px-3 py-2">
+                      {st === "now" ? (
+                        <><span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-900">In scope now</span><span className="mt-1 block text-xs text-ink-soft">{n.country} was switched on in Configuration. The notice is picked up at the next nightly scan (02:00).</span></>
+                      ) : st === "later" ? (
+                        <><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">Micronesia – switch on later</span><span className="mt-1 block text-xs text-ink-soft">Not registered. {n.country} is not switched on yet.</span></>
+                      ) : (
+                        <><span className="rounded-full bg-gray-200 px-2 py-0.5 text-xs font-semibold text-gray-800">Outside the Micronesian region</span><span className="mt-1 block text-xs text-ink-soft">Not registered.</span></>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

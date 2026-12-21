@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SKP-001",
+    "sourceId": "WB",
+    "ref": "WB-P181204-RFB-02",
+    "title": "Grid substation upgrade – Viti Levu",
+    "country": "Fiji",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "SKP-002",
+    "sourceId": "ADB",
+    "ref": "ADB-56021-TON-03",
+    "title": "Rooftop solar for public buildings",
+    "country": "Tonga",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "SKP-003",
+    "sourceId": "UN",
+    "ref": "UNDP-PNG-26-210",
+    "title": "Mini-hydro feasibility study",
+    "country": "Papua New Guinea",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "SKP-004",
+    "sourceId": "UN",
+    "ref": "UNOPS-SLB-26-044",
+    "title": "Solar power for rural health centres",
+    "country": "Solomon Islands",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "SKP-005",
+    "sourceId": "SPC",
+    "ref": "RFQ26-0455",
+    "title": "Solar street lighting – Koror",
+    "country": "Palau",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "SKP-006",
+    "sourceId": "WB",
+    "ref": "WB-P179911-RFB-07",
+    "title": "Diesel-to-solar conversion – outer atolls",
+    "country": "Marshall Islands",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "SKP-007",
+    "sourceId": "ADB",
+    "ref": "ADB-55120-KIR-02",
+    "title": "Desalination plant power supply – South Tarawa",
+    "country": "Kiribati",
+    "date": "2026-12-20"
+  }
+]

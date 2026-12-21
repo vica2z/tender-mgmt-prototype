@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { OPPORTUNITIES, THRESHOLDS, WEIGHTS, formatDate } from "@/lib/data";
+import { DEFAULT_SCOPE, FSM_STATES, LATER, NOT_SCANNED_LABELS, scopeLabel, type CountryScope } from "@/lib/scope";
 import { CURRENCY_NAMES, FX_SEED, fmtRate, getFxVersions, normCur, saveFxVersions, type FxRate, type FxVersion } from "@/lib/fx";
 
 type Config = {
@@ -12,6 +13,8 @@ type Config = {
   thresholds: { priority: number; standard: number };
   scan: { High: string; Standard: string; Low: string };
   notify: { analystQueue: boolean; committeeQueue: boolean; failuresBeforeEscalation: number; deadlineReminderDays: number };
+  /** Micronesian countries switched on for the scan (FSM is always on). */
+  countries: CountryScope;
 };
 type Version = { version: string; config: Config; by: string; at: string; note: string };
 
@@ -24,7 +27,10 @@ const BASE: Config = {
   thresholds: { ...THRESHOLDS },
   scan: { High: "Nightly 02:00", Standard: "Nightly 02:00", Low: "Weekly" },
   notify: { analystQueue: true, committeeQueue: true, failuresBeforeEscalation: 3, deadlineReminderDays: 7 },
+  countries: { ...DEFAULT_SCOPE },
 };
+/** Versions saved before the country scope existed get the default scope. */
+const norm = (c: Config): Config => ({ ...BASE, ...c, countries: { ...DEFAULT_SCOPE, ...(c.countries ?? {}) } });
 const SEED: Version[] = [
   { version: "v1.1", config: BASE, by: "Jordan Lee", at: "2026-12-21T09:00:00Z", note: "Daily overnight scan agreed with FSMPC (less traffic, runs when the office is empty)" },
   { version: "v1.0", config: { ...BASE, scan: { High: "Every 4 hours", Standard: "Daily", Low: "Weekly" } }, by: "Jordan Lee", at: "2026-11-30T12:00:00Z", note: "Initial approved rules" },
@@ -41,7 +47,7 @@ export default function ConfigPage() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    try { const s = sessionStorage.getItem(KEY); if (s) { const v = JSON.parse(s) as Version[]; setVersions(v); setDraft(v[0].config); } } catch {}
+    try { const s = sessionStorage.getItem(KEY); if (s) { const v = (JSON.parse(s) as Version[]).map((x) => ({ ...x, config: norm(x.config) })); setVersions(v); setDraft(v[0].config); } } catch {}
   }, []);
 
   if (role && !canSee(role.id, "/config")) {
@@ -151,6 +157,51 @@ export default function ConfigPage() {
         </div>
       </section>
 
+      <section className="card" aria-labelledby="c-h">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="c-h" className="text-base font-semibold">Country scope</h2>
+          <span className="text-xs text-ink-soft">FSMPC decision: Micronesian region only, FSM first</span>
+        </div>
+        <div className="mt-3 grid gap-5 lg:grid-cols-3">
+          <div>
+            <h3 className="text-sm font-semibold">Scanned now</h3>
+            <ul className="mt-2 space-y-2 text-sm">
+              <li className="flex items-start gap-3">
+                <input type="checkbox" checked disabled aria-label="FSM, always scanned" className="mt-0.5 h-4 w-4" />
+                <span><b>FSM</b> – {FSM_STATES.join(", ")}<span className="block text-xs text-ink-soft">Always on (MVP)</span></span>
+              </li>
+              <li className="flex items-start gap-3">
+                <input type="checkbox" checked disabled aria-label="Regional notices that cover FSM, always scanned" className="mt-0.5 h-4 w-4" />
+                <span>Regional notices that cover FSM<span className="block text-xs text-ink-soft">For example “Micronesia” or “North Pacific”</span></span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold">Other Micronesian countries – switch on later</h3>
+            <ul className="mt-2 space-y-2 text-sm">
+              {LATER.map((c) => (
+                <li key={c.key}>
+                  <label className="flex items-center gap-3">
+                    <input type="checkbox" className="h-4 w-4" disabled={!canEdit} checked={!!draft.countries[c.key]}
+                      onChange={(e) => setDraft({ ...draft, countries: { ...draft.countries, [c.key]: e.target.checked } })} />
+                    {c.name}
+                    {draft.countries[c.key] !== !!live.config.countries[c.key] && <span className="rounded-full bg-brand-light px-2 py-0.5 text-xs font-semibold text-brand">Changed</span>}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold">Not scanned – awaiting FSMPC’s decision</h3>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {NOT_SCANNED_LABELS.map((t) => <li key={t} className="rounded-full bg-gray-200 px-2 py-0.5 text-xs text-gray-800 line-through">{t}</li>)}
+            </ul>
+            <p className="mt-2 text-xs text-ink-soft">These wider terms are in FSMPC’s keyword table. They stay off unless FSMPC decides to keep them.</p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-ink-soft">The scan skips notices outside the scope and lists them in the Discovery feed. A country switched on here is picked up at the next nightly scan.</p>
+      </section>
+
       {canEdit && (
         <section className="card flex flex-col gap-3" aria-labelledby="ap-h">
           <h2 id="ap-h" className="text-base font-semibold">Approve and publish</h2>
@@ -167,9 +218,9 @@ export default function ConfigPage() {
       <section className="card p-0" aria-labelledby="vh-h">
         <h2 id="vh-h" className="border-b border-line px-5 py-3 text-base font-semibold">Version history</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left text-sm">
+          <table className="w-full min-w-[880px] text-left text-sm">
             <thead className="text-xs text-ink-soft">
-              <tr><th scope="col" className="px-5 py-2" style={{ width: "10%" }}>Version</th><th scope="col" className="px-5 py-2" style={{ width: "34%" }}>Weights</th><th scope="col" className="px-5 py-2" style={{ width: "14%" }}>Thresholds</th><th scope="col" className="px-5 py-2" style={{ width: "26%" }}>Approved by / reason</th><th scope="col" className="px-5 py-2" style={{ width: "16%" }}><span className="sr-only">Actions</span></th></tr>
+              <tr><th scope="col" className="px-5 py-2" style={{ width: "9%" }}>Version</th><th scope="col" className="px-5 py-2" style={{ width: "30%" }}>Weights</th><th scope="col" className="px-5 py-2" style={{ width: "11%" }}>Thresholds</th><th scope="col" className="px-5 py-2" style={{ width: "12%" }}>Countries</th><th scope="col" className="px-5 py-2" style={{ width: "24%" }}>Approved by / reason</th><th scope="col" className="px-5 py-2" style={{ width: "14%" }}><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {versions.map((v, i) => (
@@ -177,6 +228,7 @@ export default function ConfigPage() {
                   <th scope="row" className="px-5 py-3 text-left font-semibold">{v.version}{i === 0 && <span className="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-900">Live</span>}</th>
                   <td className="px-5 py-3 text-xs">{(Object.keys(LABEL) as (keyof typeof WEIGHTS)[]).map((k) => `${LABEL[k].split(" ")[0]} ${v.config.weights[k]}`).join(" · ")}</td>
                   <td className="px-5 py-3 text-xs">{v.config.thresholds.priority} / {v.config.thresholds.standard}</td>
+                  <td className="px-5 py-3 text-xs">{scopeLabel(v.config.countries ?? DEFAULT_SCOPE)}</td>
                   <td className="px-5 py-3 text-xs">{v.by} · {formatDate(v.at)}<div className="text-ink-soft">{v.note}</div></td>
                   <td className="px-5 py-3 text-right">{canEdit && i > 0 && <button onClick={() => rollback(v)} className="text-sm text-brand underline">Roll back to this</button>}</td>
                 </tr>
@@ -214,7 +266,7 @@ function ExchangeRates({ canEdit, person }: { canEdit: boolean; person: string }
 
   const code = add.code.trim().toUpperCase();
   const addRate = Number(add.rate);
-  const addErr = code && !/^[A-Z]{3}$/.test(code) ? "Use the 3-letter currency code, e.g. PGK."
+  const addErr = code && !/^[A-Z]{3}$/.test(code) ? "Use the 3-letter currency code, e.g. FJD."
     : code && draft.some((r) => r.code === code) ? `${code} is already in the table.`
     : add.rate.trim() && !(addRate > 0) ? "The rate must be a number above 0." : "";
   const addOk = /^[A-Z]{3}$/.test(code) && !draft.some((r) => r.code === code) && add.name.trim() !== "" && addRate > 0;
@@ -305,15 +357,15 @@ function ExchangeRates({ canEdit, person }: { canEdit: boolean; person: string }
               <div className="mt-2 flex flex-wrap items-end gap-3">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="fx-code" className="text-xs font-semibold">Code</label>
-                  <input id="fx-code" value={add.code} maxLength={3} onChange={(e) => { const c = e.target.value.toUpperCase(); setAdd({ ...add, code: c, name: add.name || CURRENCY_NAMES[c] || "" }); }} placeholder="PGK" className="w-24 rounded-md border border-line px-2 py-1.5 text-sm uppercase" />
+                  <input id="fx-code" value={add.code} maxLength={3} onChange={(e) => { const c = e.target.value.toUpperCase(); setAdd({ ...add, code: c, name: add.name || CURRENCY_NAMES[c] || "" }); }} placeholder="FJD" className="w-24 rounded-md border border-line px-2 py-1.5 text-sm uppercase" />
                 </div>
                 <div className="flex min-w-[200px] flex-1 flex-col gap-1">
                   <label htmlFor="fx-name" className="text-xs font-semibold">Currency name</label>
-                  <input id="fx-name" value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} placeholder="Papua New Guinean kina" className="rounded-md border border-line px-2 py-1.5 text-sm" />
+                  <input id="fx-name" value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} placeholder="Fiji dollar" className="rounded-md border border-line px-2 py-1.5 text-sm" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="fx-rate" className="text-xs font-semibold">Units per 1 USD</label>
-                  <input id="fx-rate" inputMode="decimal" value={add.rate} onChange={(e) => setAdd({ ...add, rate: e.target.value })} placeholder="e.g. 4.00" className="w-32 rounded-md border border-line px-2 py-1.5 text-sm" />
+                  <input id="fx-rate" inputMode="decimal" value={add.rate} onChange={(e) => setAdd({ ...add, rate: e.target.value })} placeholder="e.g. 2.25" className="w-32 rounded-md border border-line px-2 py-1.5 text-sm" />
                 </div>
                 <button onClick={addRow} disabled={!addOk} className="btn-secondary disabled:opacity-50">Add to the table</button>
               </div>

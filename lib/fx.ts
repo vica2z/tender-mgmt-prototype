@@ -92,7 +92,7 @@ export function sumUsd(items: { id: string; estimatedValue: number | null; curre
   return { total: Math.round(total), missing };
 }
 
-/** "1 tender (TND-2026-016, PGK)" style note for totals that leave values out. */
+/** "1 tender not in the total: no FSMPC rate for FJD" style note for totals that leave values out. */
 export function missingNote(missing: { id: string; currency: string }[]): string {
   if (!missing.length) return "";
   const curs = Array.from(new Set(missing.map((m) => m.currency))).join(", ");
