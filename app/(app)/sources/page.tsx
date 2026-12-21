@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
+import { SCAN_PROFILE, PROFILE_KEYWORDS } from "@/lib/scanProfile";
 import { SOURCES, type Health, type Priority, type Source } from "@/lib/data";
 
 const HEALTH_STYLE: Record<Health, string> = {
@@ -163,6 +164,7 @@ export default function SourcesPage() {
                   </div>
                   <div className="mt-0.5 text-xs text-ink-soft">{s.id} · {s.reference}</div>
                   <div className="mt-0.5 text-xs text-ink-soft">{s.accessNote}</div>
+                  {s.mvp && <div className="mt-0.5 text-xs text-ink-soft">Scan profile: FSMPC – {SCAN_PROFILE.length} sector groups, {PROFILE_KEYWORDS} keywords</div>}
                   <div className="mt-0.5 text-xs text-ink-soft">{s.status} · Terms reviewed: {s.termsReviewed ? "Yes" : "No"} · Owner: {s.owner}</div>
                 </th>
                 <td className="px-4 py-3">{s.group}</td>
@@ -179,6 +181,35 @@ export default function SourcesPage() {
           </tbody>
         </table>
       </div>
+
+      <section className="card" aria-labelledby="profile-h">
+        <h2 id="profile-h" className="text-lg font-semibold">Scan profile – sectors, countries and keywords</h2>
+        <p className="mt-1 text-sm text-ink-soft">Every MVP portal scan uses this FSMPC-approved profile. A tender is kept when it matches a sector or keyword and one of the listed countries. Changes need Framework Owner (ETP) approval.</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[900px] text-left text-sm" data-nosort>
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th scope="col" className="px-3 py-2" style={{ width: "24%" }}>Sectors</th>
+                <th scope="col" className="px-3 py-2" style={{ width: "28%" }}>Countries</th>
+                <th scope="col" className="px-3 py-2">Keywords</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {SCAN_PROFILE.map((g) => (
+                <tr key={g.sectors} className="align-top">
+                  <th scope="row" className="px-3 py-2 text-left font-semibold">{g.sectors}</th>
+                  <td className="px-3 py-2">{g.countries.join(", ")}</td>
+                  <td className="px-3 py-2">
+                    <div className="flex flex-wrap gap-1">
+                      {g.keywords.map((k) => <span key={k} className="rounded-full bg-canvas px-2 py-0.5 text-xs">{k}</span>)}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <p className="text-xs text-ink-soft">
         Health rules: a source is marked Degraded after repeated parsing errors and Suspended after repeated sign-in or parsing failures, so it can’t silently stop. Sources on Hold (SEIAPI, DECEM) are not activated until the Framework Owner (ETP) confirms them.
