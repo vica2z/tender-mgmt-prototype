@@ -27,10 +27,13 @@ function buildSections(id: string, eligDone?: EligConfirmed): { sections: Sectio
   const checks = eligibilityChecks(o.eligibility).map((c, i) => ({ ...c, ai: c.result, result: eligDone?.results[i] ?? c.result }));
   const eligNote = eligDone ? `Confirmed by ${eligDone.by} (Bid Manager).` : "AI suggestion; not yet confirmed by the Bid Manager.";
   const eligGaps = checks.filter((c) => c.result !== "Met").map((c) => `Eligibility ${c.result === "Not met" ? "not met" : "evidence gap"}: ${c.requirement}.`);
+  const notMet = checks.filter((c) => c.result === "Not met");
+  const unknown = checks.filter((c) => c.result === "Unknown");
   const rec =
     total == null ? "Draft recommendation: No-Bid unless the failed gate is resolved."
-    : total >= THRESHOLDS.priority ? "Draft recommendation: Bid. Strong fit across criteria."
-    : total >= THRESHOLDS.standard ? "Draft recommendation: Bid with conditions. Resolve the gaps listed below before mobilising."
+    : notMet.length ? `Draft recommendation: No-Bid, unless a partner who meets “${notMet.map((c) => c.requirement).join("”, “")}” is confirmed.`
+    : total >= THRESHOLDS.priority && !unknown.length ? "Draft recommendation: Bid. Strong fit across criteria."
+    : total >= THRESHOLDS.standard ? `Draft recommendation: Bid with conditions. Resolve the gaps listed above${unknown.length ? ", including the eligibility evidence gaps," : ""} before mobilising.`
     : "Draft recommendation: No-Bid / monitor. Fit is below the Standard Review threshold.";
 
   return {
