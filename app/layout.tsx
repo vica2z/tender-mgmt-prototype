@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Suspense } from "react";
 import { RoleProvider } from "@/components/RoleProvider";
+import { VisitTracker } from "@/components/VisitTracker";
 
 export const metadata: Metadata = {
   title: "Tender Management – Prototype",
@@ -12,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <RoleProvider>{children}</RoleProvider>
+        <Suspense fallback={null}><VisitTracker /></Suspense>
       </body>
     </html>
   );

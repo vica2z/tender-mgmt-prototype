@@ -51,6 +51,7 @@ export default function LoginPage() {
           <p className="mt-2 max-w-3xl text-ink-soft">
             Prototype sign-in. In the live system you sign in with your Microsoft account (Entra ID) and your role comes from your security group.
           </p>
+          <p className="mt-1 max-w-3xl text-xs text-ink-soft">Visits to this prototype are logged (IP address, approximate location, browser and pages viewed) to support the review.</p>
         </div>
 
         <form onSubmit={submit} className="card flex flex-col gap-4 sm:flex-row sm:items-end" aria-label="Sign in form">
