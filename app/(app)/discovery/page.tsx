@@ -1,5 +1,7 @@
 "use client";
 
+import NOTICES from "@/data/notices.json";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
@@ -161,6 +163,41 @@ export default function DiscoveryPage() {
           );
         })}
       </ul>
+
+      <section className="card" aria-labelledby="awd-h">
+        <h2 id="awd-h" className="text-lg font-semibold">Award notices and cancellations</h2>
+        <p className="mt-1 text-sm text-ink-soft">The bot also captures award notices (who won a tender and the price) and cancellations (the buyer cancelled the tender). Notices that match one of our tenders update its record; the rest are kept for market insight. All are counted on the Dashboard.</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[900px] text-left text-sm" data-nosort>
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th scope="col" className="px-3 py-2">Type</th>
+                <th scope="col" className="px-3 py-2">Notice</th>
+                <th scope="col" className="px-3 py-2">Date</th>
+                <th scope="col" className="px-3 py-2">Awarded to</th>
+                <th scope="col" className="px-3 py-2">Value</th>
+                <th scope="col" className="px-3 py-2">Our tender</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {NOTICES.map((n) => (
+                <tr key={n.id} className="align-top">
+                  <td className="whitespace-nowrap px-3 py-2"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${n.type === "Award" ? "bg-green-100 text-green-900" : "bg-gray-200 text-gray-800"}`}>{n.type === "Award" ? "Award notice" : "Cancellation"}</span></td>
+                  <th scope="row" className="px-3 py-2 text-left font-normal">
+                    <div className="font-semibold">{n.title}</div>
+                    <div className="text-xs text-ink-soft">{sourceById(n.sourceId)?.organisation ?? n.sourceId} · {n.ref} · {n.country}</div>
+                    <div className="mt-0.5 text-xs text-ink-soft">{n.note}</div>
+                  </th>
+                  <td className="whitespace-nowrap px-3 py-2">{new Date(n.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
+                  <td className="px-3 py-2">{n.awardedTo ?? "—"}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{n.valueUsd != null ? `USD ${n.valueUsd}` : "—"}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{n.linkedTender ? <Link href="/tenders" className="text-brand underline">{n.linkedTender}</Link> : "Not bid"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

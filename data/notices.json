@@ -1,0 +1,80 @@
+[
+  {
+    "id": "AWD-001",
+    "type": "Award",
+    "sourceId": "WB",
+    "ref": "WB-P178123-RFB-04",
+    "title": "Solar PV and BESS for outer-island health centres",
+    "country": "FSM",
+    "date": "2026-12-08",
+    "awardedTo": "Pacific Solar Contractors Ltd",
+    "valueUsd": 82,
+    "linkedTender": null,
+    "note": "FSMPC did not bid. Winner and price recorded for market insight."
+  },
+  {
+    "id": "AWD-002",
+    "type": "Award",
+    "sourceId": "WB",
+    "ref": "WB-P176540-RFB-01",
+    "title": "Solar-hybrid mini-grids for outer islands",
+    "country": "FSM",
+    "date": "2026-12-18",
+    "awardedTo": "Vital Group (FSMPC)",
+    "valueUsd": 85,
+    "linkedTender": "TND-2026-001",
+    "note": "Matched to our submitted tender TND-2026-001. The Bid Manager confirms the result at Gate 8 (Win / Loss)."
+  },
+  {
+    "id": "AWD-003",
+    "type": "Award",
+    "sourceId": "SPC",
+    "ref": "RFQ26-0412",
+    "title": "Street lighting retrofit – Palau",
+    "country": "Palau",
+    "date": "2026-11-28",
+    "awardedTo": "Island Lighting Co.",
+    "valueUsd": 24,
+    "linkedTender": null,
+    "note": "FSMPC did not bid. Winner and price recorded for market insight."
+  },
+  {
+    "id": "AWD-004",
+    "type": "Award",
+    "sourceId": "UN",
+    "ref": "UNDP-PIC-26-118",
+    "title": "Mini-grid feasibility study – Kiribati",
+    "country": "Kiribati",
+    "date": "2026-11-20",
+    "awardedTo": "Oceania Energy Advisory",
+    "valueUsd": 35,
+    "linkedTender": null,
+    "note": "FSMPC did not bid. Winner and price recorded for market insight."
+  },
+  {
+    "id": "CAN-001",
+    "type": "Cancellation",
+    "sourceId": "SPC",
+    "ref": "RFQ26-0378",
+    "title": "Fuel supply chain resilience assessment",
+    "country": "Regional",
+    "date": "2026-12-04",
+    "awardedTo": null,
+    "valueUsd": null,
+    "linkedTender": "TND-2026-008",
+    "note": "Buyer cancelled the tender. Our record TND-2026-008 was closed automatically and kept as history."
+  },
+  {
+    "id": "CAN-002",
+    "type": "Cancellation",
+    "sourceId": "WB",
+    "ref": "WB-P180450-RFP-02",
+    "title": "Battery storage for Chuuk grid",
+    "country": "FSM",
+    "date": "2026-11-30",
+    "awardedTo": null,
+    "valueUsd": null,
+    "linkedTender": null,
+    "note": "Buyer cancelled before closing. Re-tender expected; the bot watches for a new notice."
+  }
+]
