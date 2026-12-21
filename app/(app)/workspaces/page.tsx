@@ -20,6 +20,20 @@ const COMPLIANCE = [
   "Partner and subcontractor agreements signed",
   "Risk review completed and accepted",
 ];
+// Gate 4 checklist built from field 22 (required documents): who usually prepares each item and
+// which Readiness Library record helps. A link never grants access; restricted records need a request.
+const DOC_HELP: { test: RegExp; owner: string; lib?: string }[] = [
+  { test: /price|pricing|financial|quotation|bill of quantities/i, owner: "Morgan Ellis (pricing)", lib: "DOC-028" },
+  { test: /bid security|bid-securing/i, owner: "Sam Rivera (governance)", lib: "DOC-012" },
+  { test: /registration|company profile/i, owner: "Governance & Admin", lib: "DOC-001" },
+  { test: /similar (contracts|assignments|work)|references/i, owner: "Alex Morgan", lib: "DOC-027" },
+  { test: /cv|key staff/i, owner: "HR", lib: "DOC-022" },
+  { test: /technical|method|compliance sheet|specification/i, owner: "Energy Solutions" },
+  { test: /manufacturer/i, owner: "Procurement", lib: "DOC-011" },
+  { test: /submission form|bid form|expression of interest|letter/i, owner: "Alex Morgan" },
+];
+const docHelp = (d: string) => DOC_HELP.find((h) => h.test.test(d));
+
 const COMPLETION = ["Final read-through done", "Signatures and stamps in place", "File names and formats match the instructions", "Upload tested on the buyer’s portal"];
 
 const RACI = [
@@ -32,6 +46,8 @@ const RACI = [
 type WS = {
   stage: number;
   compliance: boolean[];
+  /** Ticks for the required documents (field 22), in the tender's order. */
+  docs?: boolean[];
   completion: boolean[];
   deviations: { item: string; reason: string }[];
   budget: { estimate: number; approved: number };
@@ -79,7 +95,7 @@ export default function WorkspacesPage() {
     } catch {}
     // The sample tender already in Pursuit shows a submitted bid.
     setWs(o.status === "Pursuit"
-      ? { ...fresh(), stage: 4, compliance: COMPLIANCE.map(() => true), completion: COMPLETION.map(() => true), approval: "approved", approvedBy: "Sam Rivera", submitted: { at: "2026-12-05T16:00:00Z", receipt: "RCPT-WB-55821" } }
+      ? { ...fresh(), stage: 4, compliance: COMPLIANCE.map(() => true), docs: (o.requiredDocuments ?? []).map(() => true), completion: COMPLETION.map(() => true), approval: "approved", approvedBy: "Sam Rivera", submitted: { at: "2026-12-05T16:00:00Z", receipt: "RCPT-WB-55821" } }
       : fresh());
   }, [sel]);
 
@@ -105,7 +121,10 @@ export default function WorkspacesPage() {
   const o = OPPORTUNITIES.find((x) => x.id === sel);
   const canEdit = role?.id === "analyst" && !ws.submitted && !ws.withdrawn;
   const canApprove = role?.id === "committee" || role?.id === "owner";
-  const allCompliance = ws.compliance.every(Boolean);
+  const reqDocs = o?.requiredDocuments ?? [];
+  const docTicks = reqDocs.map((_, i) => ws.docs?.[i] ?? !!ws.submitted); // a bid already submitted had its documents ready
+  const allDocs = reqDocs.length > 0 && docTicks.every(Boolean);
+  const allCompliance = ws.compliance.every(Boolean) && allDocs;
   const allCompletion = ws.completion.every(Boolean);
   const overBudget = ws.budget.estimate > ws.budget.approved;
 
@@ -164,6 +183,54 @@ export default function WorkspacesPage() {
 
               <FormTabs label="Bid workspace form" initial={ws.submitted && !ws.withdrawn ? "out" : undefined}>
               <Tab id="comp" label="Compliance & budget">
+              <section className="card mb-5 p-0" aria-labelledby="docs-h">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
+                  <h2 id="docs-h" className="text-base font-semibold">Required documents (Gate 4 compliance checklist)</h2>
+                  <span className="text-xs text-ink-soft">Built automatically from field 22 of the AI extraction · {docTicks.filter(Boolean).length} of {reqDocs.length} ready</span>
+                </div>
+                {reqDocs.length === 0 ? (
+                  <p className="px-5 py-4 text-sm font-semibold text-[#8A3707]">The tender’s required documents are “Not stated”. Add them in the AI extraction (field 22) to build this checklist.</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[720px] text-left text-sm" data-nosort>
+                      <thead className="text-xs text-ink-soft">
+                        <tr>
+                          <th scope="col" className="px-5 py-2" style={{ width: "8%" }}>Ready</th>
+                          <th scope="col" className="px-5 py-2" style={{ width: "40%" }}>Document the bid must include</th>
+                          <th scope="col" className="px-5 py-2" style={{ width: "22%" }}>Usually prepared by</th>
+                          <th scope="col" className="px-5 py-2">Help from the Readiness Library</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-line">
+                        {reqDocs.map((d, i) => {
+                          const h = docHelp(d);
+                          const libDoc = h?.lib ? LIBRARY.documents.find((x) => x.id === h.lib) : undefined;
+                          const visible = libDoc && role ? canSeeDoc(role.id, libDoc) : false;
+                          return (
+                            <tr key={d} className="align-top">
+                              <td className="px-5 py-2.5">
+                                <input type="checkbox" aria-label={`${d} ready`} className="h-4 w-4" disabled={!canEdit} checked={docTicks[i]}
+                                  onChange={(e) => update({ ...ws, docs: docTicks.map((v, j) => (j === i ? e.target.checked : v)) })} />
+                              </td>
+                              <th scope="row" className="px-5 py-2.5 text-left font-normal">
+                                {d}
+                                {/bid security|bid-securing/i.test(d) && o?.bidSecurity && <span className="block text-xs text-ink-soft">Tender asks for: {o.bidSecurity} (field 21)</span>}
+                              </th>
+                              <td className="px-5 py-2.5 text-ink-soft">{h?.owner ?? "Bid Manager"}</td>
+                              <td className="px-5 py-2.5">
+                                {libDoc ? (visible
+                                  ? <Link href="/library/browse" className="text-brand underline">{libDoc.title}</Link>
+                                  : <span className="text-ink-soft">{libDoc.classification} record · <Link href="/access" className="text-brand underline">request access</Link></span>)
+                                  : <span className="text-ink-soft">—</span>}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
               <div className="grid gap-5 lg:grid-cols-2">
                 {/* Compliance */}
                 <section className="card" aria-labelledby="comp-h">
@@ -282,7 +349,7 @@ export default function WorkspacesPage() {
                   ) : ws.approval === "requested" ? (
                     <p className="font-semibold text-amber-900">Submission approval requested. Waiting for the Functional Leads or Framework Owner (ETP).</p>
                   ) : (
-                    <p className="text-sm">{allCompliance && allCompletion && !overBudget ? "All checks complete. Request the Gate 6 ORCA review and management endorsement (BIR)." : "Complete the compliance and completion checklists (and stay within budget) to request approval."}</p>
+                    <p className="text-sm">{allCompliance && allCompletion && !overBudget ? "All checks complete. Request the Gate 6 ORCA review and management endorsement (BIR)." : "Tick every required document, the compliance and completion checklists (and stay within budget) to request approval."}</p>
                   )}
 
                   <div className="flex flex-wrap gap-2">

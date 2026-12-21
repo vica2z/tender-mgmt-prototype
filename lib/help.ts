@@ -128,13 +128,13 @@ export const SCREENS: Record<string, ScreenHelp> = {
     title: "Bid workspaces",
     purpose: "Run Gates 4–9 for an approved tender: Mobilization, Solution & Estimate, Commercial & Risk (ORCA), Submission, Win / Loss and Close Out.",
     buildStep: 12,
-    proves: "A governed path from approval to submission, with human submission approval.",
+    proves: "A governed path from approval to submission, with human submission approval; the Gate 4 checklist is built from the tender’s required documents (field 22).",
     steps: {
       default: ["Open the workspace for an approved tender.", "Work through Gates 4–9: Mobilization to Close Out.", "Click “Request submission approval”."],
       analyst: [
         "Open the workspace for the tender approved at Gate 3.",
         "Check the 9-gate bar: Gates 1–3 are done, the current gate is blue.",
-        "Tick off the compliance checklist and check the budget and RACI.",
+        "In “Compliance & budget”, tick each required document (built from field 22 of the tender) and the compliance checklist; check the budget and RACI.",
         "Click “Request submission approval”, then “Demo: simulate ORCA sign-off and management endorsement”.",
         "Click “Submit bid” (Gate 7), then record the outcome (Gate 8) and close out (Gate 9).",
       ],
