@@ -141,7 +141,7 @@ export default function HomePage() {
       {showPipeline && (
         <section aria-labelledby="pipe-h">
           <h2 id="pipe-h" className="mb-2 text-base font-semibold">Tender pipeline</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {PIPELINE.map((p) => (
               <Link key={p.label} href="/tenders" className="card px-4 py-3 transition hover:ring-2 hover:ring-brand">
                 <div className="text-xs text-ink-soft">{p.label}</div>
