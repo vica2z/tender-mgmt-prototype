@@ -130,7 +130,7 @@ export default function AuditPage() {
               <tr key={e.id} className="align-top">
                 <td className="px-4 py-3 whitespace-nowrap">{new Date(e.at).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</td>
                 <td className="px-4 py-3">{e.actor}</td>
-                <td className="px-4 py-3"><span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-semibold">{e.action}</span>{e.session && <span className="ml-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-semibold text-brand">this session</span>}</td>
+                <td className="px-4 py-3"><span className="inline-block whitespace-nowrap rounded-full bg-canvas px-2 py-0.5 text-xs font-semibold">{e.action}</span>{e.session && <span className="ml-1 mt-1 inline-block whitespace-nowrap rounded-full bg-brand-light px-2 py-0.5 text-xs font-semibold text-brand">this session</span>}</td>
                 <td className="px-4 py-3">{e.detail}</td>
                 <td className="px-4 py-3 font-mono text-xs">{e.target}</td>
               </tr>

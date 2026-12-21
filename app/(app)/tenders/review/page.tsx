@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { OPPORTUNITIES, formatDate, formatMoney, scoreFor, sourceById } from "@/lib/data";
+import { OPPORTUNITIES, fieldLabel, formatDate, formatMoney, scoreFor, sourceById } from "@/lib/data";
 
 const SUBMIT_KEY = "tmp-submitted-to-committee";
 const QUEUE = OPPORTUNITIES.filter((o) => ["Screened", "Analyst Review"].includes(o.status));
@@ -106,7 +106,7 @@ function Review() {
               <h2 className="font-semibold">Flags to resolve</h2>
               <ul className="mt-2 list-disc space-y-1 pl-5">
                 {o.ai.needsReview && <li>AI confidence {Math.round(o.ai.confidence * 100)}%: routed to human review.</li>}
-                {o.missingFields.map((f) => <li key={f}>{f} is not stated in the notice.</li>)}
+                {o.missingFields.map((f) => <li key={f}>{fieldLabel(f)} is not stated in the notice.</li>)}
                 {o.duplicateOf && <li>Possible duplicate of {o.duplicateOf}.</li>}
               </ul>
             </section>

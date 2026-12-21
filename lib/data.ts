@@ -45,6 +45,17 @@ export type Opportunity = {
   country: string;
   sector: string;
   type: string;
+  /** Field 3 – mapped to RFP, RFQ, ITB, EOI, Prequalification or Other. */
+  noticeType: "RFP" | "RFQ" | "ITB" | "EOI" | "Prequalification" | "Other";
+  /** Field 4 – project name and ID (null = not stated). */
+  projectName: string | null;
+  projectId: string | null;
+  /** Field 20 – portal, email or physical. */
+  submissionMethod: string | null;
+  /** Field 21 – amount or percentage and form, or "None required". */
+  bidSecurity: string | null;
+  /** Field 22 – documents the bid must include. */
+  requiredDocuments: string[] | null;
   summary: string;
   publishedDate: string;
   clarificationDeadline: string | null;
@@ -67,6 +78,20 @@ export type Opportunity = {
   missingFields: string[];
   ai: { extractorVersion: string; model: string; confidence: number; processedAt: string; needsReview: boolean };
 };
+
+/** Plain names for fields listed in missingFields. */
+export const FIELD_LABEL: Record<string, string> = {
+  projectName: "Project name and ID",
+  contactEmail: "Buyer contact",
+  clarificationDeadline: "Clarification deadline",
+  estimatedValue: "Estimated value",
+  bidSecurity: "Bid security",
+  requiredDocuments: "Required documents",
+};
+export const fieldLabel = (k: string) => FIELD_LABEL[k] ?? k;
+
+/** Notice types (field 3) in full. */
+export const NOTICE_TYPE: Record<string, string> = { RFP: "Request for Proposal", RFQ: "Request for Quotation", ITB: "Invitation to Bid", EOI: "Expression of Interest", Prequalification: "Prequalification", Other: "Other" };
 
 export type Score = {
   opportunityId: string;

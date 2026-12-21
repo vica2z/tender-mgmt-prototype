@@ -235,13 +235,14 @@ SCREENS["/discovery/detail"] = {
   title: "Opportunity detail",
   purpose: "The AI-extracted fields for one tender, each with its evidence and confidence.",
   buildStep: 6,
-  proves: "Structured extraction with evidence; missing values stay “Not stated”; low confidence goes to a human.",
+  proves: "All 23 specification fields with evidence; 17 are required before screening; notice fields are read directly, document fields carry AI confidence; missing values stay “Not stated”.",
   steps: {
     default: ["Check each extracted field and its evidence link.", "Check fields marked “Not stated”.", "Check the AI confidence and model version."],
     analyst: [
       "Check each extracted field against its evidence link.",
       "Check fields marked “Not stated”: the AI never invents values.",
-      "Click “Edit” to correct a field; your change is logged.",
+      "Fields marked “Required” (17 of the 23 fields) must have a value before you can confirm. Try TND-2026-007.",
+      "Click “Edit” to add or correct a value; your change is logged.",
       "Click “Confirm extraction”.",
       "Click “Screening & scoring” to see its score.",
     ],

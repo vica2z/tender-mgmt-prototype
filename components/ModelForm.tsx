@@ -66,10 +66,10 @@ export function FormTabs({ children, initial, label = "Form sections" }: { child
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(t.props.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`relative shrink-0 whitespace-nowrap px-3 py-2.5 text-sm hover:bg-white ${on ? "font-semibold text-ink" : "text-ink-soft"}`}
+              className={`relative shrink-0 whitespace-nowrap px-2.5 py-2.5 text-sm hover:bg-white ${on ? "font-semibold text-ink" : "text-ink-soft"}`}
             >
               {t.props.label}{t.props.count != null && <span className="ml-1 text-ink-soft">({t.props.count})</span>}
-              {on && <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-brand" aria-hidden="true" />}
+              {on && <span className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-full bg-brand" aria-hidden="true" />}
             </button>
           );
         })}

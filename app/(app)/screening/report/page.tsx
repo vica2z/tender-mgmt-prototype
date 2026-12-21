@@ -6,7 +6,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
-import { SCORES, THRESHOLDS, formatDate, formatMoney, opportunityById, sourceById } from "@/lib/data";
+import { SCORES, THRESHOLDS, formatDate, formatMoney, opportunityById, sourceById, fieldLabel } from "@/lib/data";
 
 type Section = { key: string; title: string; text: string };
 type Edit = { section: string; by: string; at: string };
@@ -22,7 +22,7 @@ function buildSections(id: string): { sections: Section[]; total: number | null;
   const strengths = (sc?.criteria ?? []).filter((c) => c.score / c.weight >= 0.75).map((c) => `${c.criterion} (${c.score}/${c.weight}): ${c.rationale}.`);
   const gaps = (sc?.criteria ?? []).filter((c) => c.score / c.weight < 0.65).map((c) => `${c.criterion} (${c.score}/${c.weight}) is below target.`);
   const failed = (sc?.gates ?? []).filter((g) => g.result === "Fail").map((g) => `Failed gate: ${g.gate}.`);
-  const missing = o.missingFields.map((f) => ({ estimatedValue: "Estimated value", clarificationDeadline: "Clarification deadline", contactEmail: "Buyer contact" }[f] ?? f));
+  const missing = o.missingFields.map(fieldLabel);
   const rec =
     total == null ? "Draft recommendation: No-Bid unless the failed gate is resolved."
     : total >= THRESHOLDS.priority ? "Draft recommendation: Bid. Strong fit across criteria."
