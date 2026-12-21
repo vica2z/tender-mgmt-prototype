@@ -84,11 +84,12 @@ export const SCREENS: Record<string, ScreenHelp> = {
     title: "Screening & scoring",
     purpose: "Mandatory gates first, then a 0–100 weighted fit score with routing.",
     buildStep: 7,
-    proves: "Gates run before scoring; every criterion keeps its weight, rationale and evidence; overrides need a reason.",
+    proves: "Gates run before scoring, including the field 23 subcontracting / JV knock-out check; every criterion keeps its weight, rationale and evidence; overrides need a reason.",
     steps: {
       default: ["Check the mandatory gates: Pass or Fail.", "Check the weighted score breakdown.", "Check the routing: Priority Review 75–100, Standard 50–74, Archive below 50."],
       analyst: [
         "Check that all mandatory gates show Pass.",
+        "If “Subcontracting / JV allowed” shows Fail (try TND-2026-017), click “Confirm No-Bid” and give a reason.",
         "Check the score breakdown and the rationale for each criterion.",
         "Click “Open draft report”.",
       ],

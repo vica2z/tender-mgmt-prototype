@@ -27,6 +27,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -112,6 +117,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -197,6 +207,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -282,6 +297,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Not stated in the documents – treated as allowed; Bid Manager confirms"
       }
     ],
     "allGatesPass": true,
@@ -367,6 +387,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -452,6 +477,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": false,
@@ -488,6 +518,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -573,6 +608,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": false,
@@ -614,6 +654,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -699,6 +744,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -784,6 +834,11 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Pass",
+        "evidence": "Instructions to bidders – JV and subcontracting permitted"
       }
     ],
     "allGatesPass": true,
@@ -869,61 +924,17 @@
         "gate": "No conflict / exclusion",
         "result": "Pass",
         "evidence": "Conflict register check"
+      },
+      {
+        "gate": "Subcontracting / JV allowed",
+        "result": "Fail",
+        "evidence": "Instructions to bidders §4.2 – no subcontracting or joint ventures"
       }
     ],
-    "allGatesPass": true,
-    "criteria": [
-      {
-        "criterion": "Strategic fit",
-        "key": "strategic",
-        "weight": 25,
-        "score": 18.4,
-        "rationale": "Matches renewable-energy focus in the Pacific",
-        "evidence": "SPC-2026-1629 – section 3"
-      },
-      {
-        "criterion": "Technical capability",
-        "key": "technical",
-        "weight": 25,
-        "score": 14.9,
-        "rationale": "Similar projects delivered in the last 5 years",
-        "evidence": "SPC-2026-1629 – section 2"
-      },
-      {
-        "criterion": "Commercial attractiveness",
-        "key": "commercial",
-        "weight": 20,
-        "score": 13.1,
-        "rationale": "Value within target range",
-        "evidence": "SPC-2026-1629 – section 3"
-      },
-      {
-        "criterion": "Delivery capacity",
-        "key": "delivery",
-        "weight": 15,
-        "score": 8.9,
-        "rationale": "Team availability in the delivery window",
-        "evidence": "SPC-2026-1629 – section 6"
-      },
-      {
-        "criterion": "Partner readiness",
-        "key": "partner",
-        "weight": 10,
-        "score": 7.4,
-        "rationale": "Local partner identified",
-        "evidence": "SPC-2026-1629 – section 3"
-      },
-      {
-        "criterion": "Schedule feasibility",
-        "key": "schedule",
-        "weight": 5,
-        "score": 2.5,
-        "rationale": "Enough time to prepare a compliant bid",
-        "evidence": "SPC-2026-1629 – section 1"
-      }
-    ],
-    "total": 65,
-    "routing": "Standard Review",
+    "allGatesPass": false,
+    "criteria": [],
+    "total": null,
+    "routing": "Blocked – failed gate",
     "override": null
   }
 ]

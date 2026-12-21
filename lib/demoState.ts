@@ -12,6 +12,8 @@ export type Decision = {
   reviewDate?: string;
   by: string;
   at: string;
+  /** Gate where the decision was made: 2 for a Bid Manager No-Bid at Initial Qualification, otherwise the Gate 3 committee decision. */
+  gate?: number;
 };
 
 function read<T>(key: string, fallback: T): T {

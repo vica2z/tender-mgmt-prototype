@@ -2,18 +2,23 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { SCORES, THRESHOLDS, WEIGHTS, formatDate, opportunityById, type Score } from "@/lib/data";
 import { statusLabel, statusGate } from "@/lib/gates";
+import { getDecisions, saveDecision, type Decision } from "@/lib/demoState";
+
+// Field 23 knock-out gate: a tender that bans subcontracting or joint ventures is flagged at Gate 2.
+const KO_GATE = "Subcontracting / JV allowed";
 
 const ROUTE_STYLE: Record<string, string> = {
   "Priority Review": "bg-green-100 text-green-900",
   "Standard Review": "bg-amber-100 text-amber-900",
   "Archive / Monitor": "bg-gray-200 text-gray-800",
   "Blocked – failed gate": "bg-red-100 text-red-900",
+  "No-Bid – Gate 2": "bg-gray-200 text-gray-800",
 };
 
 type Override = { gate: string; by: string; role: string; reason: string; at: string };
@@ -29,6 +34,12 @@ function Screening() {
   const [overrides, setOverrides] = useState<Record<string, Override[]>>({});
   const [overriding, setOverriding] = useState<string | null>(null);
   const [reason, setReason] = useState("");
+  const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  const [confirming, setConfirming] = useState(false);
+  const [nbReason, setNbReason] = useState("");
+
+  useEffect(() => { setDecisions(getDecisions()); }, []);
+  useEffect(() => { setConfirming(false); setNbReason(""); }, [id]);
 
   if (role && !canSee(role.id, "/screening")) {
     return (
@@ -40,6 +51,8 @@ function Screening() {
   }
 
   const canOverride = role?.id === "owner";
+  const canConfirm = role?.id === "analyst"; // Bid Manager owns Gate 2
+  const noBid = decisions[o.id]?.gate === 2 ? decisions[o.id] : undefined;
   const mine = overrides[o.id] ?? [];
   const gates = base.gates.map((g) => {
     const ov = mine.find((m) => m.gate === g.gate);
@@ -58,7 +71,16 @@ function Screening() {
       }
     : base;
   const total = allPass ? Math.round(s.criteria.reduce((a, c) => a + c.score, 0)) : null;
-  const routing = total == null ? "Blocked – failed gate" : total >= THRESHOLDS.priority ? "Priority Review" : total >= THRESHOLDS.standard ? "Standard Review" : "Archive / Monitor";
+  const koFlag = gates.some((g) => g.gate === KO_GATE && g.effective === "Fail");
+  const routing = noBid ? "No-Bid – Gate 2" : total == null ? "Blocked – failed gate" : total >= THRESHOLDS.priority ? "Priority Review" : total >= THRESHOLDS.standard ? "Standard Review" : "Archive / Monitor";
+
+  const confirmNoBid = () => {
+    if (!nbReason.trim() || !role) return;
+    const d: Decision = { decision: "No-Go", conditions: "", reason: nbReason.trim(), by: role.person, at: new Date().toISOString(), gate: 2 };
+    saveDecision(o.id, d);
+    setDecisions({ ...decisions, [o.id]: d });
+    setConfirming(false); setNbReason("");
+  };
 
   const saveOverride = (gate: string) => {
     if (!reason.trim() || !role) return;
@@ -87,7 +109,7 @@ function Screening() {
         <div className="card px-4 py-3 sm:col-span-2">
           <div className="text-xs text-ink-soft">{o.id} · {o.buyer}</div>
           <div className="mt-1 font-semibold">{o.title}</div>
-          <div className="text-xs text-ink-soft">Closes {formatDate(o.closingDateTime)} · status {statusLabel(o.status)}</div>
+          <div className="text-xs text-ink-soft">Closes {formatDate(o.closingDateTime)} · status {statusLabel(noBid ? "No-Go" : o.status)}</div>
         </div>
         <div className="card px-4 py-3">
           <div className="text-xs text-ink-soft">Fit score</div>
@@ -98,6 +120,18 @@ function Screening() {
           <span className={`mt-2 inline-block rounded-full px-3 py-1 text-sm font-semibold ${ROUTE_STYLE[routing]}`}>{routing}</span>
         </div>
       </div>
+
+      {noBid ? (
+        <section className="card border-l-4 border-gray-500" role="status">
+          <h2 className="text-base font-semibold">No-Bid confirmed at Gate 2</h2>
+          <p className="mt-1 text-sm">By {noBid.by} (Bid Manager) on {formatDate(noBid.at)}: “{noBid.reason}”. The record is closed as No-Bid and kept as history; it is not deleted.</p>
+        </section>
+      ) : koFlag ? (
+        <section className="card border-l-4 border-amber-500" role="alert">
+          <h2 className="text-base font-semibold">Gate 2 knock-out flag: subcontracting / JV not allowed</h2>
+          <p className="mt-1 text-sm">This tender does not allow subcontracting or joint ventures (field 23). FSMPC needs partners for most EPC work, so the Bid Manager should confirm No-Bid. The system does not drop the tender by itself.</p>
+        </section>
+      ) : null}
 
       <section className="card p-0" aria-labelledby="gates-h">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
@@ -111,7 +145,7 @@ function Screening() {
                 <th scope="col" className="px-5 py-2" style={{ width: "30%" }}>Gate</th>
                 <th scope="col" className="px-5 py-2" style={{ width: "16%" }}>Result</th>
                 <th scope="col" className="px-5 py-2" style={{ width: "30%" }}>Evidence</th>
-                <th scope="col" className="px-5 py-2" style={{ width: "24%" }}>Override</th>
+                <th scope="col" className="px-5 py-2" style={{ width: "24%" }}>Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -120,7 +154,7 @@ function Screening() {
                 const seeded = base.override && g.result === "Fail" && !ov ? base.override : null;
                 return (
                   <tr key={g.gate} className="align-top">
-                    <th scope="row" className="px-5 py-3 text-left font-semibold">{g.gate}</th>
+                    <th scope="row" className="px-5 py-3 text-left font-semibold">{g.gate}{g.gate === KO_GATE && <span className="mt-0.5 block text-xs font-normal text-ink-soft">Field 23 · knock-out check</span>}</th>
                     <td className="px-5 py-3">
                       <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${g.effective === "Pass" ? "bg-green-100 text-green-900" : "bg-red-100 text-red-900"}`}>
                         {g.overridden ? "Pass (overridden)" : g.result}
@@ -132,6 +166,24 @@ function Screening() {
                         <span className="text-xs">By {ov.by} ({ov.role}): “{ov.reason}”</span>
                       ) : seeded ? (
                         <span className="text-xs">Previously overridden by {seeded.by} ({seeded.role}): “{seeded.reason}” – {formatDate(seeded.at)}</span>
+                      ) : g.gate === KO_GATE && g.result === "Fail" && noBid ? (
+                        <span className="text-xs">No-Bid confirmed by {noBid.by} (Bid Manager).</span>
+                      ) : g.gate === KO_GATE && g.result === "Fail" && confirming ? (
+                        <div className="flex flex-col gap-2">
+                          <label htmlFor="nb-r" className="text-xs font-semibold">Reason for No-Bid (required)</label>
+                          <input id="nb-r" value={nbReason} onChange={(e) => setNbReason(e.target.value)} className="rounded-md border border-line px-2 py-1.5" placeholder="e.g. Needs a partner; tender bans JV and subcontracting" />
+                          <div className="flex gap-2">
+                            <button onClick={confirmNoBid} disabled={!nbReason.trim()} className="btn-primary px-3 py-1.5 disabled:opacity-50">Confirm No-Bid</button>
+                            <button onClick={() => setConfirming(false)} className="btn-secondary px-3 py-1.5">Cancel</button>
+                          </div>
+                        </div>
+                      ) : g.gate === KO_GATE && g.result === "Fail" && canConfirm ? (
+                        <div className="flex flex-col items-start gap-1">
+                          <button onClick={() => setConfirming(true)} className="text-brand underline">Confirm No-Bid</button>
+                          <span className="text-xs text-ink-soft">If the AI misread the clause, the Framework Owner (ETP) can override.</span>
+                        </div>
+                      ) : g.gate === KO_GATE && g.result === "Fail" && !canOverride ? (
+                        <span className="text-xs text-ink-soft">The Bid Manager confirms No-Bid at Gate 2.</span>
                       ) : g.result === "Fail" ? (
                         overriding === g.gate ? (
                           <div className="flex flex-col gap-2">

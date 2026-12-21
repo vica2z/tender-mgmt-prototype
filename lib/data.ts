@@ -54,6 +54,8 @@ export type Opportunity = {
   estimatedValue: number | null;
   procurementMethod: string;
   eligibility: string[];
+  /** Field 23 – whether the tender allows subcontracting or joint ventures. "No" raises a Gate 2 knock-out flag. */
+  subcontracting: "Yes" | "No" | "Not stated";
   contactEmail: string | null;
   documents: { name: string; type: string; hash: string; retrieved: string }[];
   sourceUrl: string;

@@ -50,7 +50,8 @@ function Review() {
   const isAnalyst = role?.id === "analyst";
   const done = submitted.includes(o.id);
   const allChecked = CHECKS.every((c) => checked[c.key]);
-  const ready = allChecked && assess.trim().length >= 10;
+  const blocked = sc?.total == null; // a mandatory gate failed (e.g. field 23 subcontracting / JV)
+  const ready = allChecked && assess.trim().length >= 10 && !blocked;
 
   const submit = () => {
     const next = Array.from(new Set([...submitted, o.id]));
@@ -146,6 +147,8 @@ function Review() {
               <p role="status" className="font-semibold text-green-800">Submitted to the Functional Leads by {role?.person ?? "the analyst"}. Status: Committee Review.</p>
             ) : returned ? (
               <p role="status" className="font-semibold text-amber-900">Marked “Needs more information”. The tender stays in Analyst Review.</p>
+            ) : blocked ? (
+              <p className="text-sm font-semibold text-red-800">A mandatory gate failed, so this tender can’t go to the Functional Leads. Open “Open score” (Screening & scoring) to confirm No-Bid at Gate 2, or ask the Framework Owner (ETP) for an override.</p>
             ) : isAnalyst ? (
               <p className="text-sm text-ink-soft">{ready ? "Ready to submit." : "Tick every check and write your assessment to submit."}</p>
             ) : (

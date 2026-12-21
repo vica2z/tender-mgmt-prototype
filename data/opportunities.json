@@ -21,6 +21,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement1@example.org",
     "documents": [
       {
@@ -72,6 +73,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement2@example.org",
     "documents": [
       {
@@ -118,6 +120,7 @@
       "At least 2 similar climate contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement3@example.org",
     "documents": [
       {
@@ -169,6 +172,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Not stated",
     "contactEmail": "procurement4@example.org",
     "documents": [
       {
@@ -215,6 +219,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement5@example.org",
     "documents": [
       {
@@ -268,6 +273,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Not stated",
     "contactEmail": "procurement6@example.org",
     "documents": [
       {
@@ -316,6 +322,7 @@
       "At least 2 similar health contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": null,
     "documents": [
       {
@@ -369,6 +376,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement8@example.org",
     "documents": [
       {
@@ -415,6 +423,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement9@example.org",
     "documents": [
       {
@@ -466,6 +475,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement10@example.org",
     "documents": [
       {
@@ -514,6 +524,7 @@
       "At least 2 similar education contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement11@example.org",
     "documents": [
       {
@@ -565,6 +576,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement12@example.org",
     "documents": [
       {
@@ -611,6 +623,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement13@example.org",
     "documents": [
       {
@@ -662,6 +675,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": null,
     "documents": [
       {
@@ -710,6 +724,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Not stated",
     "contactEmail": "procurement15@example.org",
     "documents": [
       {
@@ -764,6 +779,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement16@example.org",
     "documents": [
       {
@@ -810,6 +826,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "No",
     "contactEmail": "procurement17@example.org",
     "documents": [
       {
@@ -861,6 +878,7 @@
       "Registered legal entity with 3 years’ audited accounts",
       "At least 2 similar energy contracts in the last 5 years"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement18@example.org",
     "documents": [
       {
@@ -907,6 +925,7 @@
       "At least 2 similar energy contracts in the last 5 years",
       "No conflict of interest or debarment"
     ],
+    "subcontracting": "Yes",
     "contactEmail": "procurement5@example.org",
     "documents": [
       {

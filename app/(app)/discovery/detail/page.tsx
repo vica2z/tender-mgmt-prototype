@@ -36,6 +36,7 @@ function fieldsOf(o: Opportunity): Field[] {
     { key: "sector", group: "Scope", label: "Sector / type", value: `${o.sector} · ${o.type}`, evidence: `${tor} – scope` },
     { key: "summary", group: "Scope", label: "Scope summary", value: o.summary, evidence: `${tor} – background` },
     ...o.eligibility.map((e, i) => ({ key: `elig${i}`, group: "Eligibility", label: `Requirement ${i + 1}`, value: e, evidence: `${doc} – eligibility clause ${i + 1}` })),
+    { key: "subcontracting", group: "Eligibility", label: "Subcontracting / JV allowed", value: o.subcontracting === "Not stated" ? null : o.subcontracting === "No" ? "No – Gate 2 knock-out flag" : "Yes", evidence: `${doc} – instructions to bidders, JV and subcontracting clause` },
   ];
 }
 

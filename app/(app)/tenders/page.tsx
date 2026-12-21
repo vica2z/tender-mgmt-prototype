@@ -170,7 +170,7 @@ export default function TendersPage() {
                       <div className="font-semibold">{o.title}</div>
                       <div className="text-xs text-ink-soft">{o.id} · {o.buyer} · {o.country}</div>
                     </th>
-                    <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status]}`}>{statusLabel(o.status)}</span>{statusGate(o.status) && <span className="ml-1.5 text-xs text-ink-soft">Gate {statusGate(o.status)}</span>}</td>
+                    <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status]}`}>{statusLabel(o.status)}</span>{(decisions[o.id]?.gate ?? statusGate(o.status)) && <span className="ml-1.5 text-xs text-ink-soft">Gate {decisions[o.id]?.gate ?? statusGate(o.status)}</span>}</td>
                     <td className="px-4 py-3">{sc?.total ?? "—"}</td>
                     <td className="px-4 py-3">{formatDate(o.closingDateTime)}</td>
                     <td className="px-4 py-3">{formatMoney(o.estimatedValue, o.currency)}</td>

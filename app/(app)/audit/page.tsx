@@ -6,6 +6,7 @@ import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { AUDIT, type AuditEntry } from "@/lib/data";
 import { getDecisions } from "@/lib/demoState";
+import { decisionLabel } from "@/lib/gates";
 
 type Entry = AuditEntry & { session?: boolean };
 
@@ -16,7 +17,7 @@ function sessionEvents(): Entry[] {
   let n = 1;
   const add = (at: string, actor: string, action: string, detail: string, target: string) => out.push({ id: `S-${String(n++).padStart(4, "0")}`, at, actor, action, detail, target, session: true });
 
-  for (const [id, d] of Object.entries(getDecisions())) add(d.at, d.by, "Decision", `${id} ${d.decision} – ${d.reason}${d.conditions ? ` · conditions: ${d.conditions}` : ""}`, id);
+  for (const [id, d] of Object.entries(getDecisions())) add(d.at, d.by, "Decision", `${id} ${decisionLabel(d.decision)}${d.gate === 2 ? " at Gate 2 (subcontracting / JV not allowed)" : ""} – ${d.reason}${d.conditions ? ` · conditions: ${d.conditions}` : ""}`, id);
 
   type Req = { id: string; docId: string; requester: string; status: string; created: string; ownerBy?: string; ownerAt?: string; itBy?: string; itAt?: string; group?: string };
   for (const r of read<Req[]>("tmp-access-requests") ?? []) {
