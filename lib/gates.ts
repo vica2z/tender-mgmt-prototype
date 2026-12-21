@@ -21,6 +21,6 @@ export const DECISION_LABEL: Record<string, string> = { Go: "Bid", Hold: "Qualif
 export const decisionLabel = (d: string) => DECISION_LABEL[d] ?? d;
 
 // Which framework gate a tender status belongs to.
-const STATUS_GATE: Record<string, number> = { Discovered: 1, Extracted: 1, Screened: 2, "Analyst Review": 3, "Committee Review": 3, Hold: 3, Go: 4, Pursuit: 5, "No-Go": 3, Closed: 9 };
+const STATUS_GATE: Record<string, number> = { Discovered: 1, Extracted: 1, Screened: 2, "Analyst Review": 3, "Committee Review": 3, Hold: 3, Go: 4, Pursuit: 5, "No-Go": 3 };
 export const statusGate = (s: string) => STATUS_GATE[s];
 export const statusLabel = (s: string) => decisionLabel(s);

@@ -63,7 +63,7 @@ const PIPELINE: { label: string; statuses: TenderStatus[] }[] = [
   { label: "Gate 2 · Qualification", statuses: ["Screened"] },
   { label: "Gate 3 · Bid / No-Bid", statuses: ["Analyst Review", "Committee Review"] },
   { label: "Qualify Further", statuses: ["Hold"] },
-  { label: "Gates 4–9 · Bid in progress", statuses: ["Go", "Pursuit"] },
+  { label: "Gates 4–9 · In bid", statuses: ["Go", "Pursuit"] },
   { label: "No-Bid / Closed", statuses: ["No-Go", "Closed"] },
 ];
 
