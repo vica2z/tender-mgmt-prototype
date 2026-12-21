@@ -219,7 +219,8 @@
     "procurementMethod": "Request for Quotation",
     "eligibility": [
       "Registered legal entity with 3 years’ audited accounts",
-      "At least 2 similar energy contracts in the last 5 years"
+      "At least 2 similar energy contracts in the last 5 years",
+      "Accredited training provider (TVET registration)"
     ],
     "subcontracting": "Not stated",
     "contactEmail": "procurement4@example.org",

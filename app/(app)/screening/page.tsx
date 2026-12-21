@@ -9,6 +9,10 @@ import { canSee } from "@/lib/roles";
 import { SCORES, THRESHOLDS, WEIGHTS, formatDate, opportunityById, type Score } from "@/lib/data";
 import { statusLabel, statusGate } from "@/lib/gates";
 import { getDecisions, saveDecision, type Decision } from "@/lib/demoState";
+import { eligibilityChecks, eligibilityOutcome, getEligibility, saveEligibility, type EligConfirmed, type EligResult } from "@/lib/eligibility";
+
+const ELIG_STYLE: Record<EligResult, string> = { Met: "bg-green-100 text-green-900", "Not met": "bg-red-100 text-red-900", Unknown: "bg-amber-100 text-amber-900" };
+const TONE = { green: "text-green-800", amber: "text-amber-900", red: "text-red-800" } as const;
 
 // Field 23 knock-out gate: a tender that bans subcontracting or joint ventures is flagged at Gate 2.
 const KO_GATE = "Subcontracting / JV allowed";
@@ -38,8 +42,11 @@ function Screening() {
   const [confirming, setConfirming] = useState(false);
   const [nbReason, setNbReason] = useState("");
 
-  useEffect(() => { setDecisions(getDecisions()); }, []);
-  useEffect(() => { setConfirming(false); setNbReason(""); }, [id]);
+  const [elig, setElig] = useState<Record<string, EligConfirmed>>({});
+  const [picks, setPicks] = useState<EligResult[] | null>(null);
+
+  useEffect(() => { setDecisions(getDecisions()); setElig(getEligibility()); }, []);
+  useEffect(() => { setConfirming(false); setNbReason(""); setPicks(null); }, [id]);
 
   if (role && !canSee(role.id, "/screening")) {
     return (
@@ -80,6 +87,19 @@ function Screening() {
     saveDecision(o.id, d);
     setDecisions({ ...decisions, [o.id]: d });
     setConfirming(false); setNbReason("");
+  };
+
+  // Gate 2 eligibility check (field 19)
+  const checks = eligibilityChecks(o.eligibility);
+  const eligDone = elig[o.id];
+  const current: EligResult[] = eligDone?.results ?? picks ?? checks.map((c) => c.result);
+  const outcome = eligibilityOutcome(current);
+  const canCheck = role?.id === "analyst";
+  const confirmElig = () => {
+    if (!role) return;
+    const c: EligConfirmed = { results: current, by: role.person, at: new Date().toISOString() };
+    saveEligibility(o.id, c);
+    setElig({ ...elig, [o.id]: c });
   };
 
   const saveOverride = (gate: string) => {
@@ -209,9 +229,60 @@ function Screening() {
         </div>
       </section>
 
+      <section className="card p-0" aria-labelledby="elig-h">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
+          <h2 id="elig-h" className="text-base font-semibold">2. Eligibility check (field 19)</h2>
+          <span className="text-xs text-ink-soft">Each requirement is compared with FSMPC’s capability register. The AI suggests; the Bid Manager confirms.</span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left text-sm" data-nosort>
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th scope="col" className="px-5 py-2" style={{ width: "32%" }}>Requirement</th>
+                <th scope="col" className="px-5 py-2" style={{ width: "18%" }}>Result</th>
+                <th scope="col" className="px-5 py-2">Evidence (capability register)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {checks.map((c, i) => {
+                const r = current[i];
+                return (
+                  <tr key={c.requirement} className="align-top">
+                    <th scope="row" className="px-5 py-3 text-left font-normal">{c.requirement}</th>
+                    <td className="px-5 py-3">
+                      {canCheck && !eligDone ? (
+                        <select aria-label={`Result for: ${c.requirement}`} value={r}
+                          onChange={(e) => { const next = [...current]; next[i] = e.target.value as EligResult; setPicks(next); }}
+                          className="rounded-md border border-line px-2 py-1 text-sm">
+                          <option>Met</option><option>Not met</option><option>Unknown</option>
+                        </select>
+                      ) : (
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${ELIG_STYLE[r]}`}>{r}</span>
+                      )}
+                      {r !== c.result && <span className="mt-1 block text-xs text-ink-soft">AI suggested: {c.result}</span>}
+                    </td>
+                    <td className="px-5 py-3 text-ink-soft">{c.evidence}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3">
+          <p className={`text-sm font-semibold ${TONE[outcome.tone]}`}>{outcome.text}</p>
+          {eligDone ? (
+            <span className="text-xs text-ink-soft">Confirmed by {eligDone.by} (Bid Manager) · {formatDate(eligDone.at)}</span>
+          ) : canCheck ? (
+            <button onClick={confirmElig} className="btn-primary px-3 py-1.5">Confirm eligibility check</button>
+          ) : (
+            <span className="text-xs text-ink-soft">AI suggestion. The Bid Manager confirms it.</span>
+          )}
+        </div>
+      </section>
+
       <section className="card p-0" aria-labelledby="crit-h">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
-          <h2 id="crit-h" className="text-base font-semibold">2. Weighted fit score</h2>
+          <h2 id="crit-h" className="text-base font-semibold">3. Weighted fit score</h2>
           <span className="text-xs text-ink-soft">{s.ruleSetVersion} · weights total {Object.values(WEIGHTS).reduce((a, b) => a + b, 0)}</span>
         </div>
         {allPass ? (

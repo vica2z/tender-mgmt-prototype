@@ -7,13 +7,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { useRole } from "@/components/RoleProvider";
 import { canSee } from "@/lib/roles";
 import { SCORES, THRESHOLDS, formatDate, formatMoney, opportunityById, sourceById, fieldLabel } from "@/lib/data";
+import { eligibilityChecks, getEligibility, type EligConfirmed } from "@/lib/eligibility";
 
 type Section = { key: string; title: string; text: string };
 type Edit = { section: string; by: string; at: string };
 
 const SUBMIT_KEY = "tmp-submitted-to-committee";
 
-function buildSections(id: string): { sections: Section[]; total: number | null; routing: string } {
+function buildSections(id: string, eligDone?: EligConfirmed): { sections: Section[]; total: number | null; routing: string } {
   const o = opportunityById(id)!;
   const sc = SCORES.find((s) => s.opportunityId === id);
   const src = sourceById(o.sourceId);
@@ -23,6 +24,9 @@ function buildSections(id: string): { sections: Section[]; total: number | null;
   const gaps = (sc?.criteria ?? []).filter((c) => c.score / c.weight < 0.65).map((c) => `${c.criterion} (${c.score}/${c.weight}) is below target.`);
   const failed = (sc?.gates ?? []).filter((g) => g.result === "Fail").map((g) => `Failed gate: ${g.gate}.`);
   const missing = o.missingFields.map(fieldLabel);
+  const checks = eligibilityChecks(o.eligibility).map((c, i) => ({ ...c, ai: c.result, result: eligDone?.results[i] ?? c.result }));
+  const eligNote = eligDone ? `Confirmed by ${eligDone.by} (Bid Manager).` : "AI suggestion; not yet confirmed by the Bid Manager.";
+  const eligGaps = checks.filter((c) => c.result !== "Met").map((c) => `Eligibility ${c.result === "Not met" ? "not met" : "evidence gap"}: ${c.requirement}.`);
   const rec =
     total == null ? "Draft recommendation: No-Bid unless the failed gate is resolved."
     : total >= THRESHOLDS.priority ? "Draft recommendation: Bid. Strong fit across criteria."
@@ -36,11 +40,11 @@ function buildSections(id: string): { sections: Section[]; total: number | null;
       { key: "summary", title: "1. Executive summary", text: `${o.buyer} is seeking: ${o.title}, in ${o.country} (${o.sector}, ${o.type}). The tender closes on ${formatDate(o.closingDateTime)} (${o.timezone}). Fit score ${total ?? "not available"} / 100, routed to ${routing}.` },
       { key: "buyer", title: "2. Buyer and scope", text: `Buyer: ${o.buyer}, ${o.country}. Procurement method: ${o.procurementMethod}. Estimated value: ${formatMoney(o.estimatedValue, o.currency)}. Scope: ${o.summary}` },
       { key: "deadlines", title: "3. Key deadlines", text: `Published ${formatDate(o.publishedDate)}. Clarification deadline: ${formatDate(o.clarificationDeadline)}. Closing: ${formatDate(o.closingDateTime)} (${o.timezone}).` },
-      { key: "requirements", title: "4. Eligibility and mandatory requirements", text: o.eligibility.map((e, i) => `${i + 1}. ${e}`).join("\n") },
+      { key: "requirements", title: "4. Eligibility and mandatory requirements", text: checks.map((c, i) => `${i + 1}. ${c.requirement} – ${c.result}${c.result !== c.ai ? ` (changed from ${c.ai} by the Bid Manager)` : ""}. Evidence: ${c.evidence}.`).join("\n") + `\n${eligNote}` },
       { key: "score", title: "5. Fit score", text: sc?.criteria.length ? sc.criteria.map((c) => `${c.criterion}: ${c.score} / ${c.weight}`).join("\n") + `\nTotal: ${total} / 100 (${sc.ruleSetVersion})` : "Not scored: a mandatory gate failed." },
       { key: "strengths", title: "6. Strengths", text: strengths.join("\n") || "No criterion scored at 75% or above." },
-      { key: "gaps", title: "7. Gaps and risks", text: [...failed, ...gaps, ...missing.map((m) => `${m} is not stated in the notice.`)].join("\n") || "No material gaps identified." },
-      { key: "clarifications", title: "8. Clarification questions for the buyer", text: [...missing.map((m) => `Please confirm the ${m.toLowerCase()}.`), "Please confirm whether joint ventures or local partners are permitted."].join("\n") },
+      { key: "gaps", title: "7. Gaps and risks", text: [...failed, ...eligGaps, ...gaps, ...missing.map((m) => `${m} is not stated in the notice.`)].join("\n") || "No material gaps identified." },
+      { key: "clarifications", title: "8. Clarification questions for the buyer", text: [...missing.map((m) => `Please confirm the ${m.toLowerCase()}.`), ...(o.subcontracting === "Not stated" ? ["Please confirm whether joint ventures or subcontracting are permitted."] : [])].join("\n") || "No clarification questions." },
       { key: "recommendation", title: "9. Draft recommendation", text: `${rec} This is advisory; the Functional Leads decides.` },
       { key: "sources", title: "10. Source register", text: [`${src?.organisation ?? o.sourceId} – ${o.sourceRef} – ${o.sourceUrl} – retrieved ${o.retrievedAt}`, ...o.documents.map((d) => `${d.name} – ${d.hash}`)].join("\n") },
     ],
@@ -52,7 +56,9 @@ function Report() {
   const { role } = useRole();
   const id = params.get("id") ?? SCORES.find((s) => s.total != null)!.opportunityId;
   const o = opportunityById(id);
-  const built = useMemo(() => (o ? buildSections(o.id) : null), [o]);
+  const [eligDone, setEligDone] = useState<EligConfirmed | undefined>(undefined);
+  useEffect(() => { setEligDone(getEligibility()[id]); }, [id]);
+  const built = useMemo(() => (o ? buildSections(o.id, eligDone) : null), [o, eligDone]);
 
   const [text, setText] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);
